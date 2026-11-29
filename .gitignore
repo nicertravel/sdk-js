@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Fetched by `bun run openapi` and prepared by `bun run generate`; package.json's nicer.openapi records the document src/ was generated from.
+openapi.json
+openapi.sdk.json
