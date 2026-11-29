@@ -246,6 +246,7 @@ export type {
   CreateItineraryDocumentResponse as CreateItineraryDocumentResponse$,
   CreateQuoteRequest as CreateQuoteRequest$,
   CreateTravelersTripBody,
+  CreateTravelersTripResponse as CreateTravelersTripResponse$,
   CurrencyCode,
   CurrencyTotal,
   Deleted,
@@ -404,6 +405,7 @@ export type {
   SupplierContact,
   SupplierCreateBody,
   SupplierDetail,
+  SupplierDirectoryRow,
   SupplierProduction,
   SupplierProfile,
   SupplierSuggestion,
@@ -433,7 +435,6 @@ export type {
   TravelersTripToggleArchiveBody,
   TravelersTripToggleArchiveResponse as TravelersTripToggleArchiveResponse$,
   UpdateTravelersTripBody,
-  UpdateTravelersTripResponse as UpdateTravelersTripResponse$,
   UpdateTripItineraryBody,
   UploadLink,
 } from "./models.js";

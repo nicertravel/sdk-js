@@ -53,6 +53,7 @@ import {
   type CreateItineraryDocumentResponse as CreateItineraryDocumentResponse$,
   type CreateQuoteRequest as CreateQuoteRequest$,
   type CreateTravelersTripBody,
+  type CreateTravelersTripResponse as CreateTravelersTripResponse$,
   type CurrencyCode,
   type DiscoverCarRentalDetailsResponse as DiscoverCarRentalDetailsResponse$,
   type DiscoverCarRentalsResponse as DiscoverCarRentalsResponse$,
@@ -127,7 +128,6 @@ import {
   type TravelersTripToggleArchiveBody,
   type TravelersTripToggleArchiveResponse as TravelersTripToggleArchiveResponse$,
   type UpdateTravelersTripBody,
-  type UpdateTravelersTripResponse as UpdateTravelersTripResponse$,
   type UpdateTripItineraryBody,
 } from "./models.js";
 import {
@@ -167,7 +167,8 @@ export interface Client {
    * a booking selection and writes the segment, in one call. Adding the same
    * offer to the same trip again returns the segment already there. `status` is
    * `OK` with the segment id, or `UNAVAILABLE` when the offer is gone (search
-   * again).
+   * again). A Sabre offer with no DK to book with (the advisor has none and the
+   * agency has no default DK) is refused with 422 `BOOKING_SABRE_DK_REQUIRED`.
    */
   addOffer(request: AddOfferRequest, options?: RequestOptions): Promise<AddOfferResponse>;
   /**
@@ -367,17 +368,37 @@ export interface Client {
    * A commission report of the company, keyset-paged (50 rows by default, at
    * most 200), with totals per currency over the whole report.
    * PRODUCTION_BY_SUPPLIER, PRODUCTION_BY_ADVISOR and PRODUCTION_BY_DESTINATION
-   * (by the supplier's country) add up the items of whole months as they stand
+   * (by the supplier's country) add up the items of whole months, by when their
+   * travel ends (`basis` TRAVEL_END, the default), starts (TRAVEL_START, Sion's
+   * Check In) or they were booked (BOOKED, Sion's Created At), as they stand
    * when read (an item booked with a supplier since merged counts under the
    * survivor), largest expected first; PRODUCTION_BY_CLIENT reads the items by
    * client name; RECEIVABLES_AGING is what suppliers owe today by aging bucket,
    * largest balance first; RECONCILIATION_EXCEPTIONS lists unmatched and
-   * pending-review lines, overpaid items and pending claims, newest first. The
+   * pending-review lines, overpaid items and pending claims, newest first;
+   * SUPPLIER_DIRECTORY lists every supplier the company sees (Nicer's shared
+   * directory and its own, merged ones under their survivor), first those with
+   * items in the period's whole months by revenue in the reporting currency (US
+   * dollars), then the others by name, filtered by name, supplier kind,
+   * verification, country and city, preferred programs and agency identifiers,
+   * with the totals of the period it compares with (`compare`: PREVIOUS_PERIOD,
+   * the default, the same number of whole months just before;
+   * SAME_PERIOD_LAST_YEAR the same days a year earlier; NONE none), and an
+   * exact count of the suppliers up to 10,000. Production and receivables rows
+   * also carry their amounts in the reporting currency (`reporting…`) and the
+   * report its `reportingTotals`, every currency added up, in
+   * `reportingCurrency`, counted as Sion counts them: each item converts on its
+   * own and rounds half up, its revenue at its frozen rate (the check-out
+   * day's, frozen when its first money arrived or it was written off; the
+   * latest rate on or before today until then), its commission what it received
+   * once paid (dollars as they arrived), else its expected amount at today's
+   * rate. An item that needs today's rate in a currency with none is left out,
+   * its row reads null and its currency is in `unconvertedCurrencies`. The
    * period is the current year unless `from` or `to` is given. Advisors read
-   * production and receivables of their own bookings only; the other reports
-   * are for agency admins and finance staff (403 otherwise); a parameter the
-   * report does not take answers 400. Finance staff may read any company,
-   * audited.
+   * production, receivables and the directory of their own bookings only; the
+   * other reports are for agency admins and finance staff (403 otherwise); a
+   * parameter the report does not take answers 400. Finance staff may read any
+   * company, audited.
    */
   commissionReportGet(request: CommissionReportGetRequest, options?: RequestOptions): Promise<CommissionReportGetResponse>;
   /**
@@ -386,9 +407,17 @@ export interface Client {
    * The commission dashboard for the same filter as the list: totals per
    * currency (expected, received, balance, overdue, due in the next 30 days),
    * counts and amounts by status and by aging bucket, and the ten suppliers
-   * that owe the most. Without `from`/`to` the period is the current calendar
-   * year on the date field. Cancelled, written-off and non-commissionable items
-   * count by status but not in balances.
+   * that owe the most; and the same in the reporting currency
+   * (`reportingTotals`, `reportingByStatus` with the revenue,
+   * `reportingByAgingBucket`, `reportingTopSuppliers`, in `reportingCurrency`,
+   * US dollars, counted as Sion counts them: each item's revenue at its rate
+   * frozen when its first money arrived or it was written off, today's until
+   * then; its commission what it received once paid, else its expected amount
+   * at today's rate; items needing a rate their currency lacks are left out and
+   * named in `unconvertedCurrencies`). Without `from`/`to` the period is the
+   * current calendar year on the date field. Cancelled and written-off items
+   * count by status but not in balances; an item that earns nothing reads
+   * UPCOMING until its travel ends, then PAID.
    */
   commissionSummaryGet(request?: CommissionSummaryGetRequest, options?: RequestOptions): Promise<CommissionSummaryGetResponse>;
   /**
@@ -398,12 +427,13 @@ export interface Client {
    * selection that stays bookable until `bookableUntil` (retained 30 days).
    * Requires an authenticated company user and an `Idempotency-Key`; replaying
    * the key with a different body returns 409
-   * `BOOKING_SELECTION_IDEMPOTENCY_CONFLICT`, and an expired or unknown offer
-   * returns 409 `BOOKING_OFFER_UNAVAILABLE`. Returns the selection id and a
-   * preview of product, price and payment terms; the preview carries the
-   * commercial snapshot (expected commission and earnings) only for the
-   * agency's advisors and admins and for Nicer staff, and leaves it out for
-   * travelers.
+   * `BOOKING_SELECTION_IDEMPOTENCY_CONFLICT`, an expired or unknown offer
+   * returns 409 `BOOKING_OFFER_UNAVAILABLE`, and a Sabre offer with no DK to
+   * book with (the advisor has none and the agency has no default DK) returns
+   * 422 `BOOKING_SABRE_DK_REQUIRED`. Returns the selection id and a preview of
+   * product, price and payment terms; the preview carries the commercial
+   * snapshot (expected commission and earnings) only for the agency's advisors
+   * and admins and for Nicer staff, and leaves it out for travelers.
    */
   createBookingSelection(request: CreateBookingSelectionRequest, options?: RequestOptions): Promise<CreateBookingSelectionResponse>;
   /**
@@ -437,7 +467,9 @@ export interface Client {
    * `requiresAcceptance`) or `UNAVAILABLE` with a `reasonCode`. The quote
    * carries the commercial snapshot (expected commission and earnings) only for
    * the agency's advisors and admins and for Nicer staff; travelers and
-   * anonymous callers get the quote without it.
+   * anonymous callers get the quote without it. A Sabre offer books under the
+   * advisor's own DK, else the agency's default DK; with neither, the quote is
+   * refused with 422 `BOOKING_SABRE_DK_REQUIRED` before Sabre is called.
    */
   createQuote(request: CreateQuoteRequest, options?: RequestOptions): Promise<CreateQuoteResponse>;
   /**
@@ -1407,16 +1439,25 @@ export type CommissionItemsListResponse = CommissionItemsListResponse$;
 export interface CommissionReportGetRequest {
   reportKind: string;
   advisorUserId?: string;
-  basis?: "TRAVEL_END" | "BOOKED";
+  basis?: "TRAVEL_END" | "BOOKED" | "TRAVEL_START";
   category?: string;
+  city?: string;
+  compare?: "PREVIOUS_PERIOD" | "SAME_PERIOD_LAST_YEAR" | "NONE";
+  countryCode?: string;
   currency?: CurrencyCode;
   cursor?: string;
   exception?: string;
   from?: string;
+  hasBookings?: "true" | "false";
+  identifierId?: string;
   kind?: string;
   limit?: number;
+  programId?: string;
+  q?: string;
   supplierId?: string;
+  supplierKind?: string;
   to?: string;
+  verified?: "true" | "false";
 }
 
 export type CommissionReportGetResponse = CommissionReport;
@@ -1463,7 +1504,7 @@ export type CreateQuoteResponse = QuoteOutcomeResponse;
 
 export type CreateTravelersTripRequest = CreateTravelersTripBody;
 
-export type CreateTravelersTripResponse = UpdateTravelersTripResponse$;
+export type CreateTravelersTripResponse = CreateTravelersTripResponse$;
 
 export interface DeleteFavoriteRequest {
   kind: "HOTEL" | "ACTIVITY";
@@ -1532,6 +1573,8 @@ export interface DiscoverFlightsRequest {
   currency?: CurrencyCode;
   airlines?: string;
   stops?: string;
+  via?: string;
+  excludeAirportChanges?: "true" | "false";
   maxConnections?: number;
   minPrice?: number;
   maxPrice?: number;
@@ -1548,7 +1591,7 @@ export interface DiscoverFlightsRequest {
    * How results are listed: best match, price (or -price), shortest duration,
    * earliest (or latest, with -) departure or arrival, or fewest stops. best
    * weighs 10% over the lowest price like 20% over the shortest duration or one
-   * more connection.
+   * more stop.
    */
   sort?: FlightSort;
   page?: number;
@@ -2068,7 +2111,7 @@ export type TravelersTripInviteRequest = {
   travelersTripId: string;
 } & TravelersTripInviteBody;
 
-export type TravelersTripInviteResponse = UpdateTravelersTripResponse$;
+export type TravelersTripInviteResponse = CreateTravelersTripResponse$;
 
 export type TravelersTripToggleArchiveRequest = {
   travelersTripId: string;
@@ -2080,7 +2123,7 @@ export type UpdateTravelersTripRequest = {
   travelersTripId: string;
 } & UpdateTravelersTripBody;
 
-export type UpdateTravelersTripResponse = UpdateTravelersTripResponse$;
+export type UpdateTravelersTripResponse = CreateTravelersTripResponse$;
 
 export type UpdateTripItineraryRequest = {
   tripItineraryId: string;
@@ -2211,7 +2254,7 @@ const CommissionItemsListOperation: Operation = {
 const CommissionReportGetOperation: Operation = {
   method: "GET",
   route: "/commerce/commission-reports/{reportKind}",
-  query: { advisorUserId: "advisorUserId", basis: "basis", category: "category", currency: "currency", cursor: "cursor", exception: "exception", from: "from", kind: "kind", limit: "limit", supplierId: "supplierId", to: "to" },
+  query: { advisorUserId: "advisorUserId", basis: "basis", category: "category", city: "city", compare: "compare", countryCode: "countryCode", currency: "currency", cursor: "cursor", exception: "exception", from: "from", hasBookings: "hasBookings", identifierId: "identifierId", kind: "kind", limit: "limit", programId: "programId", q: "q", supplierId: "supplierId", supplierKind: "supplierKind", to: "to", verified: "verified" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };
@@ -2303,7 +2346,7 @@ const DiscoverFlightDetailsOperation: Operation = {
 const DiscoverFlightsOperation: Operation = {
   method: "GET",
   route: "/booking/flights",
-  query: { from: "from", to: "to", departure: "departure", return: "return", legs: "legs", adults: "adults", children: "children", infants: "infants", cabin: "cabin", cabins: "cabins", currency: "currency", airlines: "airlines", stops: "stops", maxConnections: "maxConnections", minPrice: "minPrice", maxPrice: "maxPrice", maxDuration: "maxDuration", bags: "bags", refundable: "refundable", commissionable: "commissionable", sameCabin: "sameCabin", changeable: "changeable", maxLayover: "maxLayover", departureTime: "departureTime", arrivalTime: "arrivalTime", sort: "sort", page: "page", size: "size", group: "group", slices: "slices", chosenFrom: "chosenFrom" },
+  query: { from: "from", to: "to", departure: "departure", return: "return", legs: "legs", adults: "adults", children: "children", infants: "infants", cabin: "cabin", cabins: "cabins", currency: "currency", airlines: "airlines", stops: "stops", via: "via", excludeAirportChanges: "excludeAirportChanges", maxConnections: "maxConnections", minPrice: "minPrice", maxPrice: "maxPrice", maxDuration: "maxDuration", bags: "bags", refundable: "refundable", commissionable: "commissionable", sameCabin: "sameCabin", changeable: "changeable", maxLayover: "maxLayover", departureTime: "departureTime", arrivalTime: "arrivalTime", sort: "sort", page: "page", size: "size", group: "group", slices: "slices", chosenFrom: "chosenFrom" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

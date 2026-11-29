@@ -141,8 +141,8 @@ export interface TripParticipant {
    */
   contact: PersonContact;
   /**
-   * The person's travel documents (passport, visa, national ID), up to 8; empty
-   * when there are none.
+   * The person's travel documents (passport, visa, national ID), up to 12;
+   * empty when there are none.
    */
   documents: TravelDocument[];
   /**
