@@ -25,17 +25,5 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --no-save
-      # Temporary, removed before review: regenerates src/ on this branch to produce src/options/index.ts.
-      - name: Generate from the dev document
-        env:
-          OPENAPI_URL: https://api.dev.nicer.travel/openapi.json
-        run: |
-          bun run openapi
-          bun run generate
-          git status --porcelain
-          git diff --stat
-          sha256sum src/options/index.ts
-          echo "BASE64 $(base64 -w0 src/options/index.ts)"
-          cat src/options/index.ts
       - run: bun run check-types
       - run: bun run build
