@@ -35,6 +35,12 @@ A resource can be imported alone, so an app bundles only what it calls:
 import type { Note, NoteList } from "@withnicer/sdk/notes";
 ```
 
+`@withnicer/sdk/options` exports the values of each string enum the document names, as a readonly tuple in the document's order, for a select, a filter or a check: `SalesStage` gives `salesStageOptions`, whose elements are `SalesStage` values. These export names are a proposal and may change before 1.0.0.
+
+```ts
+import { salesStageOptions } from "@withnicer/sdk/options";
+```
+
 ## What it is and is not
 
 - **One method per published operation**, under its resource. An operation without a public name is a method of the client itself, named after its `operationId`.
@@ -47,13 +53,13 @@ import type { Note, NoteList } from "@withnicer/sdk/notes";
 
 ## How it is made
 
-`src/` is Forge's output and is never edited by hand: a change to the client is a change to the API's contract, deployed, then generated here.
+`src/` is Forge's output, with `src/options/` written from the same document by `scripts/prepare.ts`, and is never edited by hand: a change to the client is a change to the API's contract, deployed, then generated here.
 
 The [Generate](.github/workflows/generate.yml) workflow:
 
 1. fetches an environment's live document (`bun run openapi`);
 2. compares its content hash, the SHA-256 of the document without `info.version`, with the one `package.json` records in `nicer.openapi`, and stops when they are equal;
-3. otherwise removes `src/`, prepares the document and runs `forge generate --target ts` (`bun run generate`), records the document's release and hash, type-checks, builds and commits to the environment's branch;
+3. otherwise removes `src/`, prepares the document and its option lists and runs `forge generate --target ts` (`bun run generate`), records the document's release and hash, type-checks, builds and commits to the environment's branch;
 4. starts [Publish](.github/workflows/publish.yml) for that branch, once publishing is on.
 
 The backend starts it when a deploy finishes. It also runs every 6 hours for DEV, in case a signal is lost, and can be run by hand.
