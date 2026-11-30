@@ -7,5 +7,10 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  CompleteCardLinkRequest,
+  CompleteCardLinkResponse,
 } from "./client.js";
-export type { CommercePaymentMethodsCompleteCardLinkCreateResponse } from "./models.js";
+export type {
+  CommercePaymentMethodsCompleteCardLinkBody,
+  CommercePaymentMethodsCompleteCardLinkResponse,
+} from "./models.js";

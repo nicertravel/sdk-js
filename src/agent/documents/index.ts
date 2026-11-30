@@ -9,8 +9,11 @@ export type {
   ClientOptions,
   CreateRequest,
   CreateResponse,
+  DownloadRequest,
+  DownloadResponse,
 } from "./client.js";
 export type {
   AgentDocumentsCreateBody,
   AgentDocumentsCreateResponse,
+  AgentDocumentsDownloadBody,
 } from "./models.js";

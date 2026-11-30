@@ -108,9 +108,24 @@ export interface TravelersTripGetResponse {
   who?: "solo" | "withKids" | "partner" | "group";
 }
 
+export interface TravelersTripInviteBody {
+  email?: string;
+  familyName?: string;
+  givenName?: string;
+  phoneNumber?: string;
+}
+
 export interface TravelersTripListResponse {
   items: { assignedAdvisorUserId?: string | null; associatedChatId?: string | null; associatedTripItineraryId?: string | null; associatedUserIds: string[]; companyName: string; createdAt: string; destinations: Destination[]; hasActivity?: boolean; isArchived: boolean; primaryTravelerUserId: string; status: TripItineraryStatus; travelers?: { adults?: number; children?: number }; travelersTripId: string; tripEndDate: string; tripStartDate: string; tripTitle: string; updatedAt: string }[];
   nextToken?: string | number | null;
+}
+
+export interface TravelersTripToggleArchiveBody {
+  isArchived: boolean;
+}
+
+export interface TravelersTripToggleArchiveResponse {
+  isArchived: boolean;
 }
 
 export interface TravelersTripUpdateBody {

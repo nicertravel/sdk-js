@@ -11,4 +11,14 @@ export type {
   GetResponse,
   ListRequest,
   ListResponse,
+  ReplyRequest,
+  ReplyResponse,
+  ToggleArchiveRequest,
+  ToggleArchiveResponse,
 } from "./client.js";
+export type {
+  ChatReplyBody,
+  ChatReplyResponse,
+  ChatToggleArchiveBody,
+  ChatToggleArchiveResponse,
+} from "./models.js";

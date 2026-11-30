@@ -7,10 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import {
-  type Client as ResendClient,
-  bind as bindResend,
-} from "./resend/client.js";
+import type { IdentityInviteResendResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -44,7 +41,18 @@ export interface Client {
    * the agency's; anyone else only one they sent.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
-  readonly resend: ResendClient;
+  /**
+   * Resend a staff invitation
+   *
+   * Sends a pending staff invitation of the agency the request acts for again,
+   * found by the email or the phoneNumber it went to, and gives it seven more
+   * days; at most four times. Agency admins only. Errors: 400
+   * ERROR_MALFORMED_BODY without an email or a phone number, 404
+   * ERROR_ITEM_NOT_FOUND without a pending staff invitation for it that the
+   * caller may resend, 403 ERROR_UNAUTHORIZED for a caller who is not an admin,
+   * 409 ERROR_INVITE_RESEND_LIMIT_EXCEEDED past the fourth time.
+   */
+  resend(request?: ResendRequest, options?: RequestOptions): Promise<ResendResponse>;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -52,13 +60,10 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let resendClient: ResendClient | undefined;
   return {
     create: (request, options) => transport.send(CreateOperation, request, options),
     delete: (request, options) => transport.send(DeleteOperation, request, options),
-    get resend() {
-      return (resendClient ??= bindResend(transport));
-    },
+    resend: (request, options) => transport.send(ResendOperation, request, options),
   };
 }
 
@@ -73,6 +78,10 @@ export interface DeleteRequest {
 
 export type DeleteResponse = void;
 
+export interface ResendRequest {}
+
+export type ResendResponse = IdentityInviteResendResponse;
+
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/invite",
@@ -82,5 +91,12 @@ const CreateOperation: Operation = {
 const DeleteOperation: Operation = {
   method: "DELETE",
   route: "/identity/{userId}/invite/{inviteId}",
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const ResendOperation: Operation = {
+  method: "POST",
+  route: "/identity/invite/resend",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

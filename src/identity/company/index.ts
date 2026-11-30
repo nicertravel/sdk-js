@@ -13,6 +13,8 @@ export type {
   GetResponse,
   ListRequest,
   ListResponse,
+  SwitchRequest,
+  SwitchResponse,
   UpdateRequest,
   UpdateResponse,
 } from "./client.js";
@@ -20,5 +22,6 @@ export type {
   Company,
   IdentityCompanyCreateBody,
   IdentityCompanyListResponse,
+  IdentityCompanySwitchResponse,
   IdentityCompanyUpdateBody,
 } from "./models.js";

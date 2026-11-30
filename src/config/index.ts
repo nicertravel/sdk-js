@@ -9,6 +9,6 @@ export type {
   ClientOptions,
   GetRequest,
   GetResponse,
-  SubmitRequest,
-  SubmitResponse,
+  UpdateRequest,
+  UpdateResponse,
 } from "./client.js";

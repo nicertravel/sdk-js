@@ -9,8 +9,8 @@ import {
 } from "../../../_/index.js";
 import type {
   AgentMcpAuthorizationsGetResponse,
-  AgentMcpAuthorizationsSubmitBody,
-  AgentMcpAuthorizationsSubmitResponse,
+  AgentMcpAuthorizationsUpdateBody,
+  AgentMcpAuthorizationsUpdateResponse,
 } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -66,7 +66,7 @@ export interface Client {
    * approving with 20 connections held; 429 `ERROR_RATE_LIMIT` past 10
    * decisions an hour.
    */
-  submit(request: SubmitRequest, options?: RequestOptions): Promise<SubmitResponse>;
+  update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -76,7 +76,7 @@ export function createClient(options: ClientOptions): Client {
 export function bind(transport: Transport): Client {
   return {
     get: (request, options) => transport.send(GetOperation, request, options),
-    submit: (request, options) => transport.send(SubmitOperation, request, options),
+    update: (request, options) => transport.send(UpdateOperation, request, options),
   };
 }
 
@@ -86,11 +86,11 @@ export interface GetRequest {
 
 export type GetResponse = AgentMcpAuthorizationsGetResponse;
 
-export type SubmitRequest = {
+export type UpdateRequest = {
   requestId: string;
-} & AgentMcpAuthorizationsSubmitBody;
+} & AgentMcpAuthorizationsUpdateBody;
 
-export type SubmitResponse = AgentMcpAuthorizationsSubmitResponse;
+export type UpdateResponse = AgentMcpAuthorizationsUpdateResponse;
 
 const GetOperation: Operation = {
   method: "GET",
@@ -99,7 +99,7 @@ const GetOperation: Operation = {
   errors: { "400": true, "401": true, "403": true },
 };
 
-const SubmitOperation: Operation = {
+const UpdateOperation: Operation = {
   method: "POST",
   route: "/agent/mcp/authorizations/{requestId}",
   body: "flat",

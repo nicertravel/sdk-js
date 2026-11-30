@@ -24,7 +24,12 @@ export interface IdentityAgreementListResponse {
   items: Agreement[];
 }
 
-export interface IdentityAgreementSignCreateResponse {
+export interface IdentityAgreementSignBody {
+  agreementId: string;
+  signature: string;
+}
+
+export interface IdentityAgreementSignResponse {
   acceptedAt: string;
   agreementId: string;
   companyName: string;

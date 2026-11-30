@@ -10,3 +10,7 @@ export interface AgentDocumentsCreateBody {
 export interface AgentDocumentsCreateResponse {
   documents: { key: string; mediaType: "application/pdf" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document" | "text/plain" | "text/markdown" | "text/csv" | "text/html" | "image/png" | "image/jpeg"; name: string }[];
 }
+
+export interface AgentDocumentsDownloadBody {
+  key: string;
+}

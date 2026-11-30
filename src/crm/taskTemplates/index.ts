@@ -7,4 +7,7 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  ApplyRequest,
+  ApplyResponse,
 } from "./client.js";
+export type { TaskTemplateApply } from "./models.js";

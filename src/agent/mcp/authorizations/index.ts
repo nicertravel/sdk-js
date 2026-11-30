@@ -9,11 +9,11 @@ export type {
   ClientOptions,
   GetRequest,
   GetResponse,
-  SubmitRequest,
-  SubmitResponse,
+  UpdateRequest,
+  UpdateResponse,
 } from "./client.js";
 export type {
   AgentMcpAuthorizationsGetResponse,
-  AgentMcpAuthorizationsSubmitBody,
-  AgentMcpAuthorizationsSubmitResponse,
+  AgentMcpAuthorizationsUpdateBody,
+  AgentMcpAuthorizationsUpdateResponse,
 } from "./models.js";

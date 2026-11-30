@@ -7,10 +7,10 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import {
-  type Client as ResolveClient,
-  bind as bindResolve,
-} from "./resolve/client.js";
+import type {
+  IdentityUsersResolveBody,
+  IdentityUsersResolveResponse,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -32,7 +32,15 @@ export interface Client {
    * admins only. Errors: 400 ERROR_UNAUTHORIZED for any other caller.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
-  readonly resolve: ResolveClient;
+  /**
+   * Get the names of users
+   *
+   * Returns the names and avatars of up to 200 users by id, with the agency's
+   * AI assistant user first when its id is among them. Only the caller and the
+   * people who share an active agency with them are resolved (anyone for Nicer
+   * staff); the other ids are left out, as unknown ones are.
+   */
+  resolve(request: ResolveRequest, options?: RequestOptions): Promise<ResolveResponse>;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -40,12 +48,9 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let resolveClient: ResolveClient | undefined;
   return {
     list: (request, options) => transport.send(ListOperation, request, options),
-    get resolve() {
-      return (resolveClient ??= bindResolve(transport));
-    },
+    resolve: (request, options) => transport.send(ResolveOperation, request, options),
   };
 }
 
@@ -53,8 +58,20 @@ export interface ListRequest {}
 
 export type ListResponse = void;
 
+export type ResolveRequest = IdentityUsersResolveBody;
+
+export type ResolveResponse = IdentityUsersResolveResponse;
+
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/users",
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const ResolveOperation: Operation = {
+  method: "POST",
+  route: "/identity/users/resolve",
+  body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

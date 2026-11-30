@@ -7,8 +7,20 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  EmailConnectionRequest,
+  EmailConnectionResponse,
+  RephraseRequest,
+  RephraseResponse,
+  RoomDescriptionRequest,
+  RoomDescriptionResponse,
 } from "./client.js";
 export type {
+  AgentEmailConnectionBody,
+  AgentEmailConnectionResponse,
   AgentMcpConnectionsDeleteResponse,
   AgentMcpConnectionsListResponse,
+  AgentRephraseBody,
+  AgentRephraseResponse,
+  AgentRoomDescriptionBody,
+  AgentRoomDescriptionResponse,
 } from "./models.js";

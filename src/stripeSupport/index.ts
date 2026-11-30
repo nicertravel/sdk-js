@@ -7,4 +7,6 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  WebhookRequest,
+  WebhookResponse,
 } from "./client.js";

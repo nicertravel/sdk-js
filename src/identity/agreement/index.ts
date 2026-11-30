@@ -11,10 +11,13 @@ export type {
   CreateResponse,
   ListRequest,
   ListResponse,
+  SignRequest,
+  SignResponse,
 } from "./client.js";
 export type {
   Agreement,
   IdentityAgreementCreateBody,
   IdentityAgreementListResponse,
-  IdentityAgreementSignCreateResponse,
+  IdentityAgreementSignBody,
+  IdentityAgreementSignResponse,
 } from "./models.js";

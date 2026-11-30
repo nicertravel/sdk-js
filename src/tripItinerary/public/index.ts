@@ -7,4 +7,14 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  ApproveSegmentRequest,
+  ApproveSegmentResponse,
+  SelectOptionSegmentRequest,
+  SelectOptionSegmentResponse,
 } from "./client.js";
+export type {
+  TripItineraryPublicApproveSegmentBody,
+  TripItineraryPublicApproveSegmentResponse,
+  TripItineraryPublicSelectOptionSegmentBody,
+  TripItineraryPublicSelectOptionSegmentResponse,
+} from "./models.js";

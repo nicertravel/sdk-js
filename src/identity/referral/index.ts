@@ -7,4 +7,10 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  ClaimRequest,
+  ClaimResponse,
 } from "./client.js";
+export type {
+  IdentityReferralClaimBody,
+  IdentityReferralClaimResponse,
+} from "./models.js";

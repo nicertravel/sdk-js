@@ -11,4 +11,7 @@ export type {
   CreateResponse,
   DeleteRequest,
   DeleteResponse,
+  ResendRequest,
+  ResendResponse,
 } from "./client.js";
+export type { IdentityInviteResendResponse } from "./models.js";

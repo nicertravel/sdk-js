@@ -7,4 +7,10 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  StatusRequest,
+  StatusResponse,
 } from "./client.js";
+export type {
+  IdentityJoinRegistrationStatusBody,
+  IdentityJoinRegistrationStatusResponse,
+} from "./models.js";

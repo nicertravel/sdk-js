@@ -43,7 +43,7 @@ export interface AgentMcpAuthorizationsGetResponse {
   surface: "ADVISOR" | "INTERNAL";
 }
 
-export interface AgentMcpAuthorizationsSubmitBody {
+export interface AgentMcpAuthorizationsUpdateBody {
   /**
    * Only with APPROVE: the access the person picked, READ, WRITE or MONEY,
    * whatever the client's scopes asked. Left out, the access the consent page
@@ -58,7 +58,7 @@ export interface AgentMcpAuthorizationsSubmitBody {
   decision: "APPROVE" | "DENY";
 }
 
-export interface AgentMcpAuthorizationsSubmitResponse {
+export interface AgentMcpAuthorizationsUpdateResponse {
   /**
    * The client's redirect URI with the authorization response in its query:
    * code, state and iss when approved (RFC 6749 §4.1.2, RFC 9207), or

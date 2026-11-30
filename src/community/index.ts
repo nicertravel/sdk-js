@@ -7,4 +7,7 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  AuthRequest,
+  AuthResponse,
 } from "./client.js";
+export type { CommunityAuthResponse } from "./models.js";

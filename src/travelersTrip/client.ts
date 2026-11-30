@@ -11,21 +11,16 @@ import {
   type Client as HeaderPhotosClient,
   bind as bindHeaderPhotos,
 } from "./headerPhotos/client.js";
-import {
-  type Client as InviteClient,
-  bind as bindInvite,
-} from "./invite/client.js";
 import type {
   TravelersTripCreateBody,
   TravelersTripCreateResponse,
   TravelersTripGetResponse,
+  TravelersTripInviteBody,
   TravelersTripListResponse,
+  TravelersTripToggleArchiveBody,
+  TravelersTripToggleArchiveResponse,
   TravelersTripUpdateBody,
 } from "./models.js";
-import {
-  type Client as ToggleArchiveClient,
-  bind as bindToggleArchive,
-} from "./toggleArchive/client.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -58,6 +53,18 @@ export interface Client {
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
+   * Invite a traveler to a trip
+   *
+   * Invites a travel companion to a trip. A phone number, an email address or a
+   * name is enough. A person with a Nicer account joins the trip at once; a
+   * person without one becomes a traveler of the agency on the trip in the CRM,
+   * and joins the trip when they sign up, so a group can be assembled before
+   * everyone has an account. Returns the trip. Anyone who can see the trip may
+   * call it: the people on it, its advisor of record, the admins of the agency
+   * that owns it and Nicer staff.
+   */
+  invite(request: InviteRequest, options?: RequestOptions): Promise<InviteResponse>;
+  /**
    * List trips
    *
    * Returns one page of the trips the caller belongs to, newest first — 20 by
@@ -68,6 +75,16 @@ export interface Client {
    * archived as they are listed.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
+  /**
+   * Archive or restore a trip
+   *
+   * Archives or restores a trip for the caller only. Archiving hides the trip
+   * from their list and their inbox; everyone else on the trip keeps seeing it.
+   * Nothing is deleted. Anyone who can see the trip may call it: the people on
+   * it, its advisor of record, the admins of the agency that owns it and Nicer
+   * staff.
+   */
+  toggleArchive(request: ToggleArchiveRequest, options?: RequestOptions): Promise<ToggleArchiveResponse>;
   /**
    * Update a trip
    *
@@ -81,8 +98,6 @@ export interface Client {
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
   readonly headerPhotos: HeaderPhotosClient;
-  readonly invite: InviteClient;
-  readonly toggleArchive: ToggleArchiveClient;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -91,21 +106,15 @@ export function createClient(options: ClientOptions): Client {
 
 export function bind(transport: Transport): Client {
   let headerPhotosClient: HeaderPhotosClient | undefined;
-  let inviteClient: InviteClient | undefined;
-  let toggleArchiveClient: ToggleArchiveClient | undefined;
   return {
     create: (request, options) => transport.send(CreateOperation, request, options),
     get: (request, options) => transport.send(GetOperation, request, options),
+    invite: (request, options) => transport.send(InviteOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
+    toggleArchive: (request, options) => transport.send(ToggleArchiveOperation, request, options),
     update: (request, options) => transport.send(UpdateOperation, request, options),
     get headerPhotos() {
       return (headerPhotosClient ??= bindHeaderPhotos(transport));
-    },
-    get invite() {
-      return (inviteClient ??= bindInvite(transport));
-    },
-    get toggleArchive() {
-      return (toggleArchiveClient ??= bindToggleArchive(transport));
     },
   };
 }
@@ -119,6 +128,12 @@ export interface GetRequest {
 }
 
 export type GetResponse = TravelersTripGetResponse;
+
+export type InviteRequest = {
+  travelersTripId: string;
+} & TravelersTripInviteBody;
+
+export type InviteResponse = TravelersTripCreateResponse;
 
 export interface ListRequest {
   /**
@@ -150,6 +165,12 @@ export interface ListRequest {
 
 export type ListResponse = TravelersTripListResponse;
 
+export type ToggleArchiveRequest = {
+  travelersTripId: string;
+} & TravelersTripToggleArchiveBody;
+
+export type ToggleArchiveResponse = TravelersTripToggleArchiveResponse;
+
 export type UpdateRequest = {
   travelersTripId: string;
 } & TravelersTripUpdateBody;
@@ -171,10 +192,26 @@ const GetOperation: Operation = {
   errors: { "400": true, "401": true, "403": true },
 };
 
+const InviteOperation: Operation = {
+  method: "POST",
+  route: "/travelers-trip/{travelersTripId}/invite",
+  body: "flat",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
 const ListOperation: Operation = {
   method: "GET",
   route: "/travelers-trip",
   query: { fields: "fields", filter: "filter", limit: "limit", nextToken: "nextToken", sort: "sort" },
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const ToggleArchiveOperation: Operation = {
+  method: "POST",
+  route: "/travelers-trip/{travelersTripId}/toggle-archive",
+  body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

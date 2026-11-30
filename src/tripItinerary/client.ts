@@ -15,9 +15,14 @@ import {
   type Client as DocumentsClient,
   bind as bindDocuments,
 } from "./documents/client.js";
-import type {
-  TripItineraryUpdateBody,
-  TripItineraryUpdateResponse,
+import {
+  type TripItinerarySegmentBody,
+  TripItinerarySegmentBodyCodec,
+  type TripItinerarySendBody,
+  type TripItineraryUpdateBody,
+  type TripItineraryUpdateResponse,
+  type TripItineraryWebhookBody,
+  TripItineraryWebhookBodyCodec,
 } from "./models.js";
 import {
   type Client as OffersClient,
@@ -27,15 +32,6 @@ import {
   type Client as PublicClient,
   bind as bindPublic,
 } from "./public/client.js";
-import {
-  type Client as SegmentClient,
-  bind as bindSegment,
-} from "./segment/client.js";
-import { type Client as SendClient, bind as bindSend } from "./send/client.js";
-import {
-  type Client as WebhookClient,
-  bind as bindWebhook,
-} from "./webhook/client.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -76,6 +72,23 @@ export interface Client {
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
+   * Add, edit or remove segments
+   *
+   * Applies a list of operations to one itinerary's segments and
+   * re-synchronises the trip dates. `add` may omit the segment id — the API
+   * derives a stable one from the content, so repeating the same add is a no-op
+   * rather than a duplicate. A segment that is paid, held or booked is frozen:
+   * `update` and `delete` on it are refused. Prices are minor units (cents).
+   */
+  segment(request: SegmentRequest, options?: RequestOptions): Promise<SegmentResponse>;
+  /**
+   * Send an itinerary to travelers
+   *
+   * Emails the itinerary to the travelers and records the delivery, returning
+   * the itinerary together with the addresses it went to. Requires an advisor.
+   */
+  send(request: SendRequest, options?: RequestOptions): Promise<SendResponse>;
+  /**
    * Update a trip itinerary
    *
    * Changes the itinerary's status, mode, trip cost, notes or attachments, and
@@ -84,13 +97,22 @@ export interface Client {
    * sum of the segments. Requires an advisor.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
+  /**
+   * Add itinerary segments from a partner
+   *
+   * Appends segments to a trip itinerary on behalf of an integration partner
+   * and re-synchronizes the trip dates. Not anonymous: the request must carry
+   * `x-nicer-webhook-timestamp`, `x-nicer-webhook-signature` and
+   * `Idempotency-Key`, and the handler verifies an HMAC-SHA256 signature over
+   * the raw body, rejecting anything outside a five-minute window with 401
+   * `WEBHOOK_SIGNATURE_INVALID`. A segment id already present on the itinerary
+   * returns 409 `WEBHOOK_SEGMENT_ALREADY_EXISTS`.
+   */
+  webhook(request: WebhookRequest, options?: RequestOptions): Promise<WebhookResponse>;
   readonly agentView: AgentViewClient;
   readonly documents: DocumentsClient;
   readonly offers: OffersClient;
   readonly public: PublicClient;
-  readonly segment: SegmentClient;
-  readonly send: SendClient;
-  readonly webhook: WebhookClient;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -102,13 +124,13 @@ export function bind(transport: Transport): Client {
   let documentsClient: DocumentsClient | undefined;
   let offersClient: OffersClient | undefined;
   let publicClient: PublicClient | undefined;
-  let segmentClient: SegmentClient | undefined;
-  let sendClient: SendClient | undefined;
-  let webhookClient: WebhookClient | undefined;
   return {
     get: (request, options) => transport.send(GetOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
+    segment: (request, options) => transport.send(SegmentOperation, request, options),
+    send: (request, options) => transport.send(SendOperation, request, options),
     update: (request, options) => transport.send(UpdateOperation, request, options),
+    webhook: (request, options) => transport.send(WebhookOperation, request, options),
     get agentView() {
       return (agentViewClient ??= bindAgentView(transport));
     },
@@ -120,15 +142,6 @@ export function bind(transport: Transport): Client {
     },
     get public() {
       return (publicClient ??= bindPublic(transport));
-    },
-    get segment() {
-      return (segmentClient ??= bindSegment(transport));
-    },
-    get send() {
-      return (sendClient ??= bindSend(transport));
-    },
-    get webhook() {
-      return (webhookClient ??= bindWebhook(transport));
     },
   };
 }
@@ -152,11 +165,31 @@ export interface ListRequest {}
 
 export type ListResponse = void;
 
+export interface SegmentRequest {
+  tripItineraryId: string;
+  body: TripItinerarySegmentBody;
+}
+
+export type SegmentResponse = void;
+
+export type SendRequest = {
+  tripItineraryId: string;
+} & TripItinerarySendBody;
+
+export type SendResponse = void;
+
 export type UpdateRequest = {
   tripItineraryId: string;
 } & TripItineraryUpdateBody;
 
 export type UpdateResponse = TripItineraryUpdateResponse;
+
+export interface WebhookRequest {
+  tripItineraryId: string;
+  body: TripItineraryWebhookBody;
+}
+
+export type WebhookResponse = void;
 
 const GetOperation: Operation = {
   method: "GET",
@@ -171,10 +204,33 @@ const ListOperation: Operation = {
   errors: { "400": true, "401": true, "403": true },
 };
 
+const SegmentOperation: Operation = {
+  method: "POST",
+  route: "/trip-itinerary/{tripItineraryId}/segment",
+  body: "nested",
+  request: TripItinerarySegmentBodyCodec,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const SendOperation: Operation = {
+  method: "POST",
+  route: "/trip-itinerary/{tripItineraryId}/send",
+  body: "flat",
+  errors: { "400": true, "401": true, "403": true },
+};
+
 const UpdateOperation: Operation = {
   method: "PUT",
   route: "/trip-itinerary/{tripItineraryId}",
   body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },
+};
+
+const WebhookOperation: Operation = {
+  method: "POST",
+  route: "/trip-itinerary/{tripItineraryId}/webhook",
+  body: "nested",
+  request: TripItineraryWebhookBodyCodec,
+  errors: { "400": true, "401": true },
 };

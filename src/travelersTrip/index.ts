@@ -11,8 +11,12 @@ export type {
   CreateResponse,
   GetRequest,
   GetResponse,
+  InviteRequest,
+  InviteResponse,
   ListRequest,
   ListResponse,
+  ToggleArchiveRequest,
+  ToggleArchiveResponse,
   UpdateRequest,
   UpdateResponse,
 } from "./client.js";
@@ -20,6 +24,9 @@ export type {
   TravelersTripCreateBody,
   TravelersTripCreateResponse,
   TravelersTripGetResponse,
+  TravelersTripInviteBody,
   TravelersTripListResponse,
+  TravelersTripToggleArchiveBody,
+  TravelersTripToggleArchiveResponse,
   TravelersTripUpdateBody,
 } from "./models.js";

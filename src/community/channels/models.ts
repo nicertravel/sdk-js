@@ -51,6 +51,14 @@ export interface CommunityChannelPage {
   nextCursor?: string;
 }
 
+export interface CommunityChannelsArchiveResponse {
+  archived: true;
+  /**
+   * The channel that was deleted.
+   */
+  channelId: string;
+}
+
 export interface CommunityChannelsCreateBody {
   autoJoin?: boolean;
   description?: string;
@@ -71,6 +79,22 @@ export interface CommunityChannelsGetResponse {
    * a creator-only channel.
    */
   writers: { isCreator: boolean; userId: string }[];
+}
+
+export interface CommunityChannelsJoinResponse {
+  /**
+   * The channel the caller is in now.
+   */
+  channelId: string;
+  joined: true;
+}
+
+export interface CommunityChannelsLeaveResponse {
+  /**
+   * The channel the caller is no longer in.
+   */
+  channelId: string;
+  left: true;
 }
 
 export interface CommunityChannelsUpdateBody {

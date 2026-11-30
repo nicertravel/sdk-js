@@ -39,7 +39,7 @@ export interface Client {
    * A row that already exists is never overwritten. Only Nicer staff may create
    * an AppVersion row; an agency admin gets 403.
    */
-  submit(request: SubmitRequest, options?: RequestOptions): Promise<SubmitResponse>;
+  update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
   readonly promotion: PromotionClient;
 }
 
@@ -51,7 +51,7 @@ export function bind(transport: Transport): Client {
   let promotionClient: PromotionClient | undefined;
   return {
     get: (request, options) => transport.send(GetOperation, request, options),
-    submit: (request, options) => transport.send(SubmitOperation, request, options),
+    update: (request, options) => transport.send(UpdateOperation, request, options),
     get promotion() {
       return (promotionClient ??= bindPromotion(transport));
     },
@@ -65,11 +65,11 @@ export interface GetRequest {
 
 export type GetResponse = void;
 
-export interface SubmitRequest {
+export interface UpdateRequest {
   type: string;
 }
 
-export type SubmitResponse = void;
+export type UpdateResponse = void;
 
 const GetOperation: Operation = {
   method: "GET",
@@ -77,7 +77,7 @@ const GetOperation: Operation = {
   errors: { "400": true, "401": true, "403": true },
 };
 
-const SubmitOperation: Operation = {
+const UpdateOperation: Operation = {
   method: "POST",
   route: "/config/{type}",
   errors: { "400": true, "401": true, "403": true },

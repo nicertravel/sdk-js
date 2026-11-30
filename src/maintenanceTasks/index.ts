@@ -7,4 +7,7 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  SendEmailRequest,
+  SendEmailResponse,
 } from "./client.js";
+export type { MaintenanceTasksSendEmailBody } from "./models.js";

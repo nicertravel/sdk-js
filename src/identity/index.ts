@@ -7,4 +7,10 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  EmailTestRequest,
+  EmailTestResponse,
 } from "./client.js";
+export type {
+  IdentityEmailTestBody,
+  IdentityEmailTestResponse,
+} from "./models.js";

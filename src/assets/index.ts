@@ -7,4 +7,9 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  CreateGetUrlRequest,
+  CreateGetUrlResponse,
+  CreatePutUrlRequest,
+  CreatePutUrlResponse,
 } from "./client.js";
+export type { AssetsCreateGetUrlBody } from "./models.js";

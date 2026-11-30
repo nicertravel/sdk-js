@@ -7,14 +7,12 @@ import {
   type RequestOptions,
   Transport,
 } from "../_/index.js";
-import {
-  type Client as ReplyClient,
-  bind as bindReply,
-} from "./reply/client.js";
-import {
-  type Client as ToggleArchiveClient,
-  bind as bindToggleArchive,
-} from "./toggleArchive/client.js";
+import type {
+  ChatReplyBody,
+  ChatReplyResponse,
+  ChatToggleArchiveBody,
+  ChatToggleArchiveResponse,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -46,8 +44,26 @@ export interface Client {
    * otherwise.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
-  readonly reply: ReplyClient;
-  readonly toggleArchive: ToggleArchiveClient;
+  /**
+   * Post a message to a chat
+   *
+   * Appends a message, text and/or attachment URLs, to the chat, updates the
+   * channel's last-message time and the author's read mark, and emits a
+   * conversation-created event. Requires message text or at least one asset;
+   * assets must be reachable HTTPS URLs and text is capped at 10,000
+   * characters. Returns the stored row with HTML stripped from the plain text
+   * and a rendered HTML copy.
+   */
+  reply(request: ReplyRequest, options?: RequestOptions): Promise<ReplyResponse>;
+  /**
+   * Archive or unarchive a chat
+   *
+   * Sets the caller's own archive flag: on a trip chat it updates the caller's
+   * trip membership row, on a direct chat it adds or removes the caller in the
+   * archived-by set. Other participants are unaffected. The caller must be a
+   * participant. Echoes the requested state back.
+   */
+  toggleArchive(request: ToggleArchiveRequest, options?: RequestOptions): Promise<ToggleArchiveResponse>;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -55,17 +71,11 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let replyClient: ReplyClient | undefined;
-  let toggleArchiveClient: ToggleArchiveClient | undefined;
   return {
     get: (request, options) => transport.send(GetOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
-    get reply() {
-      return (replyClient ??= bindReply(transport));
-    },
-    get toggleArchive() {
-      return (toggleArchiveClient ??= bindToggleArchive(transport));
-    },
+    reply: (request, options) => transport.send(ReplyOperation, request, options),
+    toggleArchive: (request, options) => transport.send(ToggleArchiveOperation, request, options),
   };
 }
 
@@ -79,6 +89,18 @@ export interface ListRequest {}
 
 export type ListResponse = void;
 
+export type ReplyRequest = {
+  chatId: string;
+} & ChatReplyBody;
+
+export type ReplyResponse = ChatReplyResponse;
+
+export type ToggleArchiveRequest = {
+  chatId: string;
+} & ChatToggleArchiveBody;
+
+export type ToggleArchiveResponse = ChatToggleArchiveResponse;
+
 const GetOperation: Operation = {
   method: "GET",
   route: "/chat/{chatId}",
@@ -88,5 +110,21 @@ const GetOperation: Operation = {
 const ListOperation: Operation = {
   method: "GET",
   route: "/chat",
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const ReplyOperation: Operation = {
+  method: "POST",
+  route: "/chat/{chatId}/reply",
+  body: "flat",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const ToggleArchiveOperation: Operation = {
+  method: "POST",
+  route: "/chat/{chatId}/toggle-archive",
+  body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

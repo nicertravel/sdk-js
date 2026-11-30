@@ -7,7 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
-import type { CommercePaymentMethodsCompleteCardLinkCreateResponse } from "../models.js";
+import type { CommercePaymentMethodsCompleteCardLinkResponse } from "../models.js";
 import type { CommercePaymentMethodsActionsCreateBody } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -42,7 +42,7 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = CommercePaymentMethodsActionsCreateBody;
 
-export type CreateResponse = CommercePaymentMethodsCompleteCardLinkCreateResponse;
+export type CreateResponse = CommercePaymentMethodsCompleteCardLinkResponse;
 
 const CreateOperation: Operation = {
   method: "POST",

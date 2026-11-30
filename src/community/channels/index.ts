@@ -7,10 +7,16 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  ArchiveRequest,
+  ArchiveResponse,
   CreateRequest,
   CreateResponse,
   GetRequest,
   GetResponse,
+  JoinRequest,
+  JoinResponse,
+  LeaveRequest,
+  LeaveResponse,
   ListRequest,
   ListResponse,
   UpdateRequest,
@@ -19,7 +25,10 @@ export type {
 export type {
   CommunityChannel,
   CommunityChannelPage,
+  CommunityChannelsArchiveResponse,
   CommunityChannelsCreateBody,
   CommunityChannelsGetResponse,
+  CommunityChannelsJoinResponse,
+  CommunityChannelsLeaveResponse,
   CommunityChannelsUpdateBody,
 } from "./models.js";

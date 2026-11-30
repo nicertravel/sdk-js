@@ -7,4 +7,14 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  AcceptRequest,
+  AcceptResponse,
+  LookupRequest,
+  LookupResponse,
 } from "./client.js";
+export type {
+  IdentityInvitationsRegistrationAcceptBody,
+  IdentityInvitationsRegistrationAcceptResponse,
+  IdentityInvitationsRegistrationLookupBody,
+  IdentityInvitationsRegistrationLookupResponse,
+} from "./models.js";

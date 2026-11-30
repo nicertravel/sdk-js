@@ -9,4 +9,10 @@ export type {
   ClientOptions,
   ListRequest,
   ListResponse,
+  ResolveRequest,
+  ResolveResponse,
 } from "./client.js";
+export type {
+  IdentityUsersResolveBody,
+  IdentityUsersResolveResponse,
+} from "./models.js";

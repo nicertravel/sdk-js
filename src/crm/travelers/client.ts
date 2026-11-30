@@ -8,22 +8,15 @@ import {
   Transport,
 } from "../../_/index.js";
 import type { Deleted, TravelerStage, TravelerTag } from "../models.js";
-import {
-  type Client as ImportClient,
-  bind as bindImport,
-} from "./import/client.js";
-import {
-  type Client as InvitationClient,
-  bind as bindInvitation,
-} from "./invitation/client.js";
-import {
-  type Client as MergeClient,
-  bind as bindMerge,
-} from "./merge/client.js";
 import type {
   Traveler,
   TravelerCreate,
+  TravelerImport,
+  TravelerImportResult,
+  TravelerInvitation,
+  TravelerInvitationCreate,
   TravelerList,
+  TravelerMerge,
   TravelerUpdate,
 } from "./models.js";
 
@@ -80,6 +73,28 @@ export interface Client {
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
+   * Import travelers
+   *
+   * Adds up to 200 travelers in one call, for example from a spreadsheet. A row
+   * whose email or phone belongs to a traveler of the agency is MATCHED, not
+   * duplicated; each row reports its own outcome. Requires an Idempotency-Key
+   * header. Errors: 400 ERROR_BODY_VALIDATION, 409 CRM_IDEMPOTENCY_CONFLICT.
+   */
+  import(request: ImportRequest, options?: RequestOptions): Promise<ImportResponse>;
+  /**
+   * Invite a traveler
+   *
+   * Invites the traveler by email or SMS: to create a Nicer account (ACCOUNT),
+   * or to fill their own profile from a link that works for 14 days without an
+   * account (PROFILE_FORM). When they sign up, their account is linked to this
+   * traveler. Requires an Idempotency-Key header: a retry with the same key
+   * answers the first invitation, without its profileFormToken, which Nicer
+   * keeps only as a hash. Errors: 400 CRM_INVITATION_NO_CHANNEL when the
+   * traveler has no email or phone for the channel, 404 ERROR_ITEM_NOT_FOUND,
+   * 409 CRM_IDEMPOTENCY_CONFLICT.
+   */
+  invitation(request: InvitationRequest, options?: RequestOptions): Promise<InvitationResponse>;
+  /**
    * List or search travelers
    *
    * Lists the agency's travelers by name, 50 a page. An advisor sees the
@@ -91,6 +106,21 @@ export interface Client {
    * dates. Errors: 400 ERROR_INVALID_QUERY.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
+  /**
+   * Merge a duplicate into a traveler
+   *
+   * Merges duplicateTravelerId into this traveler and returns the traveler that
+   * stays: it keeps its values, fills its empty fields from the duplicate and
+   * takes its documents, notes, tasks, relationships, trips and account; the
+   * duplicate is removed and its id answers as this one. Without expand the
+   * answer is the traveler's own fields; expand adds members exactly as on GET
+   * /crm/travelers/{travelerId}, read once the merge is done. Requires an
+   * Idempotency-Key header: a retry with the same key, duplicate and expand
+   * answers the first result. Errors: 400 CRM_MERGE_SAME_TRAVELER, 400
+   * ERROR_INVALID_QUERY for an expand name that is not a member, 404
+   * ERROR_ITEM_NOT_FOUND for either traveler, 409 CRM_IDEMPOTENCY_CONFLICT.
+   */
+  merge(request: MergeRequest, options?: RequestOptions): Promise<MergeResponse>;
   /**
    * Update a traveler
    *
@@ -110,9 +140,6 @@ export interface Client {
    * CRM_REVISION_CONFLICT.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
-  readonly import: ImportClient;
-  readonly invitation: InvitationClient;
-  readonly merge: MergeClient;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -120,24 +147,15 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let importClient: ImportClient | undefined;
-  let invitationClient: InvitationClient | undefined;
-  let mergeClient: MergeClient | undefined;
   return {
     create: (request, options) => transport.send(CreateOperation, request, options),
     delete: (request, options) => transport.send(DeleteOperation, request, options),
     get: (request, options) => transport.send(GetOperation, request, options),
+    import: (request, options) => transport.send(ImportOperation, request, options),
+    invitation: (request, options) => transport.send(InvitationOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
+    merge: (request, options) => transport.send(MergeOperation, request, options),
     update: (request, options) => transport.send(UpdateOperation, request, options),
-    get import() {
-      return (importClient ??= bindImport(transport));
-    },
-    get invitation() {
-      return (invitationClient ??= bindInvitation(transport));
-    },
-    get merge() {
-      return (mergeClient ??= bindMerge(transport));
-    },
   };
 }
 
@@ -180,6 +198,16 @@ export interface GetRequest {
 
 export type GetResponse = Traveler;
 
+export type ImportRequest = TravelerImport;
+
+export type ImportResponse = TravelerImportResult;
+
+export type InvitationRequest = {
+  travelerId: string;
+} & TravelerInvitationCreate;
+
+export type InvitationResponse = TravelerInvitation;
+
 export interface ListRequest {
   assignedAdvisorUserId?: string;
   isArchived?: string;
@@ -201,6 +229,23 @@ export interface ListRequest {
 }
 
 export type ListResponse = TravelerList;
+
+export type MergeRequest = {
+  travelerId: string;
+  /**
+   * The members to add to the answer, comma-separated, e.g. profile,documents.
+   * Without it the answer has none of them. Each member costs its own database
+   * reads, and the members asked for are read at the same time: profile,
+   * documents, importantDates and trips one read each; relationships up to two
+   * (the links, then the related travelers' names); possibleDuplicates up to
+   * four (one per email, phone and name with birth date the traveler has, then
+   * the travelers found). Ask only for what you show. A name that is not a
+   * member is 400 ERROR_INVALID_QUERY.
+   */
+  expand?: string;
+} & TravelerMerge;
+
+export type MergeResponse = Traveler;
 
 export type UpdateRequest = {
   travelerId: string;
@@ -243,10 +288,35 @@ const GetOperation: Operation = {
   errors: { "400": true, "401": true, "403": true },
 };
 
+const ImportOperation: Operation = {
+  method: "POST",
+  route: "/crm/travelers/import",
+  body: "flat",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const InvitationOperation: Operation = {
+  method: "POST",
+  route: "/crm/travelers/{travelerId}/invitation",
+  body: "flat",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
 const ListOperation: Operation = {
   method: "GET",
   route: "/crm/travelers",
   query: { assignedAdvisorUserId: "assignedAdvisorUserId", isArchived: "isArchived", limit: "limit", nextToken: "nextToken", q: "q", scope: "scope", segmentId: "segmentId", stage: "stage", tag: "tag", userId: "userId" },
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const MergeOperation: Operation = {
+  method: "POST",
+  route: "/crm/travelers/{travelerId}/merge",
+  query: { expand: "expand" },
+  body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

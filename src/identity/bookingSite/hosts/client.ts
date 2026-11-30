@@ -9,10 +9,6 @@ import {
 } from "../../../_/index.js";
 import type { IdentityBookingSiteHostsCreateResponse } from "../models.js";
 import type { IdentityBookingSiteHostsCreateBody } from "./models.js";
-import {
-  type Client as RetryClient,
-  bind as bindRetry,
-} from "./retry/client.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -43,7 +39,17 @@ export interface Client {
    * while the agency allows advisor pages.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
-  readonly retry: RetryClient;
+  /**
+   * Retry a custom domain
+   *
+   * Restarts provisioning of a custom domain that failed (FAILED_DNS or
+   * FAILED_CERT), or checks the DNS of one waiting for it (PENDING_DNS) right
+   * away instead of at its next poll and answers with what it shows instead of
+   * the CNAME in `lastError`. Admins retry any of the agency's custom domains,
+   * a portal or Pay domain included; an advisor retries only their own page's,
+   * while the agency allows advisor pages.
+   */
+  retry(request: RetryRequest, options?: RequestOptions): Promise<RetryResponse>;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -51,13 +57,10 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let retryClient: RetryClient | undefined;
   return {
     create: (request, options) => transport.send(CreateOperation, request, options),
     delete: (request, options) => transport.send(DeleteOperation, request, options),
-    get retry() {
-      return (retryClient ??= bindRetry(transport));
-    },
+    retry: (request, options) => transport.send(RetryOperation, request, options),
   };
 }
 
@@ -71,6 +74,12 @@ export interface DeleteRequest {
 
 export type DeleteResponse = IdentityBookingSiteHostsCreateResponse;
 
+export interface RetryRequest {
+  host: string;
+}
+
+export type RetryResponse = IdentityBookingSiteHostsCreateResponse;
+
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/booking-site/hosts",
@@ -82,6 +91,13 @@ const CreateOperation: Operation = {
 const DeleteOperation: Operation = {
   method: "DELETE",
   route: "/identity/booking-site/hosts/{host}",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const RetryOperation: Operation = {
+  method: "POST",
+  route: "/identity/booking-site/hosts/{host}/retry",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

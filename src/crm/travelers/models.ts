@@ -356,6 +356,38 @@ export interface TravelerDuplicate {
 }
 
 /**
+ * Up to 200 travelers to add. A row whose email or phone matches a traveler of
+ * the agency is matched, not duplicated.
+ */
+export interface TravelerImport {
+  rows: TravelerCreate[];
+}
+
+export interface TravelerImportResult {
+  results: { errorCode: string | null; index: number; outcome: "CREATED" | "FAILED" | "MATCHED"; travelerId: TravelerId | null }[];
+}
+
+export interface TravelerInvitation {
+  channel: "EMAIL" | "SMS";
+  expiresAt: string | null;
+  kind: "ACCOUNT" | "PROFILE_FORM";
+  profileFormToken: string | null;
+  /**
+   * The traveler's id in the CRM, e.g. TRV01JD4Q9W0Y5X3M2K8B7N6P4R1T.
+   */
+  travelerId: TravelerId;
+}
+
+/**
+ * ACCOUNT invites the traveler to create a Nicer account; PROFILE_FORM sends a
+ * link to fill their profile without one.
+ */
+export interface TravelerInvitationCreate {
+  channel: "EMAIL" | "SMS";
+  kind: "ACCOUNT" | "PROFILE_FORM";
+}
+
+/**
  * One page of travelers, each with its own fields only (a list takes no
  * expand), the token of the next page, and how many travelers the whole list
  * holds.
@@ -374,6 +406,18 @@ export interface TravelerList {
    * or a segment with dates.
    */
   total: number | null;
+}
+
+/**
+ * The traveler to merge into this one. This traveler keeps its values, fills
+ * its empty fields from the duplicate and takes its documents, notes, tasks,
+ * relationships and trips; the duplicate is removed.
+ */
+export interface TravelerMerge {
+  /**
+   * The traveler's id in the CRM, e.g. TRV01JD4Q9W0Y5X3M2K8B7N6P4R1T.
+   */
+  duplicateTravelerId: TravelerId;
 }
 
 /**

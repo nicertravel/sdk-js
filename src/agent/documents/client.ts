@@ -7,13 +7,11 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import {
-  type Client as DownloadClient,
-  bind as bindDownload,
-} from "./download/client.js";
+import type { FileDownloadLink } from "../../models.js";
 import type {
   AgentDocumentsCreateBody,
   AgentDocumentsCreateResponse,
+  AgentDocumentsDownloadBody,
 } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -33,7 +31,15 @@ export interface Client {
    * signed-in person may call it.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
-  readonly download: DownloadClient;
+  /**
+   * Get an assistant document's download link
+   *
+   * Returns a download link, valid for five minutes, for a document the caller
+   * made with the assistant (`POST /agent/documents`), by its key. Any
+   * signed-in person may call it, for their own documents only. Errors: 403
+   * ERROR_UNAUTHORIZED for a key of another person's document.
+   */
+  download(request: DownloadRequest, options?: RequestOptions): Promise<DownloadResponse>;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -41,12 +47,9 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let downloadClient: DownloadClient | undefined;
   return {
     create: (request, options) => transport.send(CreateOperation, request, options),
-    get download() {
-      return (downloadClient ??= bindDownload(transport));
-    },
+    download: (request, options) => transport.send(DownloadOperation, request, options),
   };
 }
 
@@ -54,9 +57,21 @@ export type CreateRequest = AgentDocumentsCreateBody;
 
 export type CreateResponse = AgentDocumentsCreateResponse;
 
+export type DownloadRequest = AgentDocumentsDownloadBody;
+
+export type DownloadResponse = FileDownloadLink;
+
 const CreateOperation: Operation = {
   method: "POST",
   route: "/agent/documents",
+  body: "flat",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const DownloadOperation: Operation = {
+  method: "POST",
+  route: "/agent/documents/download",
   body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },

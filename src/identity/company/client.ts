@@ -19,12 +19,9 @@ import type {
   Company,
   IdentityCompanyCreateBody,
   IdentityCompanyListResponse,
+  IdentityCompanySwitchResponse,
   IdentityCompanyUpdateBody,
 } from "./models.js";
-import {
-  type Client as SwitchClient,
-  bind as bindSwitch,
-} from "./switch/client.js";
 import {
   type Client as UsersClient,
   bind as bindUsers,
@@ -66,6 +63,19 @@ export interface Client {
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
+   * Switch the active agency
+   *
+   * Makes an agency the one the caller acts for: checks they are an active
+   * member with portal access (Nicer staff enter any agency, a suspended one
+   * included), writes it as their active company and role on their account and
+   * publishes the switch. The portal refreshes its token afterwards. Any
+   * signed-in person, for themself. Errors: 400 COMPANY_NOT_AVAILABLE for an
+   * agency there is not or one that is suspended, 400 ERROR_UNAUTHORIZED for an
+   * agency the caller is not an active member of or whose portal is closed to
+   * them.
+   */
+  switch(request: SwitchRequest, options?: RequestOptions): Promise<SwitchResponse>;
+  /**
    * Update an agency
    *
    * Changes the agency's display name and its card: of config, only locale,
@@ -82,7 +92,6 @@ export interface Client {
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
   readonly agreements: AgreementsClient;
   readonly member: MemberClient;
-  readonly switch: SwitchClient;
   readonly users: UsersClient;
 }
 
@@ -93,21 +102,18 @@ export function createClient(options: ClientOptions): Client {
 export function bind(transport: Transport): Client {
   let agreementsClient: AgreementsClient | undefined;
   let memberClient: MemberClient | undefined;
-  let switchClient: SwitchClient | undefined;
   let usersClient: UsersClient | undefined;
   return {
     create: (request, options) => transport.send(CreateOperation, request, options),
     get: (request, options) => transport.send(GetOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
+    switch: (request, options) => transport.send(SwitchOperation, request, options),
     update: (request, options) => transport.send(UpdateOperation, request, options),
     get agreements() {
       return (agreementsClient ??= bindAgreements(transport));
     },
     get member() {
       return (memberClient ??= bindMember(transport));
-    },
-    get switch() {
-      return (switchClient ??= bindSwitch(transport));
     },
     get users() {
       return (usersClient ??= bindUsers(transport));
@@ -128,6 +134,12 @@ export type GetResponse = Company;
 export interface ListRequest {}
 
 export type ListResponse = IdentityCompanyListResponse;
+
+export interface SwitchRequest {
+  companyName: string;
+}
+
+export type SwitchResponse = IdentityCompanySwitchResponse;
 
 export type UpdateRequest = {
   companyName: string;
@@ -153,6 +165,13 @@ const GetOperation: Operation = {
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/company",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const SwitchOperation: Operation = {
+  method: "POST",
+  route: "/identity/company/{companyName}/switch",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

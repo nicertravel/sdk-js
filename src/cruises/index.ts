@@ -7,4 +7,7 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  SsoUrlRequest,
+  SsoUrlResponse,
 } from "./client.js";
+export type { CruisesSsoUrlResponse } from "./models.js";

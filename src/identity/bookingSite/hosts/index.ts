@@ -11,5 +11,7 @@ export type {
   CreateResponse,
   DeleteRequest,
   DeleteResponse,
+  RetryRequest,
+  RetryResponse,
 } from "./client.js";
 export type { IdentityBookingSiteHostsCreateBody } from "./models.js";

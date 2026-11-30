@@ -8,18 +8,9 @@ import {
   Transport,
 } from "../../_/index.js";
 import {
-  type Client as ArchiveClient,
-  bind as bindArchive,
-} from "./archive/client.js";
-import {
   type Client as BrowseClient,
   bind as bindBrowse,
 } from "./browse/client.js";
-import { type Client as JoinClient, bind as bindJoin } from "./join/client.js";
-import {
-  type Client as LeaveClient,
-  bind as bindLeave,
-} from "./leave/client.js";
 import {
   type Client as MembersClient,
   bind as bindMembers,
@@ -27,8 +18,11 @@ import {
 import type {
   CommunityChannel,
   CommunityChannelPage,
+  CommunityChannelsArchiveResponse,
   CommunityChannelsCreateBody,
   CommunityChannelsGetResponse,
+  CommunityChannelsJoinResponse,
+  CommunityChannelsLeaveResponse,
   CommunityChannelsUpdateBody,
 } from "./models.js";
 
@@ -40,6 +34,17 @@ export interface ClientOptions extends BaseClientOptions {
 }
 
 export interface Client {
+  /**
+   * Delete a community channel
+   *
+   * Deletes one of the agency's channels for good, with its messages and its
+   * member list: nothing is archived, whatever the path says. Publishes
+   * app.CommunityChannel.archived and answers archived true. Only the agency's
+   * admins may call it. Errors: 400 ERROR_UNAUTHORIZED for a caller who is not
+   * an admin or a channel of another agency; 400 ERROR_COMPANY_REQUIRED and 403
+   * ERROR_DO_NOT_HAVE_PERMISSION as on every community route.
+   */
+  archive(request: ArchiveRequest, options?: RequestOptions): Promise<ArchiveResponse>;
   /**
    * Create a community channel
    *
@@ -70,6 +75,28 @@ export interface Client {
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
+   * Join a community channel
+   *
+   * Adds the caller to a public channel of the agency's community; joining a
+   * channel they are already in changes nothing and still answers joined true.
+   * A private channel cannot be joined: one of its members or an admin adds
+   * people with POST /community/channels/{channelId}/members. Any member of the
+   * agency may call it. Errors: 400 ERROR_UNAUTHORIZED for a private channel or
+   * a channel of another agency; 400 ERROR_COMPANY_REQUIRED and 403
+   * ERROR_DO_NOT_HAVE_PERMISSION as on every community route.
+   */
+  join(request: JoinRequest, options?: RequestOptions): Promise<JoinResponse>;
+  /**
+   * Leave a community channel
+   *
+   * Removes the caller from a channel of the agency's community and answers
+   * left true, also when they were not in it. Any member of the agency may call
+   * it. Errors: 400 ERROR_UNAUTHORIZED for a channel of another agency; 400
+   * ERROR_COMPANY_REQUIRED and 403 ERROR_DO_NOT_HAVE_PERMISSION as on every
+   * community route.
+   */
+  leave(request: LeaveRequest, options?: RequestOptions): Promise<LeaveResponse>;
+  /**
    * List community channels
    *
    * Lists the channels of the agency's community that the caller can see: every
@@ -95,10 +122,7 @@ export interface Client {
    * 403 ERROR_DO_NOT_HAVE_PERMISSION as on every community route.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
-  readonly archive: ArchiveClient;
   readonly browse: BrowseClient;
-  readonly join: JoinClient;
-  readonly leave: LeaveClient;
   readonly members: MembersClient;
 }
 
@@ -107,33 +131,30 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let archiveClient: ArchiveClient | undefined;
   let browseClient: BrowseClient | undefined;
-  let joinClient: JoinClient | undefined;
-  let leaveClient: LeaveClient | undefined;
   let membersClient: MembersClient | undefined;
   return {
+    archive: (request, options) => transport.send(ArchiveOperation, request, options),
     create: (request, options) => transport.send(CreateOperation, request, options),
     get: (request, options) => transport.send(GetOperation, request, options),
+    join: (request, options) => transport.send(JoinOperation, request, options),
+    leave: (request, options) => transport.send(LeaveOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
     update: (request, options) => transport.send(UpdateOperation, request, options),
-    get archive() {
-      return (archiveClient ??= bindArchive(transport));
-    },
     get browse() {
       return (browseClient ??= bindBrowse(transport));
-    },
-    get join() {
-      return (joinClient ??= bindJoin(transport));
-    },
-    get leave() {
-      return (leaveClient ??= bindLeave(transport));
     },
     get members() {
       return (membersClient ??= bindMembers(transport));
     },
   };
 }
+
+export interface ArchiveRequest {
+  channelId: string;
+}
+
+export type ArchiveResponse = CommunityChannelsArchiveResponse;
 
 export type CreateRequest = CommunityChannelsCreateBody;
 
@@ -144,6 +165,18 @@ export interface GetRequest {
 }
 
 export type GetResponse = CommunityChannelsGetResponse;
+
+export interface JoinRequest {
+  channelId: string;
+}
+
+export type JoinResponse = CommunityChannelsJoinResponse;
+
+export interface LeaveRequest {
+  channelId: string;
+}
+
+export type LeaveResponse = CommunityChannelsLeaveResponse;
 
 export interface ListRequest {
   cursor?: string;
@@ -158,6 +191,13 @@ export type UpdateRequest = {
 
 export type UpdateResponse = CommunityChannel;
 
+const ArchiveOperation: Operation = {
+  method: "POST",
+  route: "/community/channels/{channelId}/archive",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/channels",
@@ -169,6 +209,20 @@ const CreateOperation: Operation = {
 const GetOperation: Operation = {
   method: "GET",
   route: "/community/channels/{channelId}",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const JoinOperation: Operation = {
+  method: "POST",
+  route: "/community/channels/{channelId}/join",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const LeaveOperation: Operation = {
+  method: "POST",
+  route: "/community/channels/{channelId}/leave",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

@@ -11,8 +11,9 @@ import type {
   Agreement,
   IdentityAgreementCreateBody,
   IdentityAgreementListResponse,
+  IdentityAgreementSignBody,
+  IdentityAgreementSignResponse,
 } from "./models.js";
-import { type Client as SignClient, bind as bindSign } from "./sign/client.js";
 import { type Client as UserClient, bind as bindUser } from "./user/client.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -41,7 +42,19 @@ export interface Client {
    * signed-in member of the agency the request acts for may read it.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
-  readonly sign: SignClient;
+  /**
+   * Sign the advisor agreement
+   *
+   * Signs the agency's published agreement for the calling advisor: stores
+   * their signature (their name as they typed it), their IP address and the
+   * signed PDF. An agreement is signed once. Answers the signature without the
+   * IP address or where the PDF is stored. Advisors and admins of the agency
+   * the request acts for sign for themselves. Errors: 400 ERROR_ITEM_NOT_FOUND
+   * for an agreement the agency does not have, 400 AGREEMENT_NOT_PUBLISHED for
+   * a version that is not the published one, 400 AGREEMENT_ALREADY_ACCEPTED
+   * when the caller signed it already.
+   */
+  sign(request: SignRequest, options?: RequestOptions): Promise<SignResponse>;
   readonly user: UserClient;
 }
 
@@ -50,14 +63,11 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let signClient: SignClient | undefined;
   let userClient: UserClient | undefined;
   return {
     create: (request, options) => transport.send(CreateOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
-    get sign() {
-      return (signClient ??= bindSign(transport));
-    },
+    sign: (request, options) => transport.send(SignOperation, request, options),
     get user() {
       return (userClient ??= bindUser(transport));
     },
@@ -72,6 +82,10 @@ export interface ListRequest {}
 
 export type ListResponse = IdentityAgreementListResponse;
 
+export type SignRequest = IdentityAgreementSignBody;
+
+export type SignResponse = IdentityAgreementSignResponse;
+
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/agreement",
@@ -83,6 +97,14 @@ const CreateOperation: Operation = {
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/agreement",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const SignOperation: Operation = {
+  method: "POST",
+  route: "/identity/agreement/sign",
+  body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };
