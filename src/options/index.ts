@@ -24,9 +24,6 @@ export const travelersTripRelationshipOptions = ["BILLING_CONTACT", "PAYER", "PR
 /** The values of `ParticipantField`, in the document's order. */
 export const participantFieldOptions = ["ADDRESS", "BIRTH_DATE", "CONTACT_EMAIL", "CONTACT_PHONE", "DOCUMENTS", "NAME", "NATIONALITY", "SEX"] as const;
 
-/** The values of `GrantScopeKind`, in the document's order. */
-export const grantScopeKindOptions = ["USER", "TRIP", "ADVISOR"] as const;
-
 /** The values of `ExportFormat`, in the document's order. */
 export const exportFormatOptions = ["CSV", "XLSX", "PDF"] as const;
 
@@ -35,6 +32,9 @@ export const commissionExportStatusOptions = ["QUEUED", "RUNNING", "READY", "FAI
 
 /** The values of `ExportSubject`, in the document's order. */
 export const exportSubjectOptions = ["COMMISSION_ITEMS", "PAYMENTS", "REMITTANCES", "STATEMENTS", "SUPPLIERS", "PAYEES", "PAYOUTS", "COMMISSION_INVOICES", "EARNINGS", "AGENCY"] as const;
+
+/** The values of `GrantScopeKind`, in the document's order. */
+export const grantScopeKindOptions = ["USER", "TRIP", "ADVISOR"] as const;
 
 /** The values of `CommissionFileStatus`, in the document's order. */
 export const commissionFileStatusOptions = ["AWAITING_UPLOAD", "UPLOADED", "PARSING", "READY", "COMMITTING", "COMMITTED", "UNDONE", "DISCARDED", "FAILED"] as const;
