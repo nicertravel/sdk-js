@@ -77,6 +77,7 @@ export type {
   ProviderKey,
   QuoteImage,
   QuotePolicy,
+  RecordedProduct,
   ReservationAddress,
   ReservationAssociation,
   ReservationState,

@@ -13,6 +13,7 @@ export type {
   GetResponse,
 } from "./client.js";
 export type {
+  AvailableFilters,
   TourViatorProductsCreateBody,
   TourViatorProductsCreateResponse,
 } from "./models.js";

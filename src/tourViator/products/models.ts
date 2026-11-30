@@ -7,6 +7,11 @@ import {
   ItineraryActivitySegmentCodec,
 } from "../../models.js";
 
+export interface AvailableFilters {
+  duration: { label: string; maxMinutes?: number; minMinutes: number }[] | null;
+  priceRange: { max: number; min: number } | null;
+}
+
 export interface TourViatorProductsCreateBody {
   currency?: string;
   dates?: { endDate: string; startDate: string };
@@ -27,7 +32,7 @@ export interface TourViatorProductsCreateResponse {
    */
   availabilityNotice?: string;
   currency: string;
-  filters: { applied?: { duration?: { maxMinutes?: number; minMinutes?: number }; flags?: ("NEW_ON_VIATOR" | "FREE_CANCELLATION" | "SKIP_THE_LINE" | "PRIVATE_TOUR" | "SPECIAL_OFFER" | "LIKELY_TO_SELL_OUT")[]; priceRange?: { max?: number; min?: number } }; available: { duration: { label: string; maxMinutes?: number; minMinutes: number }[] | null; priceRange: { max: number; min: number } | null } };
+  filters: { applied?: { duration?: { maxMinutes?: number; minMinutes?: number }; flags?: ("NEW_ON_VIATOR" | "FREE_CANCELLATION" | "SKIP_THE_LINE" | "PRIVATE_TOUR" | "SPECIAL_OFFER" | "LIKELY_TO_SELL_OUT")[]; priceRange?: { max?: number; min?: number } }; available: AvailableFilters };
   /**
    * The tours and activities of this page, as activity segments.
    */

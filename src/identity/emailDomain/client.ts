@@ -8,7 +8,7 @@ import {
   Transport,
 } from "../../_/index.js";
 import type {
-  IdentityEmailDomainDeleteResponse,
+  EmailDomainView,
   IdentityEmailDomainUpdateBody,
 } from "./models.js";
 
@@ -63,15 +63,15 @@ export function bind(transport: Transport): Client {
 
 export interface DeleteRequest {}
 
-export type DeleteResponse = IdentityEmailDomainDeleteResponse;
+export type DeleteResponse = EmailDomainView;
 
 export interface ListRequest {}
 
-export type ListResponse = IdentityEmailDomainDeleteResponse;
+export type ListResponse = EmailDomainView;
 
 export type UpdateRequest = IdentityEmailDomainUpdateBody;
 
-export type UpdateResponse = IdentityEmailDomainDeleteResponse;
+export type UpdateResponse = EmailDomainView;
 
 const DeleteOperation: Operation = {
   method: "DELETE",

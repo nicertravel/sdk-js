@@ -13,4 +13,5 @@ export type {
 export type {
   BookingSettingsActionsCreateBody,
   BookingSettingsActionsCreateResponse,
+  SabreTicketingQueueInput,
 } from "./models.js";

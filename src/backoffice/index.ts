@@ -15,4 +15,5 @@ export type {
   BackofficePeriod,
   BackofficeTimelineEntry,
   BackofficeTimelineKind,
+  ExchangeRateSnapshot,
 } from "./models.js";

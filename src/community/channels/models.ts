@@ -51,6 +51,17 @@ export interface CommunityChannelPage {
   nextCursor?: string;
 }
 
+export interface CommunityChannelWriter {
+  /**
+   * Whether the writer is the channel's creator, who always may post.
+   */
+  isCreator: boolean;
+  /**
+   * The writer's userId.
+   */
+  userId: string;
+}
+
 export interface CommunityChannelsArchiveResponse {
   archived: true;
   /**
@@ -78,7 +89,7 @@ export interface CommunityChannelsGetResponse {
    * Who may post when only some may: the creator, and anyone granted posting on
    * a creator-only channel.
    */
-  writers: { isCreator: boolean; userId: string }[];
+  writers: CommunityChannelWriter[];
 }
 
 export interface CommunityChannelsJoinResponse {

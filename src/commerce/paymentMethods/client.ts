@@ -16,8 +16,8 @@ import {
   bind as bindCardLink,
 } from "./cardLink/client.js";
 import type {
+  CommercePaymentMethodsActionsCreateResponse,
   CommercePaymentMethodsCompleteCardLinkBody,
-  CommercePaymentMethodsCompleteCardLinkResponse,
 } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -70,7 +70,7 @@ export function bind(transport: Transport): Client {
 
 export type CompleteCardLinkRequest = CommercePaymentMethodsCompleteCardLinkBody;
 
-export type CompleteCardLinkResponse = CommercePaymentMethodsCompleteCardLinkResponse;
+export type CompleteCardLinkResponse = CommercePaymentMethodsActionsCreateResponse;
 
 const CompleteCardLinkOperation: Operation = {
   method: "POST",

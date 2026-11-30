@@ -3,6 +3,8 @@
 
 import type { PaymentMethodSummary } from "../models.js";
 
+export type CommercePaymentMethodsActionsCreateResponse = { methods: PaymentMethodSummary[]; status: "LISTED" } | { collection: { collectionToken: string; collectionUrl: string; type: "COLLECT_PROVIDER_CARD" }; setupId: string; status: "AWAITING_CARD" } | { nextAction: { clientSecret: string; type: "CONFIRM_NICER_CARD_SETUP" }; setupId: string; status: "REQUIRES_ACTION" } | { expiresAt: string | null; paymentMethodId: string | null; status: "COMPLETED"; travelersTripId: string | null; url: string | null };
+
 export interface CommercePaymentMethodsCompleteCardLinkBody {
   consentAccepted: true;
   /**
@@ -14,5 +16,3 @@ export interface CommercePaymentMethodsCompleteCardLinkBody {
   paymentMethodId: string;
   type: "COMPLETE_TRIP_CARD_LINK";
 }
-
-export type CommercePaymentMethodsCompleteCardLinkResponse = { methods: PaymentMethodSummary[]; status: "LISTED" } | { collection: { collectionToken: string; collectionUrl: string; type: "COLLECT_PROVIDER_CARD" }; setupId: string; status: "AWAITING_CARD" } | { nextAction: { clientSecret: string; type: "CONFIRM_NICER_CARD_SETUP" }; setupId: string; status: "REQUIRES_ACTION" } | { expiresAt: string | null; paymentMethodId: string | null; status: "COMPLETED"; travelersTripId: string | null; url: string | null };

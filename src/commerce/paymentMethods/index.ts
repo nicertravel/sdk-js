@@ -11,6 +11,6 @@ export type {
   CompleteCardLinkResponse,
 } from "./client.js";
 export type {
+  CommercePaymentMethodsActionsCreateResponse,
   CommercePaymentMethodsCompleteCardLinkBody,
-  CommercePaymentMethodsCompleteCardLinkResponse,
 } from "./models.js";

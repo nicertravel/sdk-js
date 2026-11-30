@@ -11,7 +11,13 @@ export type {
   EmailTestResponse,
 } from "./client.js";
 export type {
+  CompanyBranding,
+  HostApp,
+  HostKind,
+  HostStatus,
   IdentityEmailTestBody,
   IdentityEmailTestResponse,
   Invite,
+  PreviewEmailName,
+  SiteFont,
 } from "./models.js";

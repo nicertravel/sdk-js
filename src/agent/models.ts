@@ -22,7 +22,7 @@ export interface AgentMcpConnectionsListResponse {
    * The connections that have not ended, newest first. A connection past its
    * expiresAt is not listed.
    */
-  items: { access: "READ" | "WRITE" | "MONEY"; clientId: string; clientName: string; connectionId: string; createdAt: string; expiresAt: string; lastUsedAt: string | null; redirectHost: string; surface: "ADVISOR" | "INTERNAL" }[];
+  items: McpConnection[];
 }
 
 export interface AgentRephraseBody {
@@ -52,3 +52,63 @@ export interface AgentRoomDescriptionResponse {
    */
   sections: { infos: string[]; sectionTitle: "Highlights" | "Meal" | "Amenities" | "Cancellation information" | "Bed & Bedding" | "Bathroom" | "Room Features" | "Internet & Technology" | "View" | "Accessibility" | "Location" | "Loyalty & Perks" | "Other" }[];
 }
+
+export interface McpConnection {
+  /**
+   * The most the connection may do, as the person picked it on the consent
+   * page. READ runs tools that change nothing; WRITE also runs tools that
+   * change records, make unpaid payment links and record the person's own
+   * bookkeeping; MONEY also runs tools that hold and book travel, cancel with
+   * refunds and change the agency's books. Most assistants ask you before each
+   * of these; Nicer does not ask again.
+   */
+  access: "READ" | "WRITE" | "MONEY";
+  /**
+   * The client's OAuth client_id: the HTTPS address of its client metadata
+   * document, or the id Nicer gave it when it registered.
+   */
+  clientId: string;
+  /**
+   * The AI client's name as the client states it in its metadata (client_name);
+   * Nicer does not verify it. Its client id when it states none.
+   */
+  clientName: string;
+  /**
+   * The connection's id: the hex of its tokens' bytes 16 to 24, 16 characters.
+   */
+  connectionId: string;
+  /**
+   * When the connection was made: when the client traded the code the person
+   * approved.
+   */
+  createdAt: string;
+  /**
+   * When the connection ends unless the client refreshes it first: when its
+   * refresh token stops working. Each refresh moves it 30 days ahead, except
+   * that an INTERNAL connection ends 90 days after createdAt at most.
+   */
+  expiresAt: string;
+  /**
+   * When the connection last signed in to an MCP server; null if it never has.
+   */
+  lastUsedAt: string | null;
+  /**
+   * Where the client receives its code, as a person reads it: the host of its
+   * redirect URI, such as an assistant's website or 127.0.0.1. Redirect URIs
+   * are HTTPS or loopback HTTP only.
+   */
+  redirectHost: string;
+  /**
+   * Which MCP server the connection opens. ADVISOR is mcp.<env>/mcp, acting as
+   * the person in the agencies they belong to and never with staff rights.
+   * INTERNAL is mcp.<env>/internal, for Nicer staff only, in every agency.
+   */
+  surface: McpSurface;
+}
+
+/**
+ * Which MCP server the connection opens. ADVISOR is mcp.<env>/mcp, acting as
+ * the person in the agencies they belong to and never with staff rights.
+ * INTERNAL is mcp.<env>/internal, for Nicer staff only, in every agency.
+ */
+export type McpSurface = "ADVISOR" | "INTERNAL";

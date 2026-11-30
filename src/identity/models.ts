@@ -3,8 +3,35 @@
 
 import type { AuthScope } from "../models.js";
 
+export interface CompanyBranding {
+  accentColor?: string;
+  backgroundColor?: string;
+  bodyFont?: SiteFont;
+  borderColor?: string;
+  contact?: { email?: string; instagram?: string; phone?: string; whatsapp?: string };
+  faviconUrl?: string;
+  headingFont?: SiteFont;
+  hero?: { imageUrl?: string; subtitle?: string; title?: string };
+  logoDarkUrl?: string;
+  logoUrl?: string;
+  mode?: "light" | "dark" | "system";
+  mutedTextColor?: string;
+  primaryColor?: string;
+  privacyUrl?: string;
+  radius?: number;
+  seo?: { description?: string; title?: string };
+  surfaceColor?: string;
+  textColor?: string;
+}
+
+export type HostApp = "BOOKING" | "PORTAL" | "PAY";
+
+export type HostKind = "SUBDOMAIN" | "CUSTOM" | "ALIAS";
+
+export type HostStatus = "PENDING_DNS" | "ISSUING" | "ACTIVE" | "FAILED_DNS" | "FAILED_CERT" | "REMOVING";
+
 export interface IdentityEmailTestBody {
-  templateName: "hotel-confirmation" | "flight-confirmation" | "car-rental-confirmation" | "payment-receipt" | "card-request" | "itinerary-shared" | "trip-invitation" | "sign-in-code" | "hold-pending" | "payment-declined" | "booking-cancelled" | "welcome-traveler" | "traveler-profile-request";
+  templateName: PreviewEmailName;
 }
 
 export interface IdentityEmailTestResponse {
@@ -96,3 +123,7 @@ export interface Invite {
    */
   userId: string;
 }
+
+export type PreviewEmailName = "hotel-confirmation" | "flight-confirmation" | "car-rental-confirmation" | "payment-receipt" | "card-request" | "itinerary-shared" | "trip-invitation" | "sign-in-code" | "hold-pending" | "payment-declined" | "booking-cancelled" | "welcome-traveler" | "traveler-profile-request";
+
+export type SiteFont = "Inter" | "DM Sans" | "Manrope" | "Poppins" | "Montserrat" | "Lato" | "Nunito" | "Work Sans" | "Playfair Display" | "Merriweather" | "Lora" | "Cormorant Garamond";

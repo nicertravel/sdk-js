@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
+import type { IdentityFlagListResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -38,10 +39,11 @@ export function bind(transport: Transport): Client {
 
 export interface ListRequest {}
 
-export type ListResponse = void;
+export type ListResponse = IdentityFlagListResponse;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/flag",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

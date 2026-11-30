@@ -42,6 +42,28 @@ export function bind(transport: Transport): Client {
 
 export interface ListRequest {
   userId: string;
+  /**
+   * How many rows a page reads: 1000 when absent. The agency and where apply
+   * after the read, so a page can hold fewer.
+   */
+  limit?: string;
+  /**
+   * Where the page starts: the nextToken of the previous page.
+   */
+  nextToken?: string;
+  /**
+   * ASC, the default, reads the rows in ascending order; any other value in
+   * descending order.
+   */
+  orderBy?: string;
+  /**
+   * Which rows to keep, on top of the agency the request acts for. A condition
+   * is field:operator:value with eq, neq, gt, gte, lt, lte, like, beginsWith,
+   * exists, inq or between (inq and between take values joined by |), several
+   * of one object joined by commas; and(…;…) and or(…;…) combine them. Example:
+   * type:eq:User.
+   */
+  where?: string;
 }
 
 export type ListResponse = IdentityReferralsListResponse;
@@ -49,6 +71,7 @@ export type ListResponse = IdentityReferralsListResponse;
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/{userId}/referrals",
+  query: { limit: "limit", nextToken: "nextToken", orderBy: "orderBy", where: "where" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

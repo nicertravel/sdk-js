@@ -7,24 +7,33 @@ import type {
   BookingPriceSnapshot,
   BookingProductSnapshot,
   CarrierCode,
+  CountryCode,
   CurrencyCode,
+  FrequentFlyerProgram,
   FulfillmentState,
+  HotelMembership,
   LoyaltyProgram,
   Money,
   OrderFulfillment,
   OrderLifecycleStatus,
   ParticipantField,
   ParticipantRequirements,
+  ParticipantSex,
   PaymentState,
   PaymentTerms,
+  PersonAddress,
+  PersonContact,
+  PersonName,
   ProductKind,
   ProviderKey,
   QuotePolicy,
+  RecordedProduct,
   ReservationAddress,
   ReservationAssociation,
   ReservationState,
   ReservationTimestamp,
   TermsDigest,
+  TravelDocument,
 } from "../../models.js";
 import type { PaymentMethodSummary } from "../models.js";
 
@@ -48,6 +57,60 @@ export interface BookingQuote {
   termsDigest: TermsDigest;
   travelReferenceId: string | null;
   travelersTripId: string | null;
+}
+
+export interface CheckoutParticipant {
+  /**
+   * The person's postal address; null when unknown.
+   */
+  address: PersonAddress | null;
+  /**
+   * The person's date of birth, YYYY-MM-DD; null when unknown.
+   */
+  birthDate: string | null;
+  /**
+   * How to reach the person.
+   */
+  contact: PersonContact;
+  /**
+   * The person's travel documents (passport, visa, national ID), up to 12;
+   * empty when there are none.
+   */
+  documents: TravelDocument[];
+  /**
+   * The person's airline loyalty memberships, up to 8, sent with a flight
+   * booking.
+   */
+  frequentFlyerPrograms?: FrequentFlyerProgram[];
+  /**
+   * The person's membership number with the hotel chain (chainCode), for a
+   * hotel booking; null or left out when there is none.
+   */
+  hotelMembership?: HotelMembership | null;
+  /**
+   * The person's legal name, as printed on their travel document.
+   */
+  name: PersonName;
+  /**
+   * The person's nationality, as an ISO 3166-1 alpha-2 country code; null when
+   * unknown.
+   */
+  nationalityCountryCode: CountryCode | null;
+  /**
+   * An id you make up for this participant, such as P1, unique among the
+   * participants of the order.
+   */
+  participantId: string;
+  /**
+   * The sex marker printed on the person's travel document; null when unknown.
+   */
+  sex: ParticipantSex | null;
+  /**
+   * The CRM traveler this participant was filled from, as GET
+   * /crm/trips/{travelersTripId} answers it. Leave it out when the details were
+   * typed in.
+   */
+  travelerId?: string;
 }
 
 export interface CommerceOrdersActionsCreateResponse {
@@ -298,7 +361,7 @@ export interface RecordedOrder {
   entryMethod: "IMPORT" | "MANUAL";
   orderId: string;
   orderVersion: number;
-  product: { detail?: { car?: { distanceAllowance?: string; dropOff?: { address?: ReservationAddress; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; guaranteeType?: string; pickUp?: { address?: ReservationAddress; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; rateCode?: string; refundable?: boolean; rentalDays?: number; supplierCode?: string; vehicleCategory?: string; vehicleModel?: string; vehicleType?: string; vehicleTypeCode?: string; vehicles?: number }; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string }; fare?: { calculationLine?: string; changeable?: boolean; fareBasis?: string; negotiated?: boolean; refundable?: boolean; taxes?: { amount: { currency: string; totalMinor: number }; code: string }[]; tickets?: { issuedOn?: string; issuingOfficeId?: string; number: string; status?: string }[]; tourCode?: string }; hotel?: { address?: ReservationAddress; cancellationPolicy?: string; chainCode?: string; chainName?: string; checkInTime?: string; checkOutTime?: string; clientRateCode?: string; corporateRateCode?: string; emergencyPhones?: string[]; faxes?: string[]; guaranteeType?: string; guaranteeTypeCode?: string; guests?: number; nightlyRate?: { currency: string; totalMinor: number }; nights?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; paymentPolicy?: string; phones?: string[]; productCode?: string; propertyId?: string; providerPropertyId?: string; rateCode?: string; rateDescription?: string[]; refundPenalties?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; refundable?: boolean; roomDescription?: string; roomType?: string; roomTypeCode?: string; rooms?: number; sourceTypeCode?: string; sourceTypeName?: string; specialInstructions?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; references?: { agencyIataNumber?: string; agencyProfileId?: string; corporateProfileId?: string; providerSegmentIds?: string[] } }; end: string | null; kind: ProductKind; name: string; start: string | null; supplierConfirmation: string | null; supplierName: string | null };
+  product: RecordedProduct;
   providerConfigId: string | null;
   providerKey: ProviderKey;
   providerLocator: string | null;

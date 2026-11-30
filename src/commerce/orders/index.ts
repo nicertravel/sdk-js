@@ -16,6 +16,7 @@ export type {
 } from "./client.js";
 export type {
   BookingQuote,
+  CheckoutParticipant,
   CommerceOrdersActionsCreateResponse,
   CommerceOrdersCreateBody,
   CommerceOrdersCreateResponse,

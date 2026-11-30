@@ -16,7 +16,7 @@ export interface BookingTripsInsuranceQuotesCreateBody {
 export interface BookingTripsInsuranceQuotesCreateResponse {
   insurableSegmentIds: string[];
   missingFields: { fields: ("ADDRESS" | "BIRTH_DATE" | "CITY" | "COUNTRY" | "EMAIL" | "FAMILY_NAME" | "GIVEN_NAME" | "PHONE_NUMBER" | "POSTAL_CODE" | "STATE")[]; travelerId: string }[];
-  quotes: { availableOptions: InsuranceCoverageOption[]; description: string; expiresAt: string; planId: string; planName: string; price: { breakdown: { baseMinor: number | null; discountMinor: number; nicerAdjustmentMinor: number; supplierFeesMinor: number | null; taxesMinor: number | null }; currency: CurrencyCode; insuredTripCostMinor: number; totalMinor: number }; productKind: "INSURANCE"; providerKey: string; quoteId: string; selectedOptions: InsuranceCoverageOption[]; travelerPricing: { coverageAmountMinor: number; policyCostMinor: number; travelerId: string }[] }[];
+  quotes: InsuranceQuote[];
   selectedSegmentIds: string[];
 }
 
@@ -28,4 +28,18 @@ export interface InsuranceCoverageOption {
   expirationDate?: string;
   isSelected: boolean;
   price: Money | null;
+}
+
+export interface InsuranceQuote {
+  availableOptions: InsuranceCoverageOption[];
+  description: string;
+  expiresAt: string;
+  planId: string;
+  planName: string;
+  price: { breakdown: { baseMinor: number | null; discountMinor: number; nicerAdjustmentMinor: number; supplierFeesMinor: number | null; taxesMinor: number | null }; currency: CurrencyCode; insuredTripCostMinor: number; totalMinor: number };
+  productKind: "INSURANCE";
+  providerKey: string;
+  quoteId: string;
+  selectedOptions: InsuranceCoverageOption[];
+  travelerPricing: { coverageAmountMinor: number; policyCostMinor: number; travelerId: string }[];
 }

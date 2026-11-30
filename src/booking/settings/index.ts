@@ -10,4 +10,11 @@ export type {
   ListRequest,
   ListResponse,
 } from "./client.js";
-export type { BookingSettingsListResponse } from "./models.js";
+export type {
+  AgencyAddress,
+  BookingSettingsListResponse,
+  HotelIataOverride,
+  SabreProfileReference,
+  SabreTicketingPrinter,
+  SabreTicketingQueue,
+} from "./models.js";

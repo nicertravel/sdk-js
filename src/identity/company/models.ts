@@ -2,10 +2,11 @@
 /* eslint-disable */
 
 import type { AuthScope } from "../../models.js";
+import type { CompanyBranding } from "../models.js";
 
 export interface Company {
   companyName: string;
-  config: { bookingSite?: { advisorSites?: boolean; enabled?: boolean; handle?: string }; branding?: { accentColor?: string; backgroundColor?: string; bodyFont?: "Inter" | "DM Sans" | "Manrope" | "Poppins" | "Montserrat" | "Lato" | "Nunito" | "Work Sans" | "Playfair Display" | "Merriweather" | "Lora" | "Cormorant Garamond"; borderColor?: string; contact?: { email?: string; instagram?: string; phone?: string; whatsapp?: string }; faviconUrl?: string; headingFont?: "Inter" | "DM Sans" | "Manrope" | "Poppins" | "Montserrat" | "Lato" | "Nunito" | "Work Sans" | "Playfair Display" | "Merriweather" | "Lora" | "Cormorant Garamond"; hero?: { imageUrl?: string; subtitle?: string; title?: string }; logoDarkUrl?: string; logoUrl?: string; mode?: "light" | "dark" | "system"; mutedTextColor?: string; primaryColor?: string; privacyUrl?: string; radius?: number; seo?: { description?: string; title?: string }; surfaceColor?: string; textColor?: string }; emailSending?: { checkedAt: string; dkimTokens: string[]; domain: string; status: "FAILED" | "PENDING" | "VERIFIED"; tenant: string }; locale?: string; timezone?: string };
+  config: { bookingSite?: { advisorSites?: boolean; enabled?: boolean; handle?: string }; branding?: CompanyBranding; emailSending?: { checkedAt: string; dkimTokens: string[]; domain: string; status: "FAILED" | "PENDING" | "VERIFIED"; tenant: string }; locale?: string; timezone?: string };
   createdAt: string;
   createdBy: string;
   displayName: string;
@@ -16,7 +17,7 @@ export interface Company {
 
 export interface IdentityCompanyCreateBody {
   companyName: string;
-  config?: { bookingSite?: { advisorSites?: boolean; enabled?: boolean; handle?: string }; branding?: { accentColor?: string; backgroundColor?: string; bodyFont?: "Inter" | "DM Sans" | "Manrope" | "Poppins" | "Montserrat" | "Lato" | "Nunito" | "Work Sans" | "Playfair Display" | "Merriweather" | "Lora" | "Cormorant Garamond"; borderColor?: string; contact?: { email?: string; instagram?: string; phone?: string; whatsapp?: string }; faviconUrl?: string; headingFont?: "Inter" | "DM Sans" | "Manrope" | "Poppins" | "Montserrat" | "Lato" | "Nunito" | "Work Sans" | "Playfair Display" | "Merriweather" | "Lora" | "Cormorant Garamond"; hero?: { imageUrl?: string; subtitle?: string; title?: string }; logoDarkUrl?: string; logoUrl?: string; mode?: "light" | "dark" | "system"; mutedTextColor?: string; primaryColor?: string; privacyUrl?: string; radius?: number; seo?: { description?: string; title?: string }; surfaceColor?: string; textColor?: string }; emailSending?: { checkedAt: string; dkimTokens: string[]; domain: string; status: "FAILED" | "PENDING" | "VERIFIED"; tenant: string }; locale?: string; timezone?: string };
+  config?: { bookingSite?: { advisorSites?: boolean; enabled?: boolean; handle?: string }; branding?: CompanyBranding; emailSending?: { checkedAt: string; dkimTokens: string[]; domain: string; status: "FAILED" | "PENDING" | "VERIFIED"; tenant: string }; locale?: string; timezone?: string };
   displayName: string;
 }
 
@@ -31,7 +32,7 @@ export interface IdentityCompanySwitchResponse {
 }
 
 export interface IdentityCompanyUpdateBody {
-  config?: { bookingSite?: { advisorSites?: boolean; enabled?: boolean; handle?: string }; branding?: { accentColor?: string; backgroundColor?: string; bodyFont?: "Inter" | "DM Sans" | "Manrope" | "Poppins" | "Montserrat" | "Lato" | "Nunito" | "Work Sans" | "Playfair Display" | "Merriweather" | "Lora" | "Cormorant Garamond"; borderColor?: string; contact?: { email?: string; instagram?: string; phone?: string; whatsapp?: string }; faviconUrl?: string; headingFont?: "Inter" | "DM Sans" | "Manrope" | "Poppins" | "Montserrat" | "Lato" | "Nunito" | "Work Sans" | "Playfair Display" | "Merriweather" | "Lora" | "Cormorant Garamond"; hero?: { imageUrl?: string; subtitle?: string; title?: string }; logoDarkUrl?: string; logoUrl?: string; mode?: "light" | "dark" | "system"; mutedTextColor?: string; primaryColor?: string; privacyUrl?: string; radius?: number; seo?: { description?: string; title?: string }; surfaceColor?: string; textColor?: string }; emailSending?: { checkedAt: string; dkimTokens: string[]; domain: string; status: "FAILED" | "PENDING" | "VERIFIED"; tenant: string }; locale?: string; timezone?: string };
+  config?: { bookingSite?: { advisorSites?: boolean; enabled?: boolean; handle?: string }; branding?: CompanyBranding; emailSending?: { checkedAt: string; dkimTokens: string[]; domain: string; status: "FAILED" | "PENDING" | "VERIFIED"; tenant: string }; locale?: string; timezone?: string };
   displayName?: string;
   status?: "active" | "suspended";
 }

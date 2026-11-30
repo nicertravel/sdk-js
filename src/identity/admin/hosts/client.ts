@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { HostApp, HostStatus } from "../../models.js";
 import type { IdentityAdminHostsListResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -37,8 +38,8 @@ export function bind(transport: Transport): Client {
 }
 
 export interface ListRequest {
-  app?: "BOOKING" | "PORTAL" | "PAY";
-  status?: "PENDING_DNS" | "ISSUING" | "ACTIVE" | "FAILED_DNS" | "FAILED_CERT" | "REMOVING";
+  app?: HostApp;
+  status?: HostStatus;
 }
 
 export type ListResponse = IdentityAdminHostsListResponse;

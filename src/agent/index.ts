@@ -23,4 +23,6 @@ export type {
   AgentRephraseResponse,
   AgentRoomDescriptionBody,
   AgentRoomDescriptionResponse,
+  McpConnection,
+  McpSurface,
 } from "./models.js";

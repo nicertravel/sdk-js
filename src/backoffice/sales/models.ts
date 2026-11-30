@@ -8,7 +8,11 @@ import type {
   CurrencyCode,
   ProviderKey,
 } from "../../models.js";
-import type { BackofficeMonth, BackofficePeriod } from "../models.js";
+import type {
+  BackofficeMonth,
+  BackofficePeriod,
+  ExchangeRateSnapshot,
+} from "../models.js";
 
 /**
  * Days between the order and the departure: 0_7, 8_30, 31_90, 91_180 or
@@ -461,7 +465,7 @@ export interface SalesReport {
    * The latest stored reference exchange rates, to show amounts in another
    * currency; null when they cannot be read. Never the rate a payment used.
    */
-  exchangeRates: { rates: { [key: string]: number }; source: "CurrencyBeacon"; updatedAt: string } | null;
+  exchangeRates: ExchangeRateSnapshot | null;
   /**
    * The checkout funnel of the period: orders placed through checkout, booked,
    * and booked with a document issued.

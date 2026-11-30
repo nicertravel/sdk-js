@@ -14,4 +14,5 @@ export type {
   BookingTripsInsuranceQuotesCreateBody,
   BookingTripsInsuranceQuotesCreateResponse,
   InsuranceCoverageOption,
+  InsuranceQuote,
 } from "./models.js";

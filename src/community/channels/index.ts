@@ -25,6 +25,7 @@ export type {
 export type {
   CommunityChannel,
   CommunityChannelPage,
+  CommunityChannelWriter,
   CommunityChannelsArchiveResponse,
   CommunityChannelsCreateBody,
   CommunityChannelsGetResponse,

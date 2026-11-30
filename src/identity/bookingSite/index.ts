@@ -13,7 +13,7 @@ export type {
   UpdateResponse,
 } from "./client.js";
 export type {
-  IdentityBookingSiteHostsCreateResponse,
   IdentityBookingSiteListResponse,
   IdentityBookingSiteUpdateBody,
+  SiteHostView,
 } from "./models.js";

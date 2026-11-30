@@ -293,3 +293,9 @@ export interface BackofficeTimelineEntry {
  * Nicer; the title is its entry type and method, the detail its note).
  */
 export type BackofficeTimelineKind = "ACTION" | "PAYMENT" | "PAYMENT_EVENT" | "PROVIDER" | "FULFILLMENT" | "PROVIDER_RECORD" | "OBSERVATION" | "EARNING" | "EXTERNAL_PAYMENT";
+
+export interface ExchangeRateSnapshot {
+  rates: { [key: string]: number };
+  source: "CurrencyBeacon";
+  updatedAt: string;
+}

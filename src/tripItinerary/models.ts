@@ -19,8 +19,22 @@ import {
   type FlightSelectedSeat,
   type FlightSelectedService,
   type FulfillmentState,
+  type ItineraryActivitySegment,
+  ItineraryActivitySegmentCodec,
+  type ItineraryCarRentalSegment,
+  ItineraryCarRentalSegmentCodec,
+  type ItineraryCruiseSegment,
+  ItineraryCruiseSegmentCodec,
+  type ItineraryCustomSegment,
+  ItineraryCustomSegmentCodec,
+  type ItineraryLodgingSegment,
+  ItineraryLodgingSegmentCodec,
+  type ItineraryRestaurantSegment,
+  ItineraryRestaurantSegmentCodec,
   type ItinerarySegment,
   ItinerarySegmentCodec,
+  type ItineraryTransportationSegment,
+  ItineraryTransportationSegmentCodec,
   type Location,
   type OrderFulfillment,
   type PaymentState,
@@ -64,206 +78,6 @@ export interface Itinerary {
   name: string;
   notes?: { id: string; note: string; title: string }[];
   segments: ItinerarySegment[];
-}
-
-export interface ItineraryActivitySegmentInput {
-  additionalInfo?: string[];
-  advisorInsights?: string | null;
-  amenities?: string[];
-  approvedAt?: string | null;
-  approvedBy?: string | null;
-  attachments?: Attachment[] | null;
-  bookingQuestions?: string[];
-  cancellationPolicy?: { cancelIfBadWeather?: boolean; freeDeadline?: string; isCancellable: boolean };
-  countTravelers?: number;
-  createdAt?: string;
-  createdBy?: string;
-  currency?: string;
-  details?: string | null;
-  dropoffInstructions?: string;
-  dropoffLocation?: Location;
-  dropoffTime?: string;
-  durationMinutes?: number;
-  durationText?: string;
-  endDateTime?: string | null;
-  exclusions?: string[];
-  freeCancellation?: boolean;
-  groupId?: string;
-  hash?: string;
-  id: string;
-  images?: Attachment[] | null;
-  inclusions?: string[];
-  instantConfirmation?: boolean;
-  isOnSitePayment?: boolean;
-  itinerarySteps?: { admissionIncluded?: "YES" | "NO" | "NOT_APPLICABLE"; description?: string; durationMinutes?: number; durationText?: string; location?: Location; passByWithoutStopping?: boolean; title: string }[];
-  languages?: string[];
-  lastModifiedBy?: string;
-  location?: Location;
-  maxTravelersPerBooking?: number;
-  /**
-   * Keys the writers share (the booking selection, the commerce order state).
-   * Its `provider` key, which provider the segment comes from, is answered to
-   * Nicer staff only.
-   */
-  metadata?: { [key: string]: unknown };
-  minTravelersPerBooking?: number;
-  mobileTicket?: boolean;
-  pickupInstructions?: string;
-  pickupLocation?: Location;
-  pickupTime?: string;
-  price?: number;
-  priceInUsd?: number | null;
-  privateTour?: boolean;
-  /**
-   * Which provider the activity comes from (`viator`, `manual`). Answered to
-   * Nicer staff only.
-   */
-  provider?: string;
-  /**
-   * The provider's booking reference. Answered only to the agency's own
-   * advisors and admins and to Nicer staff.
-   */
-  providerBookingRef?: string;
-  /**
-   * The provider's product code. Answered only to the agency's own advisors and
-   * admins and to Nicer staff.
-   */
-  providerProductCode?: string;
-  /**
-   * The provider's product page, where the advisor books it. Answered only to
-   * the agency's own advisors and admins and to Nicer staff.
-   */
-  providerProductUrl?: string;
-  rate?: number | null;
-  reviews?: { averageRating?: number; totalReviews?: number };
-  skipTheLine?: boolean;
-  startDateTime?: string;
-  status?: "proposed" | "hold" | "booked" | "cancelled";
-  supplierName?: string;
-  supplierReference?: string;
-  timeZone?: string;
-  title?: string | null;
-  travelers?: string[];
-  type: "activity";
-  updatedAt?: string;
-}
-
-export interface ItineraryCarRentalSegmentInput {
-  advisorInsights?: string | null;
-  amenities?: string[];
-  approvedAt?: string | null;
-  approvedBy?: string | null;
-  attachments?: Attachment[] | null;
-  carType?: string;
-  countTravelers?: number;
-  createdAt?: string;
-  createdBy?: string;
-  currency?: string;
-  details?: string | null;
-  dropoff: Location;
-  endDateTime?: string | null;
-  engine?: "ELECTRIC" | "HYBRID" | "GASOLINE" | "DIESEL";
-  groupId?: string;
-  hash?: string;
-  id: string;
-  images?: Attachment[] | null;
-  insurance?: string;
-  isOnSitePayment?: boolean;
-  lastModifiedBy?: string;
-  location?: Location | null;
-  /**
-   * Keys the writers share (the booking selection, the commerce order state).
-   * Its `provider` key, which provider the segment comes from, is answered to
-   * Nicer staff only.
-   */
-  metadata?: { [key: string]: unknown };
-  model?: string;
-  pickup: Location;
-  price?: number;
-  priceInUsd?: number | null;
-  rate?: number | null;
-  startDateTime?: string;
-  title?: string | null;
-  transmission?: "MANUAL" | "AUTOMATIC";
-  type: "car_rental";
-  updatedAt?: string;
-}
-
-export interface ItineraryCruiseSegmentInput {
-  advisorInsights?: string | null;
-  amenities?: string[];
-  approvedAt?: string | null;
-  approvedBy?: string | null;
-  arrivalDateTime?: string;
-  arrivalLocation?: Location;
-  arrivalTimezone?: string;
-  attachments?: Attachment[] | null;
-  countTravelers?: number;
-  createdAt?: string;
-  createdBy?: string;
-  currency?: string;
-  departureDateTime?: string;
-  departureLocation: Location;
-  departureTimezone?: string;
-  details?: string | null;
-  endDateTime?: string | null;
-  groupId?: string;
-  hash?: string;
-  id: string;
-  images?: Attachment[] | null;
-  isOnSitePayment?: boolean;
-  lastModifiedBy?: string;
-  location?: Location | null;
-  /**
-   * Keys the writers share (the booking selection, the commerce order state).
-   * Its `provider` key, which provider the segment comes from, is answered to
-   * Nicer staff only.
-   */
-  metadata?: { [key: string]: unknown };
-  price?: number;
-  priceInUsd?: number | null;
-  rate?: number | null;
-  startDateTime?: string;
-  status?: "proposed" | "hold" | "booked" | "cancelled";
-  stop?: Location[];
-  suites?: Suite[];
-  title?: string | null;
-  type: "cruise";
-  updatedAt?: string;
-}
-
-export interface ItineraryCustomSegmentInput {
-  advisorInsights?: string | null;
-  amenities?: string[];
-  approvedAt?: string | null;
-  approvedBy?: string | null;
-  attachments?: Attachment[] | null;
-  countTravelers?: number;
-  createdAt?: string;
-  createdBy?: string;
-  currency?: string;
-  details?: string | null;
-  endDateTime?: string | null;
-  groupId?: string;
-  hash?: string;
-  id: string;
-  images?: Attachment[] | null;
-  isOnSitePayment?: boolean;
-  lastModifiedBy?: string;
-  location?: Location | null;
-  /**
-   * Keys the writers share (the booking selection, the commerce order state).
-   * Its `provider` key, which provider the segment comes from, is answered to
-   * Nicer staff only.
-   */
-  metadata?: { [key: string]: unknown };
-  price?: number;
-  priceInUsd?: number | null;
-  rate?: number | null;
-  startDateTime?: string;
-  title: string;
-  type: "custom";
-  updatedAt?: string;
 }
 
 export interface ItineraryFlightSegmentInput {
@@ -325,129 +139,7 @@ export interface ItineraryFlightSegmentInput {
   updatedAt?: string;
 }
 
-export interface ItineraryLodgingSegmentInput {
-  advisorInsights?: string | null;
-  amenities?: string[];
-  approvedAt?: string | null;
-  approvedBy?: string | null;
-  attachments?: Attachment[] | null;
-  bookingOccupancy?: { rooms: { adults: number; children: number; childrenAges: number[] }[] };
-  checkinDate: string;
-  checkoutDate: string;
-  /**
-   * Expected supplier commission, advisor earning and traveler reward, with
-   * their calculation inputs, as quoted. Answered only to the agency's own
-   * advisors and admins and to Nicer staff; absent for travelers and anonymous
-   * readers.
-   */
-  commercialSnapshot?: BookingCommercialSnapshot;
-  countTravelers?: number;
-  createdAt?: string;
-  createdBy?: string;
-  currency?: string;
-  details?: string | null;
-  endDateTime?: string | null;
-  groupId?: string;
-  hash?: string;
-  id: string;
-  images?: Attachment[] | null;
-  isOnSitePayment?: boolean;
-  lastModifiedBy?: string;
-  location?: Location | null;
-  lodge: { checkin?: string | null; checkout?: string | null; guests?: string[]; name: string; rooms?: Room[] | null; stars?: number; status?: "proposed" | "hold" | "booked" | "cancelled" };
-  /**
-   * Keys the writers share (the booking selection, the commerce order state).
-   * Its `provider` key, which provider the segment comes from, is answered to
-   * Nicer staff only.
-   */
-  metadata?: { [key: string]: unknown };
-  price?: number;
-  priceInUsd?: number | null;
-  rate?: number | null;
-  startDateTime?: string;
-  title?: string | null;
-  type: "lodging";
-  updatedAt?: string;
-}
-
-export interface ItineraryRestaurantSegmentInput {
-  advisorInsights?: string | null;
-  amenities?: string[];
-  approvedAt?: string | null;
-  approvedBy?: string | null;
-  attachments?: Attachment[] | null;
-  countTravelers?: number;
-  createdAt?: string;
-  createdBy?: string;
-  currency?: string;
-  details?: string | null;
-  endDateTime?: string | null;
-  groupId?: string;
-  hash?: string;
-  id: string;
-  images?: Attachment[] | null;
-  isOnSitePayment?: boolean;
-  lastModifiedBy?: string;
-  location?: Location | null;
-  /**
-   * Keys the writers share (the booking selection, the commerce order state).
-   * Its `provider` key, which provider the segment comes from, is answered to
-   * Nicer staff only.
-   */
-  metadata?: { [key: string]: unknown };
-  price?: number;
-  priceInUsd?: number | null;
-  rate?: number | null;
-  startDateTime?: string;
-  status?: "proposed" | "hold" | "booked" | "cancelled";
-  title?: string | null;
-  type: "restaurant";
-  updatedAt?: string;
-}
-
-export type ItinerarySegmentInput = ItineraryFlightSegmentInput | ItineraryLodgingSegmentInput | ItineraryCarRentalSegmentInput | ItineraryTransportationSegmentInput | ItineraryCruiseSegmentInput | ItineraryActivitySegmentInput | ItineraryRestaurantSegmentInput | ItineraryCustomSegmentInput;
-
-export interface ItineraryTransportationSegmentInput {
-  advisorInsights?: string | null;
-  amenities?: string[];
-  approvedAt?: string | null;
-  approvedBy?: string | null;
-  arrivalDateTime?: string;
-  arrivalLocation?: Location;
-  arrivalTimezone?: string;
-  attachments?: Attachment[] | null;
-  countTravelers?: number;
-  createdAt?: string;
-  createdBy?: string;
-  currency?: string;
-  departureDateTime?: string;
-  departureLocation?: Location;
-  departureTimezone?: string;
-  details?: string | null;
-  endDateTime?: string | null;
-  groupId?: string;
-  guests?: number;
-  hash?: string;
-  id: string;
-  images?: Attachment[] | null;
-  isOnSitePayment?: boolean;
-  lastModifiedBy?: string;
-  location?: Location | null;
-  /**
-   * Keys the writers share (the booking selection, the commerce order state).
-   * Its `provider` key, which provider the segment comes from, is answered to
-   * Nicer staff only.
-   */
-  metadata?: { [key: string]: unknown };
-  price?: number;
-  priceInUsd?: number | null;
-  rate?: number | null;
-  startDateTime?: string;
-  title?: string | null;
-  transportationType?: "ground_transportation" | "train" | "bus" | "automobile";
-  type: "transportation";
-  updatedAt?: string;
-}
+export type ItinerarySegmentInput = ItineraryFlightSegmentInput | ItineraryLodgingSegment | ItineraryCarRentalSegment | ItineraryTransportationSegment | ItineraryCruiseSegment | ItineraryActivitySegment | ItineraryRestaurantSegment | ItineraryCustomSegment;
 
 export interface ItineraryTravelersTrip {
   amount?: number;
@@ -490,7 +182,7 @@ export interface ItineraryTravelersTrip {
   who?: "solo" | "withKids" | "partner" | "group";
 }
 
-export type ProjectedSegment = { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; baggageCharges?: FlightBaggageCharge[]; brandFeatures?: FlightBrandFeatureSnapshot[]; cabin?: "BUSINESS" | "ECONOMY" | "FIRST" | "PREMIUM_ECONOMY"; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; fareRules?: FlightFareRuleSnapshot[]; flightIndex?: string; flightType: "one-way" | "round-trip" | "multi-city"; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; inbound?: FlightItinerary[]; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; outbound?: FlightItinerary[]; owner?: FlightCarrierSnapshot; passengers?: FlightPassengerSnapshot[]; policies?: QuotePolicy[]; price?: number; priceInUsd?: number | null; priceSnapshot?: BookingPriceSnapshot; purchase: SegmentPurchaseProjection; rate?: number | null; rules?: FlightRules; startDateTime?: string; ticketingDeadline?: string | null; title?: string | null; type: "flight"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingOccupancy?: { rooms: { adults: number; children: number; childrenAges: number[] }[] }; checkinDate: string; checkoutDate: string; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; lodge: { checkin?: string | null; checkout?: string | null; guests?: string[]; name: string; rooms?: Room[] | null; stars?: number; status?: "proposed" | "hold" | "booked" | "cancelled" }; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; title?: string | null; type: "lodging"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; carType?: string; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoff: Location; endDateTime?: string | null; engine?: "ELECTRIC" | "HYBRID" | "GASOLINE" | "DIESEL"; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; insurance?: string; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; model?: string; pickup: Location; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; title?: string | null; transmission?: "MANUAL" | "AUTOMATIC"; type: "car_rental"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation?: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; guests?: number; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; title?: string | null; transportationType?: "ground_transportation" | "train" | "bus" | "automobile"; type: "transportation"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; stop?: Location[]; suites?: Suite[]; title?: string | null; type: "cruise"; updatedAt?: string } | { additionalInfo?: string[]; advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingQuestions?: string[]; cancellationPolicy?: { cancelIfBadWeather?: boolean; freeDeadline?: string; isCancellable: boolean }; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoffInstructions?: string; dropoffLocation?: Location; dropoffTime?: string; durationMinutes?: number; durationText?: string; endDateTime?: string | null; exclusions?: string[]; freeCancellation?: boolean; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; inclusions?: string[]; instantConfirmation?: boolean; isOnSitePayment?: boolean; itinerarySteps?: { admissionIncluded?: "YES" | "NO" | "NOT_APPLICABLE"; description?: string; durationMinutes?: number; durationText?: string; location?: Location; passByWithoutStopping?: boolean; title: string }[]; languages?: string[]; lastModifiedBy?: string; location?: Location; maxTravelersPerBooking?: number; metadata?: { [key: string]: unknown }; minTravelersPerBooking?: number; mobileTicket?: boolean; pickupInstructions?: string; pickupLocation?: Location; pickupTime?: string; price?: number; priceInUsd?: number | null; privateTour?: boolean; provider?: string; providerBookingRef?: string; providerProductCode?: string; providerProductUrl?: string; purchase: SegmentPurchaseProjection; rate?: number | null; reviews?: { averageRating?: number; totalReviews?: number }; skipTheLine?: boolean; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; supplierName?: string; supplierReference?: string; timeZone?: string; title?: string | null; travelers?: string[]; type: "activity"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; title?: string | null; type: "restaurant"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; title: string; type: "custom"; updatedAt?: string };
+export type ProjectedSegment = { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; baggageCharges?: FlightBaggageCharge[]; brandFeatures?: FlightBrandFeatureSnapshot[]; cabin?: "BUSINESS" | "ECONOMY" | "FIRST" | "PREMIUM_ECONOMY"; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; fareRules?: FlightFareRuleSnapshot[]; flightIndex?: string; flightType: "one-way" | "round-trip" | "multi-city"; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; inbound?: FlightItinerary[]; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; outbound?: FlightItinerary[]; owner?: FlightCarrierSnapshot; passengers?: FlightPassengerSnapshot[]; policies?: QuotePolicy[]; price?: number; priceInUsd?: number | null; priceSnapshot?: BookingPriceSnapshot; purchase: SegmentPurchaseProjection; rate?: number | null; rules?: FlightRules; startDateTime?: string; ticketingDeadline?: string | null; title?: string | null; type: "flight"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingOccupancy?: { rooms: { adults: number; children: number; childrenAges: number[] }[] }; checkinDate: string; checkoutDate: string; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; lodge: { checkin?: string | null; checkout?: string | null; guests?: string[]; name: string; rooms?: Room[] | null; stars?: number; status?: "proposed" | "hold" | "booked" | "cancelled" }; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; title?: string | null; type: "lodging"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; carType?: string; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoff: Location; endDateTime?: string | null; engine?: "ELECTRIC" | "HYBRID" | "GASOLINE" | "DIESEL"; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; insurance?: string; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; model?: string; pickup: Location; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; title?: string | null; transmission?: "MANUAL" | "AUTOMATIC"; type: "car_rental"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation?: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; guests?: number; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; title?: string | null; transportationType?: "ground_transportation" | "train" | "bus" | "automobile"; type: "transportation"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; stop?: Location[]; suites?: Suite[]; title?: string | null; type: "cruise"; updatedAt?: string } | { additionalInfo?: string[]; advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingQuestions?: string[]; cancellationPolicy?: { cancelIfBadWeather?: boolean; freeDeadline?: string; isCancellable: boolean }; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoffInstructions?: string; dropoffLocation?: Location; dropoffTime?: string; durationMinutes?: number; durationText?: string; endDateTime?: string | null; exclusions?: string[]; freeCancellation?: boolean; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; inclusions?: string[]; instantConfirmation?: boolean; isOnSitePayment?: boolean; itinerarySteps?: { admissionIncluded?: "YES" | "NO" | "NOT_APPLICABLE"; description?: string; durationMinutes?: number; durationText?: string; location?: Location; passByWithoutStopping?: boolean; title: string }[]; languages?: string[]; lastModifiedBy?: string; location?: Location; maxTravelersPerBooking?: number; metadata?: { [key: string]: unknown }; minTravelersPerBooking?: number; mobileTicket?: boolean; pickupInstructions?: string; pickupLocation?: Location; pickupTime?: string; price?: number; priceInUsd?: number | null; privateTour?: boolean; provider?: string; providerBookingRef?: string; providerProductCode?: string; providerProductUrl?: string; purchase: SegmentPurchaseProjection; rate?: number | null; reviews?: { averageRating?: number; totalReviews?: number }; skipTheLine?: boolean; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; supplierName?: string; supplierReference?: string; timeZone?: string; title?: string | null; travelers?: string[]; type: "activity"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; title?: string | null; type: "restaurant"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; purchase: SegmentPurchaseProjection; rate?: number | null; startDateTime?: string; title: string; type: "custom"; updatedAt?: string };
 
 export interface SegmentPurchaseProjection {
   /**
@@ -550,7 +242,7 @@ export interface TripItinerarySegmentResponse {
   /**
    * The operations as the API read them, in the order they were sent.
    */
-  data: ({ operation: "delete"; segment: { id: string } } | { operation: "update"; segment: { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; baggageCharges?: FlightBaggageCharge[]; brandFeatures?: FlightBrandFeatureSnapshot[]; cabin?: "BUSINESS" | "ECONOMY" | "FIRST" | "PREMIUM_ECONOMY"; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; fareRules?: FlightFareRuleSnapshot[]; flightIndex?: string; flightType?: "one-way" | "round-trip" | "multi-city"; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; inbound?: FlightItinerary[]; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; outbound?: FlightItinerary[]; owner?: FlightCarrierSnapshot; passengers?: FlightPassengerSnapshot[]; policies?: QuotePolicy[]; price?: number; priceInUsd?: number | null; priceSnapshot?: BookingPriceSnapshot; rate?: number | null; rules?: FlightRules; startDateTime?: string; ticketingDeadline?: string | null; title?: string | null; type?: "flight"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingOccupancy?: { rooms: { adults: number; children: number; childrenAges: number[] }[] }; checkinDate?: string; checkoutDate?: string; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; lodge?: { checkin?: string | null; checkout?: string | null; guests?: string[]; name: string; rooms?: Room[] | null; stars?: number; status?: "proposed" | "hold" | "booked" | "cancelled" }; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; type?: "lodging"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; carType?: string; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoff?: Location; endDateTime?: string | null; engine?: "ELECTRIC" | "HYBRID" | "GASOLINE" | "DIESEL"; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; insurance?: string; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; model?: string; pickup?: Location; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; transmission?: "MANUAL" | "AUTOMATIC"; type?: "car_rental"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation?: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; guests?: number; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; transportationType?: "ground_transportation" | "train" | "bus" | "automobile"; type?: "transportation"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation?: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; stop?: Location[]; suites?: Suite[]; title?: string | null; type?: "cruise"; updatedAt?: string; [key: string]: unknown } | { additionalInfo?: string[]; advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingQuestions?: string[]; cancellationPolicy?: { cancelIfBadWeather?: boolean; freeDeadline?: string; isCancellable: boolean }; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoffInstructions?: string; dropoffLocation?: Location; dropoffTime?: string; durationMinutes?: number; durationText?: string; endDateTime?: string | null; exclusions?: string[]; freeCancellation?: boolean; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; inclusions?: string[]; instantConfirmation?: boolean; isOnSitePayment?: boolean; itinerarySteps?: { admissionIncluded?: "YES" | "NO" | "NOT_APPLICABLE"; description?: string; durationMinutes?: number; durationText?: string; location?: Location; passByWithoutStopping?: boolean; title: string }[]; languages?: string[]; lastModifiedBy?: string; location?: Location; maxTravelersPerBooking?: number; metadata?: { [key: string]: unknown }; minTravelersPerBooking?: number; mobileTicket?: boolean; pickupInstructions?: string; pickupLocation?: Location; pickupTime?: string; price?: number; priceInUsd?: number | null; privateTour?: boolean; provider?: string; providerBookingRef?: string; providerProductCode?: string; providerProductUrl?: string; rate?: number | null; reviews?: { averageRating?: number; totalReviews?: number }; skipTheLine?: boolean; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; supplierName?: string; supplierReference?: string; timeZone?: string; title?: string | null; travelers?: string[]; type?: "activity"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; title?: string | null; type?: "restaurant"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string; type?: "custom"; updatedAt?: string; [key: string]: unknown }; unset?: "endDateTime"[] } | { operation: "add"; segment: { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; baggageCharges?: FlightBaggageCharge[]; brandFeatures?: FlightBrandFeatureSnapshot[]; cabin?: "BUSINESS" | "ECONOMY" | "FIRST" | "PREMIUM_ECONOMY"; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; fareRules?: FlightFareRuleSnapshot[]; flightIndex?: string; flightType: "one-way" | "round-trip" | "multi-city"; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; inbound?: FlightItinerary[]; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; outbound?: FlightItinerary[]; owner?: FlightCarrierSnapshot; passengers?: FlightPassengerSnapshot[]; policies?: QuotePolicy[]; price?: number; priceInUsd?: number | null; priceSnapshot?: BookingPriceSnapshot; rate?: number | null; rules?: FlightRules; startDateTime?: string; ticketingDeadline?: string | null; title?: string | null; type: "flight"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingOccupancy?: { rooms: { adults: number; children: number; childrenAges: number[] }[] }; checkinDate: string; checkoutDate: string; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; lodge: { checkin?: string | null; checkout?: string | null; guests?: string[]; name: string; rooms?: Room[] | null; stars?: number; status?: "proposed" | "hold" | "booked" | "cancelled" }; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; type: "lodging"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; carType?: string; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoff: Location; endDateTime?: string | null; engine?: "ELECTRIC" | "HYBRID" | "GASOLINE" | "DIESEL"; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; insurance?: string; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; model?: string; pickup: Location; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; transmission?: "MANUAL" | "AUTOMATIC"; type: "car_rental"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation?: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; guests?: number; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; transportationType?: "ground_transportation" | "train" | "bus" | "automobile"; type: "transportation"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; stop?: Location[]; suites?: Suite[]; title?: string | null; type: "cruise"; updatedAt?: string } | { additionalInfo?: string[]; advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingQuestions?: string[]; cancellationPolicy?: { cancelIfBadWeather?: boolean; freeDeadline?: string; isCancellable: boolean }; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoffInstructions?: string; dropoffLocation?: Location; dropoffTime?: string; durationMinutes?: number; durationText?: string; endDateTime?: string | null; exclusions?: string[]; freeCancellation?: boolean; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; inclusions?: string[]; instantConfirmation?: boolean; isOnSitePayment?: boolean; itinerarySteps?: { admissionIncluded?: "YES" | "NO" | "NOT_APPLICABLE"; description?: string; durationMinutes?: number; durationText?: string; location?: Location; passByWithoutStopping?: boolean; title: string }[]; languages?: string[]; lastModifiedBy?: string; location?: Location; maxTravelersPerBooking?: number; metadata?: { [key: string]: unknown }; minTravelersPerBooking?: number; mobileTicket?: boolean; pickupInstructions?: string; pickupLocation?: Location; pickupTime?: string; price?: number; priceInUsd?: number | null; privateTour?: boolean; provider?: string; providerBookingRef?: string; providerProductCode?: string; providerProductUrl?: string; rate?: number | null; reviews?: { averageRating?: number; totalReviews?: number }; skipTheLine?: boolean; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; supplierName?: string; supplierReference?: string; timeZone?: string; title?: string | null; travelers?: string[]; type: "activity"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; title?: string | null; type: "restaurant"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: unknown; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title: string; type: "custom"; updatedAt?: string } })[];
+  data: ({ operation: "delete"; segment: { id: string } } | { operation: "update"; segment: { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; baggageCharges?: FlightBaggageCharge[]; brandFeatures?: FlightBrandFeatureSnapshot[]; cabin?: "BUSINESS" | "ECONOMY" | "FIRST" | "PREMIUM_ECONOMY"; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; fareRules?: FlightFareRuleSnapshot[]; flightIndex?: string; flightType?: "one-way" | "round-trip" | "multi-city"; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; inbound?: FlightItinerary[]; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; outbound?: FlightItinerary[]; owner?: FlightCarrierSnapshot; passengers?: FlightPassengerSnapshot[]; policies?: QuotePolicy[]; price?: number; priceInUsd?: number | null; priceSnapshot?: BookingPriceSnapshot; rate?: number | null; rules?: FlightRules; startDateTime?: string; ticketingDeadline?: string | null; title?: string | null; type?: "flight"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingOccupancy?: { rooms: { adults: number; children: number; childrenAges: number[] }[] }; checkinDate?: string; checkoutDate?: string; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; lodge?: { checkin?: string | null; checkout?: string | null; guests?: string[]; name: string; rooms?: Room[] | null; stars?: number; status?: "proposed" | "hold" | "booked" | "cancelled" }; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; type?: "lodging"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; carType?: string; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoff?: Location; endDateTime?: string | null; engine?: "ELECTRIC" | "HYBRID" | "GASOLINE" | "DIESEL"; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; insurance?: string; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; model?: string; pickup?: Location; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; transmission?: "MANUAL" | "AUTOMATIC"; type?: "car_rental"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation?: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; guests?: number; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; transportationType?: "ground_transportation" | "train" | "bus" | "automobile"; type?: "transportation"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation?: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; stop?: Location[]; suites?: Suite[]; title?: string | null; type?: "cruise"; updatedAt?: string; [key: string]: unknown } | { additionalInfo?: string[]; advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingQuestions?: string[]; cancellationPolicy?: { cancelIfBadWeather?: boolean; freeDeadline?: string; isCancellable: boolean }; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoffInstructions?: string; dropoffLocation?: Location; dropoffTime?: string; durationMinutes?: number; durationText?: string; endDateTime?: string | null; exclusions?: string[]; freeCancellation?: boolean; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; inclusions?: string[]; instantConfirmation?: boolean; isOnSitePayment?: boolean; itinerarySteps?: { admissionIncluded?: "YES" | "NO" | "NOT_APPLICABLE"; description?: string; durationMinutes?: number; durationText?: string; location?: Location; passByWithoutStopping?: boolean; title: string }[]; languages?: string[]; lastModifiedBy?: string; location?: Location; maxTravelersPerBooking?: number; metadata?: { [key: string]: unknown }; minTravelersPerBooking?: number; mobileTicket?: boolean; pickupInstructions?: string; pickupLocation?: Location; pickupTime?: string; price?: number; priceInUsd?: number | null; privateTour?: boolean; provider?: string; providerBookingRef?: string; providerProductCode?: string; providerProductUrl?: string; rate?: number | null; reviews?: { averageRating?: number; totalReviews?: number }; skipTheLine?: boolean; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; supplierName?: string; supplierReference?: string; timeZone?: string; title?: string | null; travelers?: string[]; type?: "activity"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; title?: string | null; type?: "restaurant"; updatedAt?: string; [key: string]: unknown } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string; type?: "custom"; updatedAt?: string; [key: string]: unknown }; unset?: "endDateTime"[] } | { operation: "add"; segment: { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; baggageCharges?: FlightBaggageCharge[]; brandFeatures?: FlightBrandFeatureSnapshot[]; cabin?: "BUSINESS" | "ECONOMY" | "FIRST" | "PREMIUM_ECONOMY"; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; fareRules?: FlightFareRuleSnapshot[]; flightIndex?: string; flightType: "one-way" | "round-trip" | "multi-city"; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; inbound?: FlightItinerary[]; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; outbound?: FlightItinerary[]; owner?: FlightCarrierSnapshot; passengers?: FlightPassengerSnapshot[]; policies?: QuotePolicy[]; price?: number; priceInUsd?: number | null; priceSnapshot?: BookingPriceSnapshot; rate?: number | null; rules?: FlightRules; startDateTime?: string; ticketingDeadline?: string | null; title?: string | null; type: "flight"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingOccupancy?: { rooms: { adults: number; children: number; childrenAges: number[] }[] }; checkinDate: string; checkoutDate: string; commercialSnapshot?: BookingCommercialSnapshot; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; lodge: { checkin?: string | null; checkout?: string | null; guests?: string[]; name: string; rooms?: Room[] | null; stars?: number; status?: "proposed" | "hold" | "booked" | "cancelled" }; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; type: "lodging"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; carType?: string; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoff: Location; endDateTime?: string | null; engine?: "ELECTRIC" | "HYBRID" | "GASOLINE" | "DIESEL"; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; insurance?: string; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; model?: string; pickup: Location; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; transmission?: "MANUAL" | "AUTOMATIC"; type: "car_rental"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation?: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; guests?: number; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title?: string | null; transportationType?: "ground_transportation" | "train" | "bus" | "automobile"; type: "transportation"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; arrivalDateTime?: string; arrivalLocation?: Location; arrivalTimezone?: string; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; departureDateTime?: string; departureLocation: Location; departureTimezone?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; stop?: Location[]; suites?: Suite[]; title?: string | null; type: "cruise"; updatedAt?: string } | { additionalInfo?: string[]; advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; bookingQuestions?: string[]; cancellationPolicy?: { cancelIfBadWeather?: boolean; freeDeadline?: string; isCancellable: boolean }; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; dropoffInstructions?: string; dropoffLocation?: Location; dropoffTime?: string; durationMinutes?: number; durationText?: string; endDateTime?: string | null; exclusions?: string[]; freeCancellation?: boolean; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; inclusions?: string[]; instantConfirmation?: boolean; isOnSitePayment?: boolean; itinerarySteps?: { admissionIncluded?: "YES" | "NO" | "NOT_APPLICABLE"; description?: string; durationMinutes?: number; durationText?: string; location?: Location; passByWithoutStopping?: boolean; title: string }[]; languages?: string[]; lastModifiedBy?: string; location?: Location; maxTravelersPerBooking?: number; metadata?: { [key: string]: unknown }; minTravelersPerBooking?: number; mobileTicket?: boolean; pickupInstructions?: string; pickupLocation?: Location; pickupTime?: string; price?: number; priceInUsd?: number | null; privateTour?: boolean; provider?: string; providerBookingRef?: string; providerProductCode?: string; providerProductUrl?: string; rate?: number | null; reviews?: { averageRating?: number; totalReviews?: number }; skipTheLine?: boolean; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; supplierName?: string; supplierReference?: string; timeZone?: string; title?: string | null; travelers?: string[]; type: "activity"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; status?: "proposed" | "hold" | "booked" | "cancelled"; title?: string | null; type: "restaurant"; updatedAt?: string } | { advisorInsights?: string | null; amenities?: string[]; approvedAt?: string | null; approvedBy?: string | null; attachments?: Attachment[] | null; countTravelers?: number; createdAt?: string; createdBy?: string; currency?: string; details?: string | null; endDateTime?: string | null; groupId?: string; hash?: string; id?: string; images?: Attachment[] | null; isOnSitePayment?: boolean; lastModifiedBy?: string; location?: Location | null; metadata?: { [key: string]: unknown }; price?: number; priceInUsd?: number | null; rate?: number | null; startDateTime?: string; title: string; type: "custom"; updatedAt?: string } })[];
   success: true;
 }
 
@@ -614,39 +306,11 @@ export const ItineraryCodec = object([
   ["segments", null, array(() => ItinerarySegmentCodec)],
 ]);
 
-export const ItineraryActivitySegmentInputCodec = object([
-  ["priceInUSD", "priceInUsd"],
-]);
-
-export const ItineraryCarRentalSegmentInputCodec = object([
-  ["priceInUSD", "priceInUsd"],
-]);
-
-export const ItineraryCruiseSegmentInputCodec = object([
-  ["priceInUSD", "priceInUsd"],
-]);
-
-export const ItineraryCustomSegmentInputCodec = object([
-  ["priceInUSD", "priceInUsd"],
-]);
-
 export const ItineraryFlightSegmentInputCodec = object([
   ["priceInUSD", "priceInUsd"],
 ]);
 
-export const ItineraryLodgingSegmentInputCodec = object([
-  ["priceInUSD", "priceInUsd"],
-]);
-
-export const ItineraryRestaurantSegmentInputCodec = object([
-  ["priceInUSD", "priceInUsd"],
-]);
-
-export const ItinerarySegmentInputCodec = union([() => ItineraryFlightSegmentInputCodec, () => ItineraryLodgingSegmentInputCodec, () => ItineraryCarRentalSegmentInputCodec, () => ItineraryTransportationSegmentInputCodec, () => ItineraryCruiseSegmentInputCodec, () => ItineraryActivitySegmentInputCodec, () => ItineraryRestaurantSegmentInputCodec, () => ItineraryCustomSegmentInputCodec]);
-
-export const ItineraryTransportationSegmentInputCodec = object([
-  ["priceInUSD", "priceInUsd"],
-]);
+export const ItinerarySegmentInputCodec = union([() => ItineraryFlightSegmentInputCodec, () => ItineraryLodgingSegmentCodec, () => ItineraryCarRentalSegmentCodec, () => ItineraryTransportationSegmentCodec, () => ItineraryCruiseSegmentCodec, () => ItineraryActivitySegmentCodec, () => ItineraryRestaurantSegmentCodec, () => ItineraryCustomSegmentCodec]);
 
 export const ProjectedSegmentCodec = union([object([["priceInUSD", "priceInUsd"]]), object([["priceInUSD", "priceInUsd"]]), object([["priceInUSD", "priceInUsd"]]), object([["priceInUSD", "priceInUsd"]]), object([["priceInUSD", "priceInUsd"]]), object([["priceInUSD", "priceInUsd"]]), object([["priceInUSD", "priceInUsd"]]), object([["priceInUSD", "priceInUsd"]])]);
 

@@ -83,11 +83,41 @@ export function bind(transport: Transport): Client {
 
 export interface GetRequest {
   chatId: string;
+  /**
+   * How many messages a page holds, the latest ones: 20 when absent, zero or
+   * not a number.
+   */
+  limit?: string;
+  /**
+   * The nextToken of the previous page, to read older messages.
+   */
+  nextToken?: string;
 }
 
 export type GetResponse = SingleChatResponse;
 
-export interface ListRequest {}
+export interface ListRequest {
+  /**
+   * The parts of a row to return, comma-separated, dotted for nested ones and
+   * applied to every row: title,chat.chatId,travelersTrip.travelersTripId. A
+   * leading - removes one. Omitted, a row carries everything but the trip's
+   * destination photo galleries.
+   */
+  fields?: string;
+  /**
+   * Which of the caller's own chats to include: active (the default) leaves out
+   * the ones they archived, archived lists only those, all lists both. Only
+   * applies to scope=mine.
+   */
+  includeChat?: "all" | "active" | "archived";
+  /**
+   * Whose chats to list: mine (the default), the caller's own chats, for every
+   * role; company, the whole agency's trip chats, for its admins; all, every
+   * trip chat on the platform, for Nicer staff. A broader scope than the caller
+   * may read answers 403.
+   */
+  scope?: "mine" | "company" | "all";
+}
 
 export type ListResponse = ChatListResponse;
 
@@ -106,6 +136,7 @@ export type ToggleArchiveResponse = ChatToggleArchiveResponse;
 const GetOperation: Operation = {
   method: "GET",
   route: "/chat/{chatId}",
+  query: { limit: "limit", nextToken: "nextToken" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };
@@ -113,6 +144,7 @@ const GetOperation: Operation = {
 const ListOperation: Operation = {
   method: "GET",
   route: "/chat",
+  query: { fields: "fields", includeChat: "includeChat", scope: "scope" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

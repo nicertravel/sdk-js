@@ -8,7 +8,7 @@ export interface ConfigPromotionCreateBody {
   images: string[];
   price?: string;
   startDate?: string;
-  status?: "published" | "draft" | "deactivated";
+  status?: PromotionStatus;
   tag?: { color: string; name: string };
   title: string;
 }
@@ -25,7 +25,7 @@ export interface ConfigPromotionCreateResponse {
   price?: string;
   promotionId: string;
   startDate?: string;
-  status: "published" | "draft" | "deactivated";
+  status: PromotionStatus;
   tag?: { color: string; name: string };
   title: string;
   type: "Promotion";
@@ -41,7 +41,9 @@ export interface ConfigPromotionUpdateBody {
   images?: string[];
   price?: string;
   startDate?: string;
-  status?: "published" | "draft" | "deactivated";
+  status?: PromotionStatus;
   tag?: { color: string; name: string };
   title?: string;
 }
+
+export type PromotionStatus = "published" | "draft" | "deactivated";

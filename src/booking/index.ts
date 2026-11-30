@@ -11,4 +11,5 @@ export type {
 export type {
   EstimatedCommission,
   SabreConnectionTest,
+  SabreExecutionMode,
 } from "./models.js";

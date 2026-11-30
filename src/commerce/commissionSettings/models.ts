@@ -23,6 +23,8 @@ export interface CommissionSettingsDocument {
   splitPlans: SplitPlan[];
 }
 
+export type ExportListSubject = "COMMISSION_ITEMS" | "PAYMENTS" | "REMITTANCES" | "STATEMENTS" | "SUPPLIERS" | "PAYEES" | "PAYOUTS" | "COMMISSION_INVOICES" | "EARNINGS";
+
 export interface ExportPreset {
   columns: ExportColumn[];
   companyName: string | null;
@@ -31,7 +33,7 @@ export interface ExportPreset {
   groupBy: ExportColumn | null;
   name: string;
   presetId: string;
-  subject: "COMMISSION_ITEMS" | "PAYMENTS" | "REMITTANCES" | "STATEMENTS" | "SUPPLIERS" | "PAYEES" | "PAYOUTS" | "COMMISSION_INVOICES" | "EARNINGS";
+  subject: ExportListSubject;
   totalsOnly: boolean;
   updatedAt: string;
 }

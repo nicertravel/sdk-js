@@ -224,10 +224,10 @@ export interface FlightItinerary {
   fareBasisCode?: string | null;
   hiddenStops?: FlightHiddenStopSnapshot[];
   legId?: string;
-  marketingCarrier?: { conditionsOfCarriageUrl?: string | null; iataCode: unknown; logoLockupUrl?: string | null; logoSymbolUrl?: string | null; name: string | null };
-  marketingCarrierFlightNumber?: unknown;
-  operatingCarrier?: { conditionsOfCarriageUrl?: string | null; iataCode: unknown; logoLockupUrl?: string | null; logoSymbolUrl?: string | null; name: string | null };
-  operatingCarrierFlightNumber?: unknown;
+  marketingCarrier?: { conditionsOfCarriageUrl?: string | null; iataCode: string | null; logoLockupUrl?: string | null; logoSymbolUrl?: string | null; name: string | null };
+  marketingCarrierFlightNumber?: string | null;
+  operatingCarrier?: { conditionsOfCarriageUrl?: string | null; iataCode: string | null; logoLockupUrl?: string | null; logoSymbolUrl?: string | null; name: string | null };
+  operatingCarrierFlightNumber?: string | null;
   origin: Location;
   providerSegmentReference?: string;
   seats?: FlightSelectedSeat[];
@@ -376,7 +376,7 @@ export interface InsuranceProductSnapshot {
 export interface ItineraryActivitySegment {
   additionalInfo?: string[];
   advisorInsights?: string | null;
-  amenities?: unknown;
+  amenities?: string[];
   approvedAt?: string | null;
   approvedBy?: string | null;
   attachments?: Attachment[] | null;
@@ -457,7 +457,7 @@ export interface ItineraryActivitySegment {
 
 export interface ItineraryCarRentalSegment {
   advisorInsights?: string | null;
-  amenities?: unknown;
+  amenities?: string[];
   approvedAt?: string | null;
   approvedBy?: string | null;
   attachments?: Attachment[] | null;
@@ -498,7 +498,7 @@ export interface ItineraryCarRentalSegment {
 
 export interface ItineraryCruiseSegment {
   advisorInsights?: string | null;
-  amenities?: unknown;
+  amenities?: string[];
   approvedAt?: string | null;
   approvedBy?: string | null;
   arrivalDateTime?: string;
@@ -541,7 +541,7 @@ export interface ItineraryCruiseSegment {
 
 export interface ItineraryCustomSegment {
   advisorInsights?: string | null;
-  amenities?: unknown;
+  amenities?: string[];
   approvedAt?: string | null;
   approvedBy?: string | null;
   attachments?: Attachment[] | null;
@@ -575,7 +575,7 @@ export interface ItineraryCustomSegment {
 
 export interface ItineraryFlightSegment {
   advisorInsights?: string | null;
-  amenities?: unknown;
+  amenities?: string[];
   approvedAt?: string | null;
   approvedBy?: string | null;
   attachments?: Attachment[] | null;
@@ -634,7 +634,7 @@ export interface ItineraryFlightSegment {
 
 export interface ItineraryLodgingSegment {
   advisorInsights?: string | null;
-  amenities?: unknown;
+  amenities?: string[];
   approvedAt?: string | null;
   approvedBy?: string | null;
   attachments?: Attachment[] | null;
@@ -679,7 +679,7 @@ export interface ItineraryLodgingSegment {
 
 export interface ItineraryRestaurantSegment {
   advisorInsights?: string | null;
-  amenities?: unknown;
+  amenities?: string[];
   approvedAt?: string | null;
   approvedBy?: string | null;
   attachments?: Attachment[] | null;
@@ -716,7 +716,7 @@ export type ItinerarySegment = ItineraryFlightSegment | ItineraryLodgingSegment 
 
 export interface ItineraryTransportationSegment {
   advisorInsights?: string | null;
-  amenities?: unknown;
+  amenities?: string[];
   approvedAt?: string | null;
   approvedBy?: string | null;
   arrivalDateTime?: string;
@@ -903,6 +903,16 @@ export interface QuotePolicy {
   exactCopy: string;
   kind: "CANCELLATION" | "CHANGE" | "DEPOSIT" | "GUARANTEE" | "NO_SHOW" | "PAY_AT_PROPERTY";
   penalties: { amount: Money | null; from: string | null; summary: string }[];
+}
+
+export interface RecordedProduct {
+  detail?: { car?: { distanceAllowance?: string; dropOff?: { address?: ReservationAddress; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; guaranteeType?: string; pickUp?: { address?: ReservationAddress; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; rateCode?: string; refundable?: boolean; rentalDays?: number; supplierCode?: string; vehicleCategory?: string; vehicleModel?: string; vehicleType?: string; vehicleTypeCode?: string; vehicles?: number }; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string }; fare?: { calculationLine?: string; changeable?: boolean; fareBasis?: string; negotiated?: boolean; refundable?: boolean; taxes?: { amount: { currency: string; totalMinor: number }; code: string }[]; tickets?: { issuedOn?: string; issuingOfficeId?: string; number: string; status?: string }[]; tourCode?: string }; hotel?: { address?: ReservationAddress; cancellationPolicy?: string; chainCode?: string; chainName?: string; checkInTime?: string; checkOutTime?: string; clientRateCode?: string; corporateRateCode?: string; emergencyPhones?: string[]; faxes?: string[]; guaranteeType?: string; guaranteeTypeCode?: string; guests?: number; nightlyRate?: { currency: string; totalMinor: number }; nights?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; paymentPolicy?: string; phones?: string[]; productCode?: string; propertyId?: string; providerPropertyId?: string; rateCode?: string; rateDescription?: string[]; refundPenalties?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; refundable?: boolean; roomDescription?: string; roomType?: string; roomTypeCode?: string; rooms?: number; sourceTypeCode?: string; sourceTypeName?: string; specialInstructions?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; references?: { agencyIataNumber?: string; agencyProfileId?: string; corporateProfileId?: string; providerSegmentIds?: string[] } };
+  end: string | null;
+  kind: ProductKind;
+  name: string;
+  start: string | null;
+  supplierConfirmation: string | null;
+  supplierName: string | null;
 }
 
 export interface ReservationAddress {

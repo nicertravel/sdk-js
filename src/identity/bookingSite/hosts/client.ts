@@ -7,7 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
-import type { IdentityBookingSiteHostsCreateResponse } from "../models.js";
+import type { SiteHostView } from "../models.js";
 import type { IdentityBookingSiteHostsCreateBody } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -66,19 +66,19 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = IdentityBookingSiteHostsCreateBody;
 
-export type CreateResponse = IdentityBookingSiteHostsCreateResponse;
+export type CreateResponse = SiteHostView;
 
 export interface DeleteRequest {
   host: string;
 }
 
-export type DeleteResponse = IdentityBookingSiteHostsCreateResponse;
+export type DeleteResponse = SiteHostView;
 
 export interface RetryRequest {
   host: string;
 }
 
-export type RetryResponse = IdentityBookingSiteHostsCreateResponse;
+export type RetryResponse = SiteHostView;
 
 const CreateOperation: Operation = {
   method: "POST",

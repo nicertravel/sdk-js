@@ -21,4 +21,5 @@ export type {
   ConfigPromotionCreateResponse,
   ConfigPromotionListResponse,
   ConfigPromotionUpdateBody,
+  PromotionStatus,
 } from "./models.js";

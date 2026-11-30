@@ -15,6 +15,6 @@ export type {
   UpdateResponse,
 } from "./client.js";
 export type {
-  IdentityEmailDomainDeleteResponse,
+  EmailDomainView,
   IdentityEmailDomainUpdateBody,
 } from "./models.js";

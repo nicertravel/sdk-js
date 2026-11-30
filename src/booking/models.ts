@@ -18,3 +18,5 @@ export interface SabreConnectionTest {
   success: boolean;
   testedAt: string;
 }
+
+export type SabreExecutionMode = "LIVE" | "MOCK";

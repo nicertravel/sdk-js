@@ -13,6 +13,7 @@ export type {
   DownloadResponse,
 } from "./client.js";
 export type {
+  AgentAttachment,
   AgentDocumentsCreateBody,
   AgentDocumentsCreateResponse,
   AgentDocumentsDownloadBody,

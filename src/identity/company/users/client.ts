@@ -37,13 +37,30 @@ export function bind(transport: Transport): Client {
   };
 }
 
-export interface ListRequest {}
+export interface ListRequest {
+  /**
+   * The agency to list, by its companyName. Nicer staff may name any agency;
+   * anyone else gets only the agency the request acts for.
+   */
+  companyName?: string;
+  /**
+   * How many roster rows, people and invitations together, a page reads: 30
+   * when absent. Removed members are left out after the read, so a page can
+   * hold fewer.
+   */
+  limit?: string;
+  /**
+   * Where the page starts: the nextToken of the previous page.
+   */
+  nextToken?: string;
+}
 
 export type ListResponse = IdentityCompanyUsersListResponse;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/company/users",
+  query: { companyName: "companyName", limit: "limit", nextToken: "nextToken" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

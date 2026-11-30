@@ -2,7 +2,7 @@
 /* eslint-disable */
 
 import type { ProductKind } from "../../../models.js";
-import type { SabreConnectionTest } from "../../models.js";
+import type { SabreConnectionTest, SabreExecutionMode } from "../../models.js";
 
 /**
  * Every agency's Sabre connection, on or off, as Nicer staff see it.
@@ -23,7 +23,7 @@ export interface SabreConnectionSummary {
   configVersion: string;
   defaultAgentDkNumber: string | null;
   enabled: boolean;
-  executionMode: "LIVE" | "MOCK" | null;
+  executionMode: SabreExecutionMode | null;
   homePcc: string | null;
   lastTest: SabreConnectionTest | null;
   products: ProductKind[];

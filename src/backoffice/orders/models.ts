@@ -7,12 +7,16 @@ import type {
   CountryCode,
   CurrencyCode,
   LoyaltyProgram,
-  ProductKind,
+  RecordedProduct,
   ReservationAddress,
   ReservationAssociation,
   ReservationTimestamp,
 } from "../../models.js";
-import type { BackofficeOrder, BackofficeTimelineEntry } from "../models.js";
+import type {
+  BackofficeOrder,
+  BackofficeTimelineEntry,
+  ExchangeRateSnapshot,
+} from "../models.js";
 
 /**
  * A flight leg as the provider holds it now: rewritten on every successful
@@ -65,7 +69,7 @@ export interface BackofficeOrderDetail {
    * The latest stored reference exchange rates, to show amounts in another
    * currency; null when they cannot be read. Never the rate a payment used.
    */
-  exchangeRates: { rates: { [key: string]: number }; source: "CurrencyBeacon"; updatedAt: string } | null;
+  exchangeRates: ExchangeRateSnapshot | null;
   /**
    * The flight legs as the provider holds them now, in order; empty for other
    * products.
@@ -89,7 +93,7 @@ export interface BackofficeOrderDetail {
    * The service as the provider reported it, for an order recorded from a
    * provider or enriched by a reservation read; null when none was recorded.
    */
-  recordedProduct: { detail?: { car?: { distanceAllowance?: string; dropOff?: { address?: ReservationAddress; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; guaranteeType?: string; pickUp?: { address?: ReservationAddress; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; rateCode?: string; refundable?: boolean; rentalDays?: number; supplierCode?: string; vehicleCategory?: string; vehicleModel?: string; vehicleType?: string; vehicleTypeCode?: string; vehicles?: number }; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string }; fare?: { calculationLine?: string; changeable?: boolean; fareBasis?: string; negotiated?: boolean; refundable?: boolean; taxes?: { amount: { currency: string; totalMinor: number }; code: string }[]; tickets?: { issuedOn?: string; issuingOfficeId?: string; number: string; status?: string }[]; tourCode?: string }; hotel?: { address?: ReservationAddress; cancellationPolicy?: string; chainCode?: string; chainName?: string; checkInTime?: string; checkOutTime?: string; clientRateCode?: string; corporateRateCode?: string; emergencyPhones?: string[]; faxes?: string[]; guaranteeType?: string; guaranteeTypeCode?: string; guests?: number; nightlyRate?: { currency: string; totalMinor: number }; nights?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; paymentPolicy?: string; phones?: string[]; productCode?: string; propertyId?: string; providerPropertyId?: string; rateCode?: string; rateDescription?: string[]; refundPenalties?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; refundable?: boolean; roomDescription?: string; roomType?: string; roomTypeCode?: string; rooms?: number; sourceTypeCode?: string; sourceTypeName?: string; specialInstructions?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; references?: { agencyIataNumber?: string; agencyProfileId?: string; corporateProfileId?: string; providerSegmentIds?: string[] } }; end: string | null; kind: ProductKind; name: string; start: string | null; supplierConfirmation: string | null; supplierName: string | null } | null;
+  recordedProduct: RecordedProduct | null;
   /**
    * The order's story, newest first, at most 500 entries. Entries of kind
    * PAYMENT_EVENT and PROVIDER are Nicer staff only: the server leaves them out
@@ -153,7 +157,7 @@ export interface BackofficeOrderList {
    * The latest stored reference exchange rates, to show amounts in another
    * currency; null when they cannot be read. Never the rate a payment used.
    */
-  exchangeRates: { rates: { [key: string]: number }; source: "CurrencyBeacon"; updatedAt: string } | null;
+  exchangeRates: ExchangeRateSnapshot | null;
   /**
    * The items of this page.
    */

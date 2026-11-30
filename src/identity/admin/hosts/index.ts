@@ -10,4 +10,7 @@ export type {
   ListRequest,
   ListResponse,
 } from "./client.js";
-export type { IdentityAdminHostsListResponse } from "./models.js";
+export type {
+  HostView,
+  IdentityAdminHostsListResponse,
+} from "./models.js";

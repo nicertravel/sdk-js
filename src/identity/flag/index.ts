@@ -10,3 +10,7 @@ export type {
   ListRequest,
   ListResponse,
 } from "./client.js";
+export type {
+  FeatureFlag,
+  IdentityFlagListResponse,
+} from "./models.js";
