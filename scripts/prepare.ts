@@ -9,7 +9,7 @@
  * stays the ISO text the API sends, which is what every screen already reads.
  *
  * It also writes `src/options/index.ts`, the module behind
- * `@withnicer/sdk/options`: for each component of `components.schemas` that is
+ * `@nicertravel/sdk/options`: for each component of `components.schemas` that is
  * a string `enum`, its values as a readonly tuple, in the document's order.
  * Forge's TypeScript target emits those enums as types only, and has no option
  * to emit their values. `bun run generate` empties `src/` before this runs, and
