@@ -8,17 +8,20 @@ import {
   Transport,
 } from "../_/index.js";
 import type {
-  DeleteFavoriteResponse,
   Favorite,
   FavoriteKind,
-  GetFavoritesShareResponse,
-  GetSharedFavoritesResponse,
-  ListFavoritesResponse,
-  SaveFavoriteBody,
-  ShareFavoritesBody,
-  ShareFavoritesResponse,
-  StopSharingFavoritesResponse,
+  FavoritesDeleteResponse,
+  FavoritesListResponse,
+  FavoritesUpdateBody,
 } from "./models.js";
+import {
+  type Client as ShareClient,
+  bind as bindShare,
+} from "./share/client.js";
+import {
+  type Client as SharedClient,
+  bind as bindShared,
+} from "./shared/client.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -29,34 +32,12 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Save a place
-   *
-   * Saves a place for the caller, or refreshes its snapshot when it is already
-   * saved — saving twice never creates a second entry.
-   */
-  create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
-  /**
    * Remove a saved place
    *
    * Removes a saved place from the caller's list. Removing a place that is not
    * saved succeeds too, so a double tap never errors.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
-  /**
-   * Get the caller's shared list link
-   *
-   * Returns the link id of the caller's shared list and the photo it greets
-   * with, or nulls when they are not sharing it.
-   */
-  getShare(request?: GetShareRequest, options?: RequestOptions): Promise<GetShareResponse>;
-  /**
-   * Get a shared saved list
-   *
-   * Returns a shared saved list, newest first, with its owner's first name and
-   * photo. Reachable without a token: the link id is the only credential, and
-   * it stops working the moment its owner stops sharing.
-   */
-  getShared(request: GetSharedRequest, options?: RequestOptions): Promise<GetSharedResponse>;
   /**
    * List the caller's saved places
    *
@@ -66,20 +47,14 @@ export interface Client {
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
-   * Share the caller's saved list
+   * Save a place
    *
-   * Shares the caller's saved list through a link and returns its id. One link
-   * per person: sharing again returns the same link, with the greeting name and
-   * photo refreshed. Anyone with the link can read the list.
+   * Saves a place for the caller, or refreshes its snapshot when it is already
+   * saved — saving twice never creates a second entry.
    */
-  share(request?: ShareRequest, options?: RequestOptions): Promise<ShareResponse>;
-  /**
-   * Stop sharing the caller's saved list
-   *
-   * Stops sharing the caller's saved list: the link stops working at once, and
-   * sharing again creates a new one. Idempotent.
-   */
-  stopSharing(request?: StopSharingRequest, options?: RequestOptions): Promise<StopSharingResponse>;
+  update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
+  readonly share: ShareClient;
+  readonly shared: SharedClient;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -87,59 +62,37 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
+  let shareClient: ShareClient | undefined;
+  let sharedClient: SharedClient | undefined;
   return {
-    create: (request, options) => transport.send(CreateOperation, request, options),
     delete: (request, options) => transport.send(DeleteOperation, request, options),
-    getShare: (request, options) => transport.send(GetShareOperation, request, options),
-    getShared: (request, options) => transport.send(GetSharedOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
-    share: (request, options) => transport.send(ShareOperation, request, options),
-    stopSharing: (request, options) => transport.send(StopSharingOperation, request, options),
+    update: (request, options) => transport.send(UpdateOperation, request, options),
+    get share() {
+      return (shareClient ??= bindShare(transport));
+    },
+    get shared() {
+      return (sharedClient ??= bindShared(transport));
+    },
   };
 }
-
-export type CreateRequest = SaveFavoriteBody;
-
-export type CreateResponse = Favorite;
 
 export interface DeleteRequest {
   kind: FavoriteKind;
   reference: string;
 }
 
-export type DeleteResponse = DeleteFavoriteResponse;
-
-export interface GetShareRequest {}
-
-export type GetShareResponse = GetFavoritesShareResponse;
-
-export interface GetSharedRequest {
-  shareId: string;
-}
-
-export type GetSharedResponse = GetSharedFavoritesResponse;
+export type DeleteResponse = FavoritesDeleteResponse;
 
 export interface ListRequest {
   kind?: FavoriteKind;
 }
 
-export type ListResponse = ListFavoritesResponse;
+export type ListResponse = FavoritesListResponse;
 
-export type ShareRequest = ShareFavoritesBody;
+export type UpdateRequest = FavoritesUpdateBody;
 
-export type ShareResponse = ShareFavoritesResponse;
-
-export interface StopSharingRequest {}
-
-export type StopSharingResponse = StopSharingFavoritesResponse;
-
-const CreateOperation: Operation = {
-  method: "PUT",
-  route: "/favorites",
-  body: "flat",
-  response: null,
-  errors: { "400": true, "401": true, "403": true },
-};
+export type UpdateResponse = Favorite;
 
 const DeleteOperation: Operation = {
   method: "DELETE",
@@ -147,20 +100,6 @@ const DeleteOperation: Operation = {
   query: { kind: "kind", reference: "reference" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
-};
-
-const GetShareOperation: Operation = {
-  method: "GET",
-  route: "/favorites/share",
-  response: null,
-  errors: { "400": true, "401": true, "403": true },
-};
-
-const GetSharedOperation: Operation = {
-  method: "GET",
-  route: "/favorites/shared/{shareId}",
-  response: null,
-  errors: { "400": true },
 };
 
 const ListOperation: Operation = {
@@ -171,17 +110,10 @@ const ListOperation: Operation = {
   errors: { "400": true, "401": true, "403": true },
 };
 
-const ShareOperation: Operation = {
+const UpdateOperation: Operation = {
   method: "PUT",
-  route: "/favorites/share",
+  route: "/favorites",
   body: "flat",
-  response: null,
-  errors: { "400": true, "401": true, "403": true },
-};
-
-const StopSharingOperation: Operation = {
-  method: "DELETE",
-  route: "/favorites/share",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

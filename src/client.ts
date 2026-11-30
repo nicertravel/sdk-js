@@ -3,173 +3,83 @@
 
 import { type BaseClientOptions, Transport } from "./_/index.js";
 import {
-  type Client as ActivitiesClient,
-  bind as bindActivities,
-} from "./activities/client.js";
+  type Client as AgentClient,
+  bind as bindAgent,
+} from "./agent/client.js";
 import {
-  type Client as ActivityDestinationsClient,
-  bind as bindActivityDestinations,
-} from "./activityDestinations/client.js";
+  type Client as AssetsClient,
+  bind as bindAssets,
+} from "./assets/client.js";
 import {
-  type Client as BalancesClient,
-  bind as bindBalances,
-} from "./balances/client.js";
+  type Client as BackofficeClient,
+  bind as bindBackoffice,
+} from "./backoffice/client.js";
 import {
-  type Client as BookingSelectionsClient,
-  bind as bindBookingSelections,
-} from "./bookingSelections/client.js";
+  type Client as BookingClient,
+  bind as bindBooking,
+} from "./booking/client.js";
+import { type Client as ChatClient, bind as bindChat } from "./chat/client.js";
 import {
-  type Client as CarRentalsClient,
-  bind as bindCarRentals,
-} from "./carRentals/client.js";
+  type Client as CommerceClient,
+  bind as bindCommerce,
+} from "./commerce/client.js";
 import {
-  type Client as CarriersClient,
-  bind as bindCarriers,
-} from "./carriers/client.js";
+  type Client as CommunityClient,
+  bind as bindCommunity,
+} from "./community/client.js";
 import {
-  type Client as ChatsClient,
-  bind as bindChats,
-} from "./chats/client.js";
+  type Client as ConfigClient,
+  bind as bindConfig,
+} from "./config/client.js";
+import { type Client as CrmClient, bind as bindCrm } from "./crm/client.js";
 import {
-  type Client as CheckoutsClient,
-  bind as bindCheckouts,
-} from "./checkouts/client.js";
-import {
-  type Client as CommissionExportsClient,
-  bind as bindCommissionExports,
-} from "./commissionExports/client.js";
-import {
-  type Client as CommissionImportsClient,
-  bind as bindCommissionImports,
-} from "./commissionImports/client.js";
-import {
-  type Client as CommissionItemsClient,
-  bind as bindCommissionItems,
-} from "./commissionItems/client.js";
-import {
-  type Client as CommissionReportsClient,
-  bind as bindCommissionReports,
-} from "./commissionReports/client.js";
-import {
-  type Client as CrmSettingsClient,
-  bind as bindCrmSettings,
-} from "./crmSettings/client.js";
-import {
-  type Client as EarningsClient,
-  bind as bindEarnings,
-} from "./earnings/client.js";
-import {
-  type Client as ExternalBookingsClient,
-  bind as bindExternalBookings,
-} from "./externalBookings/client.js";
-import {
-  type Client as ExternalPaymentsClient,
-  bind as bindExternalPayments,
-} from "./externalPayments/client.js";
+  type Client as CruisesClient,
+  bind as bindCruises,
+} from "./cruises/client.js";
 import {
   type Client as FavoritesClient,
   bind as bindFavorites,
 } from "./favorites/client.js";
 import {
-  type Client as FlightSchedulesClient,
-  bind as bindFlightSchedules,
-} from "./flightSchedules/client.js";
+  type Client as IdentityClient,
+  bind as bindIdentity,
+} from "./identity/client.js";
 import {
-  type Client as FlightsClient,
-  bind as bindFlights,
-} from "./flights/client.js";
+  type Client as InternovaClient,
+  bind as bindInternova,
+} from "./internova/client.js";
 import {
-  type Client as HotelsClient,
-  bind as bindHotels,
-} from "./hotels/client.js";
+  type Client as MaintenanceTasksClient,
+  bind as bindMaintenanceTasks,
+} from "./maintenanceTasks/client.js";
 import {
-  type Client as InsuranceQuotesClient,
-  bind as bindInsuranceQuotes,
-} from "./insuranceQuotes/client.js";
+  type Client as SearchClient,
+  bind as bindSearch,
+} from "./search/client.js";
 import {
-  type Client as ItinerariesClient,
-  bind as bindItineraries,
-} from "./itineraries/client.js";
+  type Client as StripeSupportClient,
+  bind as bindStripeSupport,
+} from "./stripeSupport/client.js";
 import {
-  type Client as NotesClient,
-  bind as bindNotes,
-} from "./notes/client.js";
+  type Client as TokenizationClient,
+  bind as bindTokenization,
+} from "./tokenization/client.js";
 import {
-  type Client as OffersClient,
-  bind as bindOffers,
-} from "./offers/client.js";
+  type Client as TourViatorClient,
+  bind as bindTourViator,
+} from "./tourViator/client.js";
 import {
-  type Client as OrdersClient,
-  bind as bindOrders,
-} from "./orders/client.js";
+  type Client as TravelersTripClient,
+  bind as bindTravelersTrip,
+} from "./travelersTrip/client.js";
 import {
-  type Client as PayeesClient,
-  bind as bindPayees,
-} from "./payees/client.js";
+  type Client as TripItineraryClient,
+  bind as bindTripItinerary,
+} from "./tripItinerary/client.js";
 import {
-  type Client as PaymentMethodsClient,
-  bind as bindPaymentMethods,
-} from "./paymentMethods/client.js";
-import {
-  type Client as PlacesClient,
-  bind as bindPlaces,
-} from "./places/client.js";
-import {
-  type Client as ProfileFormsClient,
-  bind as bindProfileForms,
-} from "./profileForms/client.js";
-import {
-  type Client as QuotesClient,
-  bind as bindQuotes,
-} from "./quotes/client.js";
-import {
-  type Client as RemittanceBatchesClient,
-  bind as bindRemittanceBatches,
-} from "./remittanceBatches/client.js";
-import {
-  type Client as RemittanceClaimsClient,
-  bind as bindRemittanceClaims,
-} from "./remittanceClaims/client.js";
-import {
-  type Client as RemittanceLinesClient,
-  bind as bindRemittanceLines,
-} from "./remittanceLines/client.js";
-import {
-  type Client as RemittancesClient,
-  bind as bindRemittances,
-} from "./remittances/client.js";
-import {
-  type Client as StatementsClient,
-  bind as bindStatements,
-} from "./statements/client.js";
-import {
-  type Client as SuppliersClient,
-  bind as bindSuppliers,
-} from "./suppliers/client.js";
-import {
-  type Client as TaskTemplatesClient,
-  bind as bindTaskTemplates,
-} from "./taskTemplates/client.js";
-import {
-  type Client as TasksClient,
-  bind as bindTasks,
-} from "./tasks/client.js";
-import {
-  type Client as TimelineClient,
-  bind as bindTimeline,
-} from "./timeline/client.js";
-import {
-  type Client as TravelProfileClient,
-  bind as bindTravelProfile,
-} from "./travelProfile/client.js";
-import {
-  type Client as TravelersClient,
-  bind as bindTravelers,
-} from "./travelers/client.js";
-import {
-  type Client as TripsClient,
-  bind as bindTrips,
-} from "./trips/client.js";
+  type Client as UserPlacesClient,
+  bind as bindUserPlaces,
+} from "./userPlaces/client.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -179,48 +89,27 @@ export interface ClientOptions extends BaseClientOptions {
 }
 
 export interface Client {
-  readonly activities: ActivitiesClient;
-  readonly activityDestinations: ActivityDestinationsClient;
-  readonly balances: BalancesClient;
-  readonly bookingSelections: BookingSelectionsClient;
-  readonly carRentals: CarRentalsClient;
-  readonly carriers: CarriersClient;
-  readonly chats: ChatsClient;
-  readonly checkouts: CheckoutsClient;
-  readonly commissionExports: CommissionExportsClient;
-  readonly commissionImports: CommissionImportsClient;
-  readonly commissionItems: CommissionItemsClient;
-  readonly commissionReports: CommissionReportsClient;
-  readonly crmSettings: CrmSettingsClient;
-  readonly earnings: EarningsClient;
-  readonly externalBookings: ExternalBookingsClient;
-  readonly externalPayments: ExternalPaymentsClient;
+  readonly agent: AgentClient;
+  readonly assets: AssetsClient;
+  readonly backoffice: BackofficeClient;
+  readonly booking: BookingClient;
+  readonly chat: ChatClient;
+  readonly commerce: CommerceClient;
+  readonly community: CommunityClient;
+  readonly config: ConfigClient;
+  readonly crm: CrmClient;
+  readonly cruises: CruisesClient;
   readonly favorites: FavoritesClient;
-  readonly flightSchedules: FlightSchedulesClient;
-  readonly flights: FlightsClient;
-  readonly hotels: HotelsClient;
-  readonly insuranceQuotes: InsuranceQuotesClient;
-  readonly itineraries: ItinerariesClient;
-  readonly notes: NotesClient;
-  readonly offers: OffersClient;
-  readonly orders: OrdersClient;
-  readonly payees: PayeesClient;
-  readonly paymentMethods: PaymentMethodsClient;
-  readonly places: PlacesClient;
-  readonly profileForms: ProfileFormsClient;
-  readonly quotes: QuotesClient;
-  readonly remittanceBatches: RemittanceBatchesClient;
-  readonly remittanceClaims: RemittanceClaimsClient;
-  readonly remittanceLines: RemittanceLinesClient;
-  readonly remittances: RemittancesClient;
-  readonly statements: StatementsClient;
-  readonly suppliers: SuppliersClient;
-  readonly taskTemplates: TaskTemplatesClient;
-  readonly tasks: TasksClient;
-  readonly timeline: TimelineClient;
-  readonly travelProfile: TravelProfileClient;
-  readonly travelers: TravelersClient;
-  readonly trips: TripsClient;
+  readonly identity: IdentityClient;
+  readonly internova: InternovaClient;
+  readonly maintenanceTasks: MaintenanceTasksClient;
+  readonly search: SearchClient;
+  readonly stripeSupport: StripeSupportClient;
+  readonly tokenization: TokenizationClient;
+  readonly tourViator: TourViatorClient;
+  readonly travelersTrip: TravelersTripClient;
+  readonly tripItinerary: TripItineraryClient;
+  readonly userPlaces: UserPlacesClient;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -228,174 +117,90 @@ export function createClient(options: ClientOptions): Client {
 }
 
 export function bind(transport: Transport): Client {
-  let activitiesClient: ActivitiesClient | undefined;
-  let activityDestinationsClient: ActivityDestinationsClient | undefined;
-  let balancesClient: BalancesClient | undefined;
-  let bookingSelectionsClient: BookingSelectionsClient | undefined;
-  let carRentalsClient: CarRentalsClient | undefined;
-  let carriersClient: CarriersClient | undefined;
-  let chatsClient: ChatsClient | undefined;
-  let checkoutsClient: CheckoutsClient | undefined;
-  let commissionExportsClient: CommissionExportsClient | undefined;
-  let commissionImportsClient: CommissionImportsClient | undefined;
-  let commissionItemsClient: CommissionItemsClient | undefined;
-  let commissionReportsClient: CommissionReportsClient | undefined;
-  let crmSettingsClient: CrmSettingsClient | undefined;
-  let earningsClient: EarningsClient | undefined;
-  let externalBookingsClient: ExternalBookingsClient | undefined;
-  let externalPaymentsClient: ExternalPaymentsClient | undefined;
+  let agentClient: AgentClient | undefined;
+  let assetsClient: AssetsClient | undefined;
+  let backofficeClient: BackofficeClient | undefined;
+  let bookingClient: BookingClient | undefined;
+  let chatClient: ChatClient | undefined;
+  let commerceClient: CommerceClient | undefined;
+  let communityClient: CommunityClient | undefined;
+  let configClient: ConfigClient | undefined;
+  let crmClient: CrmClient | undefined;
+  let cruisesClient: CruisesClient | undefined;
   let favoritesClient: FavoritesClient | undefined;
-  let flightSchedulesClient: FlightSchedulesClient | undefined;
-  let flightsClient: FlightsClient | undefined;
-  let hotelsClient: HotelsClient | undefined;
-  let insuranceQuotesClient: InsuranceQuotesClient | undefined;
-  let itinerariesClient: ItinerariesClient | undefined;
-  let notesClient: NotesClient | undefined;
-  let offersClient: OffersClient | undefined;
-  let ordersClient: OrdersClient | undefined;
-  let payeesClient: PayeesClient | undefined;
-  let paymentMethodsClient: PaymentMethodsClient | undefined;
-  let placesClient: PlacesClient | undefined;
-  let profileFormsClient: ProfileFormsClient | undefined;
-  let quotesClient: QuotesClient | undefined;
-  let remittanceBatchesClient: RemittanceBatchesClient | undefined;
-  let remittanceClaimsClient: RemittanceClaimsClient | undefined;
-  let remittanceLinesClient: RemittanceLinesClient | undefined;
-  let remittancesClient: RemittancesClient | undefined;
-  let statementsClient: StatementsClient | undefined;
-  let suppliersClient: SuppliersClient | undefined;
-  let taskTemplatesClient: TaskTemplatesClient | undefined;
-  let tasksClient: TasksClient | undefined;
-  let timelineClient: TimelineClient | undefined;
-  let travelProfileClient: TravelProfileClient | undefined;
-  let travelersClient: TravelersClient | undefined;
-  let tripsClient: TripsClient | undefined;
+  let identityClient: IdentityClient | undefined;
+  let internovaClient: InternovaClient | undefined;
+  let maintenanceTasksClient: MaintenanceTasksClient | undefined;
+  let searchClient: SearchClient | undefined;
+  let stripeSupportClient: StripeSupportClient | undefined;
+  let tokenizationClient: TokenizationClient | undefined;
+  let tourViatorClient: TourViatorClient | undefined;
+  let travelersTripClient: TravelersTripClient | undefined;
+  let tripItineraryClient: TripItineraryClient | undefined;
+  let userPlacesClient: UserPlacesClient | undefined;
   return {
-    get activities() {
-      return (activitiesClient ??= bindActivities(transport));
+    get agent() {
+      return (agentClient ??= bindAgent(transport));
     },
-    get activityDestinations() {
-      return (activityDestinationsClient ??= bindActivityDestinations(transport));
+    get assets() {
+      return (assetsClient ??= bindAssets(transport));
     },
-    get balances() {
-      return (balancesClient ??= bindBalances(transport));
+    get backoffice() {
+      return (backofficeClient ??= bindBackoffice(transport));
     },
-    get bookingSelections() {
-      return (bookingSelectionsClient ??= bindBookingSelections(transport));
+    get booking() {
+      return (bookingClient ??= bindBooking(transport));
     },
-    get carRentals() {
-      return (carRentalsClient ??= bindCarRentals(transport));
+    get chat() {
+      return (chatClient ??= bindChat(transport));
     },
-    get carriers() {
-      return (carriersClient ??= bindCarriers(transport));
+    get commerce() {
+      return (commerceClient ??= bindCommerce(transport));
     },
-    get chats() {
-      return (chatsClient ??= bindChats(transport));
+    get community() {
+      return (communityClient ??= bindCommunity(transport));
     },
-    get checkouts() {
-      return (checkoutsClient ??= bindCheckouts(transport));
+    get config() {
+      return (configClient ??= bindConfig(transport));
     },
-    get commissionExports() {
-      return (commissionExportsClient ??= bindCommissionExports(transport));
+    get crm() {
+      return (crmClient ??= bindCrm(transport));
     },
-    get commissionImports() {
-      return (commissionImportsClient ??= bindCommissionImports(transport));
-    },
-    get commissionItems() {
-      return (commissionItemsClient ??= bindCommissionItems(transport));
-    },
-    get commissionReports() {
-      return (commissionReportsClient ??= bindCommissionReports(transport));
-    },
-    get crmSettings() {
-      return (crmSettingsClient ??= bindCrmSettings(transport));
-    },
-    get earnings() {
-      return (earningsClient ??= bindEarnings(transport));
-    },
-    get externalBookings() {
-      return (externalBookingsClient ??= bindExternalBookings(transport));
-    },
-    get externalPayments() {
-      return (externalPaymentsClient ??= bindExternalPayments(transport));
+    get cruises() {
+      return (cruisesClient ??= bindCruises(transport));
     },
     get favorites() {
       return (favoritesClient ??= bindFavorites(transport));
     },
-    get flightSchedules() {
-      return (flightSchedulesClient ??= bindFlightSchedules(transport));
+    get identity() {
+      return (identityClient ??= bindIdentity(transport));
     },
-    get flights() {
-      return (flightsClient ??= bindFlights(transport));
+    get internova() {
+      return (internovaClient ??= bindInternova(transport));
     },
-    get hotels() {
-      return (hotelsClient ??= bindHotels(transport));
+    get maintenanceTasks() {
+      return (maintenanceTasksClient ??= bindMaintenanceTasks(transport));
     },
-    get insuranceQuotes() {
-      return (insuranceQuotesClient ??= bindInsuranceQuotes(transport));
+    get search() {
+      return (searchClient ??= bindSearch(transport));
     },
-    get itineraries() {
-      return (itinerariesClient ??= bindItineraries(transport));
+    get stripeSupport() {
+      return (stripeSupportClient ??= bindStripeSupport(transport));
     },
-    get notes() {
-      return (notesClient ??= bindNotes(transport));
+    get tokenization() {
+      return (tokenizationClient ??= bindTokenization(transport));
     },
-    get offers() {
-      return (offersClient ??= bindOffers(transport));
+    get tourViator() {
+      return (tourViatorClient ??= bindTourViator(transport));
     },
-    get orders() {
-      return (ordersClient ??= bindOrders(transport));
+    get travelersTrip() {
+      return (travelersTripClient ??= bindTravelersTrip(transport));
     },
-    get payees() {
-      return (payeesClient ??= bindPayees(transport));
+    get tripItinerary() {
+      return (tripItineraryClient ??= bindTripItinerary(transport));
     },
-    get paymentMethods() {
-      return (paymentMethodsClient ??= bindPaymentMethods(transport));
-    },
-    get places() {
-      return (placesClient ??= bindPlaces(transport));
-    },
-    get profileForms() {
-      return (profileFormsClient ??= bindProfileForms(transport));
-    },
-    get quotes() {
-      return (quotesClient ??= bindQuotes(transport));
-    },
-    get remittanceBatches() {
-      return (remittanceBatchesClient ??= bindRemittanceBatches(transport));
-    },
-    get remittanceClaims() {
-      return (remittanceClaimsClient ??= bindRemittanceClaims(transport));
-    },
-    get remittanceLines() {
-      return (remittanceLinesClient ??= bindRemittanceLines(transport));
-    },
-    get remittances() {
-      return (remittancesClient ??= bindRemittances(transport));
-    },
-    get statements() {
-      return (statementsClient ??= bindStatements(transport));
-    },
-    get suppliers() {
-      return (suppliersClient ??= bindSuppliers(transport));
-    },
-    get taskTemplates() {
-      return (taskTemplatesClient ??= bindTaskTemplates(transport));
-    },
-    get tasks() {
-      return (tasksClient ??= bindTasks(transport));
-    },
-    get timeline() {
-      return (timelineClient ??= bindTimeline(transport));
-    },
-    get travelProfile() {
-      return (travelProfileClient ??= bindTravelProfile(transport));
-    },
-    get travelers() {
-      return (travelersClient ??= bindTravelers(transport));
-    },
-    get trips() {
-      return (tripsClient ??= bindTrips(transport));
+    get userPlaces() {
+      return (userPlacesClient ??= bindUserPlaces(transport));
     },
   };
 }

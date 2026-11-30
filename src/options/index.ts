@@ -12,14 +12,29 @@ export const reservationStateOptions = ["NOT_STARTED", "HOLDING", "HELD", "CONFI
 /** The values of `OrderLifecycleStatus`, in the document's order. */
 export const orderLifecycleStatusOptions = ["DRAFT", "AWAITING_PAYMENT", "HOLDING", "HELD", "PAYMENT_PROCESSING", "TICKETING", "BOOKED", "CANCELLATION_PROCESSING", "CANCELLED", "EXPIRED", "NEEDS_ATTENTION", "FAILED"] as const;
 
+/** The values of `FulfillmentDocumentStatus`, in the document's order. */
+export const fulfillmentDocumentStatusOptions = ["ISSUED", "PARTIALLY_VOIDED", "VOIDED", "REFUNDED"] as const;
+
 /** The values of `ProductKind`, in the document's order. */
 export const productKindOptions = ["CAR_RENTAL", "FLIGHT", "HOTEL", "INSURANCE"] as const;
+
+/** The values of `BackofficeTimelineKind`, in the document's order. */
+export const backofficeTimelineKindOptions = ["ACTION", "PAYMENT", "PAYMENT_EVENT", "PROVIDER", "FULFILLMENT", "PROVIDER_RECORD", "OBSERVATION", "EARNING", "EXTERNAL_PAYMENT"] as const;
 
 /** The values of `CommissionPaymentStatus`, in the document's order. */
 export const commissionPaymentStatusOptions = ["UPCOMING", "DUE", "OVERDUE", "PAID", "CANCELLED", "NOT_COMMISSIONABLE"] as const;
 
+/** The values of `LeadTimeBucket`, in the document's order. */
+export const leadTimeBucketOptions = ["0_7", "8_30", "31_90", "91_180", "180_PLUS"] as const;
+
 /** The values of `TravelersTripRelationship`, in the document's order. */
 export const travelersTripRelationshipOptions = ["BILLING_CONTACT", "PAYER", "PRIMARY", "TRAVELER"] as const;
+
+/** The values of `AuthScope`, in the document's order. */
+export const authScopeOptions = ["advisor", "traveler", "admin", "superadmin"] as const;
+
+/** The values of `SabreBookingIdentity`, in the document's order. */
+export const sabreBookingIdentityOptions = ["OWN_AGENT", "AGENCY_AGENT", "NO_AGENT"] as const;
 
 /** The values of `ParticipantField`, in the document's order. */
 export const participantFieldOptions = ["ADDRESS", "BIRTH_DATE", "CONTACT_EMAIL", "CONTACT_PHONE", "DOCUMENTS", "NAME", "NATIONALITY", "SEX"] as const;
@@ -161,6 +176,9 @@ export const tripItineraryStatusOptions = ["PROPOSAL", "IN_PROGRESS", "TRAVELING
 
 /** The values of `FlightMeal`, in the document's order. */
 export const flightMealOptions = ["BREAKFAST", "DINNER", "FOR_PURCHASE", "LUNCH", "MEAL", "NONE", "REFRESHMENTS", "SNACK"] as const;
+
+/** The values of `BackofficeOrderEntry`, in the document's order. */
+export const backofficeOrderEntryOptions = ["CHECKOUT", "IMPORT", "MANUAL", "RECORDED"] as const;
 
 /** The values of `AttachmentContentType`, in the document's order. */
 export const attachmentContentTypeOptions = ["application/pdf", "image/jpeg", "image/png", "message/rfc822", "text/csv", "text/plain", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"] as const;
