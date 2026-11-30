@@ -12,4 +12,7 @@ export type {
   GetRequest,
   GetResponse,
 } from "./client.js";
-export type { CompanyMemberRemoved } from "./models.js";
+export type {
+  CompanyMemberRemoved,
+  CompanyMemberResponse,
+} from "./models.js";

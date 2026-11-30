@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
+import type { IdentityUserGetResponse, User, UserUpdate } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -55,9 +56,10 @@ export interface Client {
    * companyName, only as the agency the request acts for; and their
    * bookingAccessEnabled and onboardingCompleted settings at that agency, which
    * need it to be named (403 ERROR_DO_NOT_HAVE_PERMISSION otherwise). A new
-   * email is also the one they sign in with, in every agency. Any other field
-   * is refused. Answers the account as it now stands. Any signed-in person, for
-   * their own account only.
+   * email is also the one they sign in with, in every agency. Any other field,
+   * or a value of the wrong type, is refused with 400 ERROR_BODY_VALIDATION.
+   * Answers the account as it now stands. Any signed-in person, for their own
+   * account only.
    */
   update(request?: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
 }
@@ -79,42 +81,47 @@ export interface DeleteRequest {
   id: string;
 }
 
-export type DeleteResponse = void;
+export type DeleteResponse = User;
 
 export interface GetRequest {
   id: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = IdentityUserGetResponse;
 
 export interface ListRequest {}
 
-export type ListResponse = void;
+export type ListResponse = User;
 
-export interface UpdateRequest {}
+export type UpdateRequest = UserUpdate;
 
-export type UpdateResponse = void;
+export type UpdateResponse = User;
 
 const DeleteOperation: Operation = {
   method: "DELETE",
   route: "/identity/user/{id}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/identity/user/{id}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/user",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const UpdateOperation: Operation = {
   method: "PUT",
   route: "/identity/user",
+  body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

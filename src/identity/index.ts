@@ -13,4 +13,5 @@ export type {
 export type {
   IdentityEmailTestBody,
   IdentityEmailTestResponse,
+  Invite,
 } from "./models.js";

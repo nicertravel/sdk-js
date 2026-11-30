@@ -14,4 +14,9 @@ export type {
   ResendRequest,
   ResendResponse,
 } from "./client.js";
-export type { IdentityInviteResendResponse } from "./models.js";
+export type {
+  IdentityInviteCreateBody,
+  IdentityInviteCreateResponse,
+  IdentityInviteResendBody,
+  IdentityInviteResendResponse,
+} from "./models.js";

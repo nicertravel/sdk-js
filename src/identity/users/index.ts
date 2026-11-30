@@ -13,6 +13,7 @@ export type {
   ResolveResponse,
 } from "./client.js";
 export type {
+  IdentityUsersListResponse,
   IdentityUsersResolveBody,
   IdentityUsersResolveResponse,
 } from "./models.js";

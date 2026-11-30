@@ -8,6 +8,7 @@ import {
   Transport,
 } from "../../_/index.js";
 import type {
+  IdentityUsersListResponse,
   IdentityUsersResolveBody,
   IdentityUsersResolveResponse,
 } from "./models.js";
@@ -54,9 +55,41 @@ export function bind(transport: Transport): Client {
   };
 }
 
-export interface ListRequest {}
+export interface ListRequest {
+  /**
+   * For an admin: the attributes each row carries, comma-separated, where a
+   * dotted path reaches inside one. type, userId, companyName, invitedBy and
+   * tenantId come too where the row has them, and so do a person's settings in
+   * the agency whenever they are a member. A person is listed only with a
+   * fullName of two or more characters, so fields without fullName list
+   * invitations alone.
+   */
+  fields?: string;
+  /**
+   * How many rows a page reads: 30 when absent, at most 500 for an advisor.
+   * Filters apply after the read, so a page can hold fewer.
+   */
+  limit?: string;
+  /**
+   * Where the page starts: the nextToken of the previous page.
+   */
+  nextToken?: string;
+  /**
+   * For an admin: ASC, the default, reads the rows in ascending order; any
+   * other value in descending order.
+   */
+  orderBy?: string;
+  /**
+   * For an admin: which rows to keep. A condition is field:operator:value with
+   * eq, neq, gt, gte, lt, lte, like, beginsWith, exists, inq or between (inq
+   * and between take values joined by |), several of one object joined by
+   * commas; and(…;…) and or(…;…) combine them. Example:
+   * and(deleted:neq:true;role:eq:advisor).
+   */
+  where?: string;
+}
 
-export type ListResponse = void;
+export type ListResponse = IdentityUsersListResponse;
 
 export type ResolveRequest = IdentityUsersResolveBody;
 
@@ -65,6 +98,8 @@ export type ResolveResponse = IdentityUsersResolveResponse;
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/users",
+  query: { fields: "fields", limit: "limit", nextToken: "nextToken", orderBy: "orderBy", where: "where" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 

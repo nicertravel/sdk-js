@@ -7,7 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
-import type { CompanyMemberRemoved } from "./models.js";
+import type { CompanyMemberRemoved, CompanyMemberResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -72,7 +72,7 @@ export interface GetRequest {
   userId: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = CompanyMemberResponse;
 
 const DeleteOperation: Operation = {
   method: "DELETE",
@@ -84,5 +84,6 @@ const DeleteOperation: Operation = {
 const GetOperation: Operation = {
   method: "GET",
   route: "/identity/company/{companyName}/member/{userId}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

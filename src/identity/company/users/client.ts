@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { IdentityCompanyUsersListResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -38,10 +39,11 @@ export function bind(transport: Transport): Client {
 
 export interface ListRequest {}
 
-export type ListResponse = void;
+export type ListResponse = IdentityCompanyUsersListResponse;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/company/users",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

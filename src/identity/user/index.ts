@@ -16,3 +16,8 @@ export type {
   UpdateRequest,
   UpdateResponse,
 } from "./client.js";
+export type {
+  IdentityUserGetResponse,
+  User,
+  UserUpdate,
+} from "./models.js";
