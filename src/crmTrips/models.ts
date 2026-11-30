@@ -4,6 +4,7 @@
 import type {
   CountryCode,
   FrequentFlyerProgram,
+  HotelMembership,
   ParticipantSex,
   PersonAddress,
   PersonContact,
@@ -154,7 +155,7 @@ export interface TripParticipant {
    * The person's membership number with the hotel chain (chainCode), for a
    * hotel booking; null or left out when there is none.
    */
-  hotelMembership?: { chainCode: string; memberNumber: string } | null;
+  hotelMembership?: HotelMembership | null;
   /**
    * The person's legal name, as printed on their travel document.
    */

@@ -25,9 +25,13 @@ import {
   type AddOfferResponse as AddOfferResponse$,
   type AirportCode,
   type ApproveSegmentBody,
+  type ApproveSegmentResponse as ApproveSegmentResponse$,
   type BalancesGetResponse as BalancesGetResponse$,
+  type CarDiscoveryDetails,
+  type CarDiscoveryResponse,
   type CarriersResponse,
   type ChatReplyBody,
+  type ChatReplyResponse as ChatReplyResponse$,
   type CheckoutCreateBody,
   type CheckoutCreateResponse as CheckoutCreateResponse$,
   type CommissionExport,
@@ -55,24 +59,27 @@ import {
   type CreateTravelersTripBody,
   type CreateTravelersTripResponse as CreateTravelersTripResponse$,
   type CurrencyCode,
-  type DiscoverCarRentalDetailsResponse as DiscoverCarRentalDetailsResponse$,
-  type DiscoverCarRentalsResponse as DiscoverCarRentalsResponse$,
-  type DiscoverFlightDetailsResponse as DiscoverFlightDetailsResponse$,
-  type DiscoverFlightsResponse as DiscoverFlightsResponse$,
+  type DeleteFavoriteResponse as DeleteFavoriteResponse$,
   type DiscoverHotelDetailsResponse as DiscoverHotelDetailsResponse$,
-  type DiscoverHotelsResponse as DiscoverHotelsResponse$,
   type EarningsListResponse as EarningsListResponse$,
   type ExternalBooking,
   type ExternalBookingCreateBody,
   type ExternalBookingUpdateBody,
   type ExternalPaymentRecordBody,
+  type Favorite,
+  type FavoriteKind,
+  type FlightDetailsResponse,
+  type FlightDiscoveryResponse,
   type FlightLookupResponse,
   type FlightSort,
   type GetBookingSelectionResponse as GetBookingSelectionResponse$,
+  type GetFavoritesShareResponse as GetFavoritesShareResponse$,
   type GetOfferRequirementsResponse as GetOfferRequirementsResponse$,
   type GetSharedFavoritesResponse as GetSharedFavoritesResponse$,
   type GetTravelersTripResponse as GetTravelersTripResponse$,
   type GetTripItineraryAgentViewResponse as GetTripItineraryAgentViewResponse$,
+  type HotelDiscoveryResponse,
+  type ListFavoritesResponse as ListFavoritesResponse$,
   type ListTravelersTripResponse as ListTravelersTripResponse$,
   type OrderActionRunBody,
   type OrderActionRunResponse as OrderActionRunResponse$,
@@ -112,12 +119,15 @@ import {
   type SegmentOpBody,
   SegmentOpBodyCodec,
   type SelectOptionBody,
+  type SelectOptionResponse as SelectOptionResponse$,
   type SendTripItineraryBody,
   type ShareFavoritesBody,
+  type ShareFavoritesResponse as ShareFavoritesResponse$,
   type StatementActionRunBody,
   type StatementActionRunResponse as StatementActionRunResponse$,
   type StatementDetail,
   type StatementsListResponse as StatementsListResponse$,
+  type StopSharingFavoritesResponse as StopSharingFavoritesResponse$,
   type SupplierActionRunBody,
   type SupplierCreateBody,
   type SupplierDetail,
@@ -129,6 +139,7 @@ import {
   type TravelersTripToggleArchiveResponse as TravelersTripToggleArchiveResponse$,
   type UpdateTravelersTripBody,
   type UpdateTripItineraryBody,
+  type UpdateTripItineraryResponse as UpdateTripItineraryResponse$,
 } from "./models.js";
 import {
   type Client as NotesClient,
@@ -1336,7 +1347,7 @@ export type ApproveSegmentRequest = {
   tripItineraryId: string;
 } & ApproveSegmentBody;
 
-export type ApproveSegmentResponse = void;
+export type ApproveSegmentResponse = ApproveSegmentResponse$;
 
 export interface BalancesGetRequest {
   beneficiaryId?: string;
@@ -1359,7 +1370,7 @@ export type ChatReplyRequest = {
   chatId: string;
 } & ChatReplyBody;
 
-export type ChatReplyResponse = void;
+export type ChatReplyResponse = ChatReplyResponse$;
 
 export type CheckoutCreateRequest = CheckoutCreateBody;
 
@@ -1507,11 +1518,11 @@ export type CreateTravelersTripRequest = CreateTravelersTripBody;
 export type CreateTravelersTripResponse = CreateTravelersTripResponse$;
 
 export interface DeleteFavoriteRequest {
-  kind: "HOTEL" | "ACTIVITY";
+  kind: FavoriteKind;
   reference: string;
 }
 
-export type DeleteFavoriteResponse = void;
+export type DeleteFavoriteResponse = DeleteFavoriteResponse$;
 
 export interface DestinationsQueryRequest {
   query: string;
@@ -1525,7 +1536,7 @@ export interface DiscoverCarRentalDetailsRequest {
   offerReference: string;
 }
 
-export type DiscoverCarRentalDetailsResponse = DiscoverCarRentalDetailsResponse$;
+export type DiscoverCarRentalDetailsResponse = CarDiscoveryDetails;
 
 export interface DiscoverCarRentalsRequest {
   pickup: string;
@@ -1551,13 +1562,13 @@ export interface DiscoverCarRentalsRequest {
   size?: number;
 }
 
-export type DiscoverCarRentalsResponse = DiscoverCarRentalsResponse$;
+export type DiscoverCarRentalsResponse = CarDiscoveryResponse;
 
 export interface DiscoverFlightDetailsRequest {
   offerReference: string;
 }
 
-export type DiscoverFlightDetailsResponse = DiscoverFlightDetailsResponse$;
+export type DiscoverFlightDetailsResponse = FlightDetailsResponse;
 
 export interface DiscoverFlightsRequest {
   from?: AirportCode;
@@ -1601,7 +1612,7 @@ export interface DiscoverFlightsRequest {
   chosenFrom?: string;
 }
 
-export type DiscoverFlightsResponse = DiscoverFlightsResponse$;
+export type DiscoverFlightsResponse = FlightDiscoveryResponse;
 
 export interface DiscoverHotelDetailsRequest {
   hotelId: string;
@@ -1677,7 +1688,7 @@ export interface DiscoverHotelsRequest {
   minResults?: number;
 }
 
-export type DiscoverHotelsResponse = DiscoverHotelsResponse$;
+export type DiscoverHotelsResponse = HotelDiscoveryResponse;
 
 export interface EarningsListRequest {
   beneficiaryId?: string;
@@ -1716,7 +1727,7 @@ export type GetBookingSelectionResponse = GetBookingSelectionResponse$;
 
 export interface GetFavoritesShareRequest {}
 
-export type GetFavoritesShareResponse = void;
+export type GetFavoritesShareResponse = GetFavoritesShareResponse$;
 
 export interface GetOfferRequirementsRequest {
   offerReference: string;
@@ -1770,10 +1781,10 @@ export interface GetTripItineraryAgentViewRequest {
 export type GetTripItineraryAgentViewResponse = GetTripItineraryAgentViewResponse$;
 
 export interface ListFavoritesRequest {
-  kind?: "HOTEL" | "ACTIVITY";
+  kind?: FavoriteKind;
 }
 
-export type ListFavoritesResponse = void;
+export type ListFavoritesResponse = ListFavoritesResponse$;
 
 export interface ListTravelersTripRequest {
   /**
@@ -1976,7 +1987,7 @@ export type RemittancesListResponse = RemittancesListResponse$;
 
 export type SaveFavoriteRequest = SaveFavoriteBody;
 
-export type SaveFavoriteResponse = void;
+export type SaveFavoriteResponse = Favorite;
 
 export interface SearchCarriersRequest {
   /**
@@ -2034,7 +2045,7 @@ export type SelectOptionRequest = {
   tripItineraryId: string;
 } & SelectOptionBody;
 
-export type SelectOptionResponse = void;
+export type SelectOptionResponse = SelectOptionResponse$;
 
 export type SendTripItineraryRequest = {
   tripItineraryId: string;
@@ -2044,7 +2055,7 @@ export type SendTripItineraryResponse = void;
 
 export type ShareFavoritesRequest = ShareFavoritesBody;
 
-export type ShareFavoritesResponse = void;
+export type ShareFavoritesResponse = ShareFavoritesResponse$;
 
 export type StatementActionRunRequest = {
   statementId: string;
@@ -2075,7 +2086,7 @@ export type StatementsListResponse = StatementsListResponse$;
 
 export interface StopSharingFavoritesRequest {}
 
-export type StopSharingFavoritesResponse = void;
+export type StopSharingFavoritesResponse = StopSharingFavoritesResponse$;
 
 export type SupplierActionRunRequest = {
   supplierId: string;
@@ -2129,7 +2140,7 @@ export type UpdateTripItineraryRequest = {
   tripItineraryId: string;
 } & UpdateTripItineraryBody;
 
-export type UpdateTripItineraryResponse = void;
+export type UpdateTripItineraryResponse = UpdateTripItineraryResponse$;
 
 const AddOfferOperation: Operation = {
   method: "POST",
@@ -2143,6 +2154,7 @@ const ApproveSegmentOperation: Operation = {
   method: "POST",
   route: "/trip-itinerary/{tripItineraryId}/public/approve-segment",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true, "429": true },
 };
 
@@ -2170,6 +2182,7 @@ const ChatReplyOperation: Operation = {
   method: "POST",
   route: "/chat/{chatId}/reply",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -2311,6 +2324,7 @@ const DeleteFavoriteOperation: Operation = {
   method: "DELETE",
   route: "/favorites",
   query: { kind: "kind", reference: "reference" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -2415,6 +2429,7 @@ const GetBookingSelectionOperation: Operation = {
 const GetFavoritesShareOperation: Operation = {
   method: "GET",
   route: "/favorites/share",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -2470,6 +2485,7 @@ const ListFavoritesOperation: Operation = {
   method: "GET",
   route: "/favorites",
   query: { kind: "kind" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -2658,6 +2674,7 @@ const SaveFavoriteOperation: Operation = {
   method: "PUT",
   route: "/favorites",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -2696,6 +2713,7 @@ const SelectOptionOperation: Operation = {
   method: "POST",
   route: "/trip-itinerary/{tripItineraryId}/public/select-option-segment",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true, "429": true },
 };
 
@@ -2710,6 +2728,7 @@ const ShareFavoritesOperation: Operation = {
   method: "PUT",
   route: "/favorites/share",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -2740,6 +2759,7 @@ const StatementsListOperation: Operation = {
 const StopSharingFavoritesOperation: Operation = {
   method: "DELETE",
   route: "/favorites/share",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -2810,5 +2830,6 @@ const UpdateTripItineraryOperation: Operation = {
   method: "PUT",
   route: "/trip-itinerary/{tripItineraryId}",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
