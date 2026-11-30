@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../_/index.js";
+import type { InternovaGetResponse, InternovaListResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -56,20 +57,49 @@ export interface GetRequest {
   internovaId: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = InternovaGetResponse;
 
-export interface ListRequest {}
+export interface ListRequest {
+  /**
+   * The attributes to keep on each hotel, comma-separated; a dotted path
+   * (hotelDetails.ratingNumber) keeps that part of an attribute. type is always
+   * kept. Every attribute when absent.
+   */
+  fields?: string;
+  /**
+   * Hotels a page: its leading digits, at least 1. 10 when absent or not a
+   * number.
+   */
+  limit?: string;
+  /**
+   * The page to answer, counted from 0: the nextToken or prevToken of another
+   * page. The first page when absent or not a number.
+   */
+  nextToken?: string;
+  /**
+   * The filter tree: and(…;…) and or(…;…) groups around field:operator:value
+   * conditions joined by commas, each value URL-encoded and a list of values
+   * joined by |. Operators: eq (also an unknown or missing one), neq, lt, lte,
+   * gt, gte, inq, between, like (every value a substring of the attribute, or a
+   * member of a list attribute), beginsWith and exists. Every hotel when
+   * absent.
+   */
+  where?: string;
+}
 
-export type ListResponse = void;
+export type ListResponse = InternovaListResponse;
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/internova/{internovaId}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/internova",
+  query: { fields: "fields", limit: "limit", nextToken: "nextToken", where: "where" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

@@ -3,6 +3,6 @@
 
 export interface TripItineraryAgentViewListResponse {
   lockedSegmentIds: string[];
-  segments: { attachmentCount?: number; endDateTime: string | null; id: string; imageCount?: number; lockedReason: string | null; sourceDocumentKey?: string | null; startDateTime: string | null; title: string | null; type: string }[];
+  segments: { attachmentCount: number; endDateTime: string | null; id: string; imageCount: number; lockedReason: string | null; sourceDocumentKey: string | null; startDateTime: string | null; title: string | null; type: string }[];
   trip: { destinations: string[]; endDate: string | null; startDate: string | null; title: string | null; travelers: { adults: number | null; children: number | null } };
 }

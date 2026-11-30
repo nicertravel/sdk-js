@@ -8,10 +8,12 @@ import {
   Transport,
 } from "../_/index.js";
 import type {
+  ChatConversation,
+  ChatListResponse,
   ChatReplyBody,
-  ChatReplyResponse,
   ChatToggleArchiveBody,
   ChatToggleArchiveResponse,
+  SingleChatResponse,
 } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -83,17 +85,17 @@ export interface GetRequest {
   chatId: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = SingleChatResponse;
 
 export interface ListRequest {}
 
-export type ListResponse = void;
+export type ListResponse = ChatListResponse;
 
 export type ReplyRequest = {
   chatId: string;
 } & ChatReplyBody;
 
-export type ReplyResponse = ChatReplyResponse;
+export type ReplyResponse = ChatConversation;
 
 export type ToggleArchiveRequest = {
   chatId: string;
@@ -104,12 +106,14 @@ export type ToggleArchiveResponse = ChatToggleArchiveResponse;
 const GetOperation: Operation = {
   method: "GET",
   route: "/chat/{chatId}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/chat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 

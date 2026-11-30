@@ -7,7 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import type { TravelersTripCreateResponse } from "../models.js";
+import type { TravelersTrip } from "../../models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -45,7 +45,7 @@ export interface CreateRequest {
   travelersTripId: string;
 }
 
-export type CreateResponse = TravelersTripCreateResponse;
+export type CreateResponse = TravelersTrip;
 
 const CreateOperation: Operation = {
   method: "POST",

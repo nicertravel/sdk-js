@@ -7,13 +7,13 @@ import {
   type RequestOptions,
   Transport,
 } from "../_/index.js";
+import type { TravelersTrip } from "../models.js";
 import {
   type Client as HeaderPhotosClient,
   bind as bindHeaderPhotos,
 } from "./headerPhotos/client.js";
 import type {
   TravelersTripCreateBody,
-  TravelersTripCreateResponse,
   TravelersTripGetResponse,
   TravelersTripInviteBody,
   TravelersTripListResponse,
@@ -121,7 +121,7 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = TravelersTripCreateBody;
 
-export type CreateResponse = TravelersTripCreateResponse;
+export type CreateResponse = TravelersTrip;
 
 export interface GetRequest {
   travelersTripId: string;
@@ -133,7 +133,7 @@ export type InviteRequest = {
   travelersTripId: string;
 } & TravelersTripInviteBody;
 
-export type InviteResponse = TravelersTripCreateResponse;
+export type InviteResponse = TravelersTrip;
 
 export interface ListRequest {
   /**
@@ -175,7 +175,7 @@ export type UpdateRequest = {
   travelersTripId: string;
 } & TravelersTripUpdateBody;
 
-export type UpdateResponse = TravelersTripCreateResponse;
+export type UpdateResponse = TravelersTrip;
 
 const CreateOperation: Operation = {
   method: "POST",

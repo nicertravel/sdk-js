@@ -22,7 +22,6 @@ export type {
 } from "./client.js";
 export type {
   TravelersTripCreateBody,
-  TravelersTripCreateResponse,
   TravelersTripGetResponse,
   TravelersTripInviteBody,
   TravelersTripListResponse,

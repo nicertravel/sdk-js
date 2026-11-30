@@ -18,7 +18,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Send email
+   * Send an advisor's welcome email
    *
    * With type welcome-email-advisor, sends the advisor welcome email to userId,
    * an advisor of the caller's company, once per advisor however often it is

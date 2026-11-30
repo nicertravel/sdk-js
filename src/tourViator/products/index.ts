@@ -12,4 +12,7 @@ export type {
   GetRequest,
   GetResponse,
 } from "./client.js";
-export type { TourViatorProductsCreateBody } from "./models.js";
+export type {
+  TourViatorProductsCreateBody,
+  TourViatorProductsCreateResponse,
+} from "./models.js";

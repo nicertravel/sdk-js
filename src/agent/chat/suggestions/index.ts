@@ -10,16 +10,4 @@ export type {
   ListRequest,
   ListResponse,
 } from "./client.js";
-export type {
-  AgentChatSuggestionsListResponse,
-  FlightItinerary,
-  ItineraryActivitySegment,
-  ItineraryCarRentalSegment,
-  ItineraryCruiseSegment,
-  ItineraryCustomSegment,
-  ItineraryFlightSegment,
-  ItineraryLodgingSegment,
-  ItineraryRestaurantSegment,
-  ItinerarySegment,
-  ItineraryTransportationSegment,
-} from "./models.js";
+export type { AgentChatSuggestionsListResponse } from "./models.js";

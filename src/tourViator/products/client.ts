@@ -7,7 +7,15 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import type { TourViatorProductsCreateBody } from "./models.js";
+import {
+  type ItineraryActivitySegment,
+  ItineraryActivitySegmentCodec,
+} from "../../models.js";
+import {
+  type TourViatorProductsCreateBody,
+  type TourViatorProductsCreateResponse,
+  TourViatorProductsCreateResponseCodec,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -49,23 +57,25 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = TourViatorProductsCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = TourViatorProductsCreateResponse;
 
 export interface GetRequest {
   productCode: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = ItineraryActivitySegment;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/tour-viator/products",
   body: "flat",
+  response: TourViatorProductsCreateResponseCodec,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/tour-viator/products/{productCode}",
+  response: ItineraryActivitySegmentCodec,
   errors: { "400": true, "401": true, "403": true },
 };

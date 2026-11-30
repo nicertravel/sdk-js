@@ -39,6 +39,14 @@ export function bind(transport: Transport): Client {
 
 export interface ListRequest {
   companyName: string;
+  /**
+   * The most signatures a page holds; 1000 when absent.
+   */
+  limit?: string;
+  /**
+   * The nextToken of the previous page, to read the next one.
+   */
+  nextToken?: string;
 }
 
 export type ListResponse = IdentityCompanyAgreementsListResponse;
@@ -46,6 +54,7 @@ export type ListResponse = IdentityCompanyAgreementsListResponse;
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/company/{companyName}/agreements",
+  query: { limit: "limit", nextToken: "nextToken" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

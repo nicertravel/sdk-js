@@ -12,3 +12,7 @@ export type {
   ListRequest,
   ListResponse,
 } from "./client.js";
+export type {
+  InternovaGetResponse,
+  InternovaListResponse,
+} from "./models.js";

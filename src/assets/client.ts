@@ -8,7 +8,10 @@ import {
   Transport,
 } from "../_/index.js";
 import type { FileDownloadLink } from "../models.js";
-import type { AssetsCreateGetUrlBody } from "./models.js";
+import type {
+  AssetsCreateGetUrlBody,
+  AssetsCreatePutUrlResponse,
+} from "./models.js";
 import {
   type Client as PublicClient,
   bind as bindPublic,
@@ -71,7 +74,7 @@ export type CreateGetUrlResponse = FileDownloadLink;
 
 export interface CreatePutUrlRequest {}
 
-export type CreatePutUrlResponse = void;
+export type CreatePutUrlResponse = AssetsCreatePutUrlResponse;
 
 const CreateGetUrlOperation: Operation = {
   method: "POST",
@@ -84,5 +87,6 @@ const CreateGetUrlOperation: Operation = {
 const CreatePutUrlOperation: Operation = {
   method: "POST",
   route: "/assets/create-put-url",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

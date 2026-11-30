@@ -14,4 +14,8 @@ export type {
   UpdateRequest,
   UpdateResponse,
 } from "./client.js";
-export type { UserPlacesUpdateBody } from "./models.js";
+export type {
+  UserPlaceModel,
+  UserPlacesGetResponse,
+  UserPlacesUpdateBody,
+} from "./models.js";

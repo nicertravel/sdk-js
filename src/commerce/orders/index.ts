@@ -25,7 +25,6 @@ export type {
   DirectProductSnapshot,
   OfferOrderSource,
   Order,
-  OrderFulfillment,
   OrderListItem,
   OrderOfferReview,
   OrderProductSnapshot,

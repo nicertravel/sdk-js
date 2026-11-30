@@ -11,6 +11,7 @@ import type {
   FulfillmentState,
   LoyaltyProgram,
   Money,
+  OrderFulfillment,
   OrderLifecycleStatus,
   ParticipantField,
   ParticipantRequirements,
@@ -242,8 +243,6 @@ export interface Order {
   updatedAt: string;
   viewerRole?: "ADVISOR" | "GUEST" | "PAYER" | "STAFF" | "TRAVELER";
 }
-
-export type OrderFulfillment = { externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "TICKET"; passengerReference: string; ticketNumber: string } | { confirmationNumber: string; externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "HOTEL_CONFIRMATION" } | { documentUrl?: string | null; externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "POLICY"; policyNumber: string } | { externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "VOUCHER"; voucherReference: string };
 
 export interface OrderListItem {
   bookedByUserId: string | null;

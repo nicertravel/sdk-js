@@ -17,7 +17,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Stripe webhook
+   * Receive payment processor events
    *
    * Receives Stripe's event notifications: verifies the Stripe-Signature header
    * over the raw body with the webhook secret and publishes each event on the

@@ -17,8 +17,11 @@ export type {
   ToggleArchiveResponse,
 } from "./client.js";
 export type {
+  ChatConversation,
+  ChatListItem,
+  ChatListResponse,
   ChatReplyBody,
-  ChatReplyResponse,
   ChatToggleArchiveBody,
   ChatToggleArchiveResponse,
+  SingleChatResponse,
 } from "./models.js";

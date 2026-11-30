@@ -16,9 +16,17 @@ import {
   bind as bindDocuments,
 } from "./documents/client.js";
 import {
+  type TripItineraryGetResponse,
+  TripItineraryGetResponseCodec,
+  type TripItineraryListResponse,
+  TripItineraryListResponseCodec,
   type TripItinerarySegmentBody,
   TripItinerarySegmentBodyCodec,
+  type TripItinerarySegmentResponse,
+  TripItinerarySegmentResponseCodec,
   type TripItinerarySendBody,
+  type TripItinerarySendResponse,
+  TripItinerarySendResponseCodec,
   type TripItineraryUpdateBody,
   type TripItineraryUpdateResponse,
   type TripItineraryWebhookBody,
@@ -159,24 +167,24 @@ export interface GetRequest {
   fields?: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = TripItineraryGetResponse;
 
 export interface ListRequest {}
 
-export type ListResponse = void;
+export type ListResponse = TripItineraryListResponse;
 
 export interface SegmentRequest {
   tripItineraryId: string;
   body: TripItinerarySegmentBody;
 }
 
-export type SegmentResponse = void;
+export type SegmentResponse = TripItinerarySegmentResponse;
 
 export type SendRequest = {
   tripItineraryId: string;
 } & TripItinerarySendBody;
 
-export type SendResponse = void;
+export type SendResponse = TripItinerarySendResponse;
 
 export type UpdateRequest = {
   tripItineraryId: string;
@@ -195,12 +203,14 @@ const GetOperation: Operation = {
   method: "GET",
   route: "/trip-itinerary/{tripItineraryId}",
   query: { fields: "fields" },
+  response: TripItineraryGetResponseCodec,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/trip-itinerary",
+  response: TripItineraryListResponseCodec,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -209,6 +219,7 @@ const SegmentOperation: Operation = {
   route: "/trip-itinerary/{tripItineraryId}/segment",
   body: "nested",
   request: TripItinerarySegmentBodyCodec,
+  response: TripItinerarySegmentResponseCodec,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -216,6 +227,7 @@ const SendOperation: Operation = {
   method: "POST",
   route: "/trip-itinerary/{tripItineraryId}/send",
   body: "flat",
+  response: TripItinerarySendResponseCodec,
   errors: { "400": true, "401": true, "403": true },
 };
 

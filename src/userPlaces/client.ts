@@ -7,7 +7,11 @@ import {
   type RequestOptions,
   Transport,
 } from "../_/index.js";
-import type { UserPlacesUpdateBody } from "./models.js";
+import type {
+  UserPlaceModel,
+  UserPlacesGetResponse,
+  UserPlacesUpdateBody,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -65,29 +69,37 @@ export interface DeleteRequest {
   id: string;
 }
 
-export type DeleteResponse = void;
+export type DeleteResponse = UserPlaceModel;
 
 export interface GetRequest {
   id: string;
+  /**
+   * byCountry answers one album per country; any other value, or none, answers
+   * every photo in one list.
+   */
+  format?: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = UserPlacesGetResponse;
 
 export type UpdateRequest = {
   id: string;
 } & UserPlacesUpdateBody;
 
-export type UpdateResponse = void;
+export type UpdateResponse = UserPlaceModel;
 
 const DeleteOperation: Operation = {
   method: "DELETE",
   route: "/user-places/{id}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/user-places/{id}",
+  query: { format: "format" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -95,5 +107,6 @@ const UpdateOperation: Operation = {
   method: "PUT",
   route: "/user-places/{id}",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

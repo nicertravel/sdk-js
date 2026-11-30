@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../_/index.js";
+import type { AppVersion } from "./models.js";
 import {
   type Client as PromotionClient,
   bind as bindPromotion,
@@ -63,22 +64,24 @@ export interface GetRequest {
   id: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = AppVersion;
 
 export interface UpdateRequest {
   type: string;
 }
 
-export type UpdateResponse = void;
+export type UpdateResponse = AppVersion;
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/config/{type}/{id}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const UpdateOperation: Operation = {
   method: "POST",
   route: "/config/{type}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

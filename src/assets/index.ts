@@ -12,4 +12,7 @@ export type {
   CreatePutUrlRequest,
   CreatePutUrlResponse,
 } from "./client.js";
-export type { AssetsCreateGetUrlBody } from "./models.js";
+export type {
+  AssetsCreateGetUrlBody,
+  AssetsCreatePutUrlResponse,
+} from "./models.js";

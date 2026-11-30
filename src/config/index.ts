@@ -12,3 +12,4 @@ export type {
   UpdateRequest,
   UpdateResponse,
 } from "./client.js";
+export type { AppVersion } from "./models.js";

@@ -28,45 +28,6 @@ export interface TravelersTripCreateBody {
   who?: "solo" | "withKids" | "partner" | "group";
 }
 
-export interface TravelersTripCreateResponse {
-  amount?: number;
-  assignedAdvisorUserId?: string | null;
-  associatedChatId?: string | null;
-  associatedTripItineraryId?: string | null;
-  associatedUserIds: string[];
-  availableDate?: string | { from: string; to: string };
-  budget?: "goodValue" | "luxury";
-  budgetCurrency?: string | null;
-  companyName: string;
-  conciergeMessageSentAt?: string | null;
-  createdAt: string;
-  createdBy: string;
-  createdReason?: "CREATED_BY_TRAVELER" | "CREATED_BY_ADVISOR" | "CREATED_BY_MATCHING_ADVISOR" | "CREATED_BY_BOOKING";
-  deleted?: boolean;
-  deletedAt?: string | null;
-  deletedBy?: string;
-  destinations: Destination[];
-  hasActivity?: boolean;
-  hasFlexibleDates: boolean;
-  isAllPricesHidden: boolean;
-  isItineraryVisible: boolean;
-  isSummaryHidden: boolean;
-  lastMessageTimestamp?: string | null;
-  lastModifiedBy: string;
-  primaryTravelerUserId: string;
-  purpose?: "holidays" | "business" | "honeymoon" | "familyFriends";
-  specialRequests?: string | null;
-  suggestionsEnabled?: boolean;
-  travelers?: { adults?: number; children?: number };
-  travelersTripId: string;
-  tripEndDate: string;
-  tripStartDate: string;
-  tripTitle: string;
-  type: "TravelersTrip";
-  updatedAt: string;
-  who?: "solo" | "withKids" | "partner" | "group";
-}
-
 export interface TravelersTripGetResponse {
   amount?: number;
   assignedAdvisorUserId?: string | null;
