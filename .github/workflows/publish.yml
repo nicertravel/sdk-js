@@ -1,6 +1,6 @@
 name: Publish
 
-# Publishes @withnicer/sdk to npm with npm Trusted Publishing (OIDC: no npm token, no GitHub environment):
+# Publishes @nicertravel/sdk to npm with npm Trusted Publishing (OIDC: no npm token, no GitHub environment):
 # the head of dev as a beta with the npm tag beta, the head of main as a stable version with the npm tag
 # latest. scripts/release.ts computes the version from the versions npm already has; it is set for the
 # publish only and never committed.
@@ -52,12 +52,12 @@ jobs:
           if [ "$BRANCH" = main ]; then channel=stable tag=latest; else channel=beta tag=beta; fi
           # A failed lookup counts as no version: npm never publishes over an existing version, so at
           # worst the publish fails.
-          if ! published="$(npm view @withnicer/sdk versions --json --prefer-online 2>/dev/null)"; then
+          if ! published="$(npm view @nicertravel/sdk versions --json --prefer-online 2>/dev/null)"; then
             published='[]'
           fi
           version="$(printf '%s' "$published" | bun scripts/release.ts next "$channel")"
           npm pkg set version="$version"
-          echo "Publishing @withnicer/sdk@$version with the npm tag $tag, generated from the OpenAPI release $(jq -r .nicer.openapi.release package.json) (SHA-256 $(jq -r .nicer.openapi.sha256 package.json))"
+          echo "Publishing @nicertravel/sdk@$version with the npm tag $tag, generated from the OpenAPI release $(jq -r .nicer.openapi.release package.json) (SHA-256 $(jq -r .nicer.openapi.sha256 package.json))"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - run: bun run check-types
       - run: bun run build

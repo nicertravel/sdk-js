@@ -1,5 +1,5 @@
 /**
- * Release metadata for @withnicer/sdk.
+ * Release metadata for @nicertravel/sdk.
  *
  * The content hash says whether there is anything to generate: the SHA-256
  * hex of `openapi.json` as canonical JSON (object keys sorted at every depth,
@@ -20,7 +20,7 @@
  *   bun scripts/release.ts hash            prints the hash of openapi.json
  *   bun scripts/release.ts record          writes openapi.json's release and hash to package.json's nicer.openapi
  *   bun scripts/release.ts next <channel>  prints the next `stable` or `beta` version after the versions in the
- *                                          JSON on standard input (`npm view @withnicer/sdk versions --json`)
+ *                                          JSON on standard input (`npm view @nicertravel/sdk versions --json`)
  */
 import path from "node:path";
 
