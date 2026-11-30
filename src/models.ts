@@ -3,6 +3,13 @@
 
 export type AirportCode = string;
 
+export interface Attachment {
+  key?: string;
+  name?: string;
+  source?: string;
+  url?: string;
+}
+
 export type AuthScope = "advisor" | "traveler" | "admin" | "superadmin";
 
 /**
@@ -339,6 +346,32 @@ export interface InsuranceProductSnapshot {
   selectedCoverages: { coverageId: string; description: string | null; name: string; price: Money | null }[];
 }
 
+export interface Location {
+  address?: string | null;
+  amenities?: string[];
+  city?: string | null;
+  country?: string;
+  countryCode?: string;
+  description?: string;
+  distanceFromSearch?: { unit: "km" | "mi"; value: number };
+  features?: string[];
+  fullAddress?: string;
+  gate?: string | null;
+  iataCode?: string | null;
+  internovaId?: string;
+  latitude?: number;
+  longitude?: number;
+  name?: string;
+  photos?: { key?: string; name: string; url?: string }[];
+  placeId?: string;
+  region?: string;
+  source?: string;
+  state?: string | null;
+  terminal?: string | null;
+  timeZone?: string;
+  zipCode?: string | null;
+}
+
 /**
  * A loyalty membership: the program type, the supplier's code, the member
  * number and the tier.
@@ -482,6 +515,32 @@ export interface ReservationAssociation {
 export type ReservationState = "NOT_STARTED" | "HOLDING" | "HELD" | "CONFIRMED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "UNKNOWN";
 
 export type ReservationTimestamp = string | { date: string; time?: string; timeZone?: string };
+
+export interface Room {
+  adults?: number;
+  amenities?: string[];
+  beds?: string[];
+  category?: string | null;
+  children?: number | null;
+  confirmationNumber?: string | null;
+  description?: string | null;
+  gdslocator?: string | null;
+  guests?: string;
+  image?: string | null;
+  name?: string | null;
+  policies?: { breakfast?: string | null; deadline?: string | null; refund?: string | null; summary?: string | null } | null;
+  ratePlanCode?: string | null;
+  travelers?: string[];
+}
+
+export interface Suite {
+  adults?: number | null;
+  beds?: string[];
+  children?: number | null;
+  name?: string | null;
+  policies?: { breakfast?: string | null; deadline?: string | null; refund?: string | null } | null;
+  travelers?: string[];
+}
 
 export type TermsDigest = string;
 

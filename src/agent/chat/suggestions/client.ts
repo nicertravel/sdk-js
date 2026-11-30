@@ -7,6 +7,10 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import {
+  type AgentChatSuggestionsListResponse,
+  AgentChatSuggestionsListResponseCodec,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -56,11 +60,12 @@ export interface ListRequest {
   ask?: string;
 }
 
-export type ListResponse = void;
+export type ListResponse = AgentChatSuggestionsListResponse;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/agent/chat/{chatId}/suggestions",
   query: { conversationId: "conversationId", ask: "ask" },
+  response: AgentChatSuggestionsListResponseCodec,
   errors: { "400": true, "401": true, "403": true },
 };

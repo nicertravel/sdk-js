@@ -10,6 +10,7 @@ export type {
 } from "./client.js";
 export type {
   AirportCode,
+  Attachment,
   AuthScope,
   BaggageSize,
   BaggageWeight,
@@ -47,6 +48,7 @@ export type {
   HotelMembership,
   HotelProductSnapshot,
   InsuranceProductSnapshot,
+  Location,
   LoyaltyProgram,
   Money,
   OrderLifecycleStatus,
@@ -68,6 +70,8 @@ export type {
   ReservationAssociation,
   ReservationState,
   ReservationTimestamp,
+  Room,
+  Suite,
   TermsDigest,
   TravelDocument,
   TravelDocumentKind,
