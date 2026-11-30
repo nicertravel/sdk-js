@@ -21,7 +21,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Config get
+   * Get a platform config row
    *
    * Returns one platform-wide config row by type and id; AppVersion is the only
    * type, by versionCode (`web` for the web apps). The web apps and the native
@@ -30,7 +30,7 @@ export interface Client {
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
-   * Config create
+   * Create a platform config row
    *
    * Creates a platform-wide config row of the given type; AppVersion is the
    * only one. An AppVersion row is the version gate of one app (versionCode,

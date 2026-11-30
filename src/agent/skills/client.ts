@@ -19,6 +19,12 @@ export interface ClientOptions extends BaseClientOptions {
 export interface Client {
   /**
    * Read an assistant workflow
+   *
+   * Returns one of the workflow guides Nicer's assistant follows, by its name,
+   * as Markdown: how to plan an itinerary, take a hotel or a flight to a trip,
+   * collect a payment, follow up an order, work with the traveler CRM and the
+   * rest. The same guides are what the MCP servers serve as skills. Any
+   * signed-in person may call it.
    */
   list(request: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

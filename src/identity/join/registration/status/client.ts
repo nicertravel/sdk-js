@@ -24,7 +24,9 @@ export interface Client {
    * Check a paid application using its private browser reference
    *
    * Tells the Join page whether a paid application, found by its private
-   * browser reference, is ready to register, still pending or expired.
+   * browser reference, is ready to register, still pending or expired; once it
+   * is ready, registrationUrl is the address where the applicant registers.
+   * Anyone holding the reference may call it, without a token.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

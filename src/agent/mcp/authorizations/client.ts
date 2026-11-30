@@ -22,7 +22,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Read an MCP authorization request
+   * Get an MCP authorization request
    *
    * Reads what an AI client asks for, for the portal's consent page: the
    * client's name and client id as the client states them, the host its code
@@ -31,10 +31,11 @@ export interface Client {
    * (`surface`), the access its scopes preselect (`access`, `READ` or `WRITE`)
    * and when the request expires. `requestId` is the last segment of the
    * consent page's address, where Nicer's authorization server sent the person.
-   * Errors: 404 `ERROR_ITEM_NOT_FOUND` for a request that does not exist, has
-   * expired (ten minutes after the client made it) or was already approved or
-   * denied; 403 `ERROR_MCP_SESSION_REQUIRED` for a token minted from a
-   * connection.
+   * Any signed-in person may read it with their own session, never with a token
+   * minted from a connection. Errors: 404 `ERROR_ITEM_NOT_FOUND` for a request
+   * that does not exist, has expired (ten minutes after the client made it) or
+   * was already approved or denied; 403 `ERROR_MCP_SESSION_REQUIRED` for a
+   * token minted from a connection.
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**

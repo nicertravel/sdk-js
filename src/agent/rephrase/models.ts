@@ -4,3 +4,10 @@
 export interface AgentRephraseCreateBody {
   text: string;
 }
+
+export interface AgentRephraseCreateResponse {
+  /**
+   * The rewritten text, and nothing else.
+   */
+  response: string;
+}

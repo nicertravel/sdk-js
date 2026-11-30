@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { CommunityChannelPage } from "../models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,11 +18,15 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * List public channels to join
+   * List public community channels
    *
-   * Lists the company's public channels regardless of the caller's membership,
-   * paginated by an opaque the realtime service cursor. Channels returned here
-   * do not carry a member count.
+   * Lists the agency's public channels, whether or not the caller is in them,
+   * to find one to join: 30 a page unless limit says otherwise (100 at most);
+   * send the answer's nextCursor back as cursor for the next page, until it is
+   * absent. Channels here carry no memberCount. Any member of the agency the
+   * request acts for may call it. Errors: 400 ERROR_COMPANY_REQUIRED for a
+   * request that names no agency; 403 ERROR_DO_NOT_HAVE_PERMISSION for an
+   * agency the caller does not belong to.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }
@@ -41,11 +46,12 @@ export interface ListRequest {
   limit?: string;
 }
 
-export type ListResponse = void;
+export type ListResponse = CommunityChannelPage;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/community/channels/browse",
   query: { cursor: "cursor", limit: "limit" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

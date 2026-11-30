@@ -10,3 +10,4 @@ export type {
   ListRequest,
   ListResponse,
 } from "./client.js";
+export type { IdentityCompanyAgreementsListResponse } from "./models.js";

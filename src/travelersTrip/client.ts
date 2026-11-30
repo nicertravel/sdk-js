@@ -43,7 +43,7 @@ export interface Client {
    * trip is created together with its itinerary and its conversation, so a
    * single call is enough to start planning. Dates accept any parseable date
    * string and are stored as `YYYY-MM-DD`; the start date cannot be in the past
-   * and the end date must come after it.
+   * and the end date must come after it. Any signed-in person may call it.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
@@ -74,7 +74,10 @@ export interface Client {
    * Edits a trip in place. Every field is optional; only what you send changes.
    * Moving `tripStartDate` or `tripEndDate` is checked against the segments
    * already in the itinerary, so a date change that would orphan a booked
-   * segment is rejected instead of silently breaking the trip.
+   * segment is rejected instead of silently breaking the trip. The trip's
+   * primary traveler, its advisor of record (or the advisor who booked it for
+   * themselves), the admins of the agency that owns it and Nicer staff may call
+   * it; anyone else is refused (ERROR_UNAUTHORIZED).
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
   readonly headerPhotos: HeaderPhotosClient;

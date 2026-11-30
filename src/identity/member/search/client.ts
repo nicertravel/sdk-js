@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { IdentityMemberSearchListResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,7 +18,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Member search
+   * Search the agency's advisors
    *
    * Searches the active agency's advisors and admins by part of their name,
    * email, phone, username or id and returns their names and avatars, led by
@@ -41,11 +42,12 @@ export interface ListRequest {
   text?: string;
 }
 
-export type ListResponse = void;
+export type ListResponse = IdentityMemberSearchListResponse;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/member/search",
   query: { limit: "limit", text: "text" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

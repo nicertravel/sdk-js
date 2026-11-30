@@ -23,9 +23,9 @@ export interface Client {
    *
    * Saves one section of the company's commission settings against the version
    * the caller read (SAVE_TERMS, SAVE_ARCHIVE_RULES, SAVE_PAYOUTS — enabling
-   * Stripe Connect transfers is staff work — and SAVE_GDS_IMPORT — whether the
-   * Sabre import records the commission of the reservations it finds, also
-   * staff work — and SAVE_TRACKING — whether the agency's members may use
+   * payout transfers is staff work — and SAVE_GDS_IMPORT — whether the GDS
+   * reservation import records the commission of the reservations it finds,
+   * also staff work — and SAVE_TRACKING — whether the agency's members may use
    * commission tracking at all, staff work too), creates, edits or removes an
    * agency identifier (SAVE_IDENTIFIER, REMOVE_IDENTIFIER — a real IATA, ARC,
    * CLIA, TIDS or TRUE number has one owner), for staff links a member company
@@ -34,7 +34,7 @@ export interface Client {
    * manages split plans: CREATE_SPLIT_PLAN writes a plan with its rules, which
    * never change (to change shares or the markup, create another plan and
    * assign it from a day): SHARE rules split money received, a MARKUP rule sets
-   * the rate Nicer charges over a Smith hotel's net price (15 % when no plan
+   * the rate Nicer charges over a net-rate hotel's price (15 % when no plan
    * sets one); ASSIGN_SPLIT_PLAN applies a plan, or none, from a date to the
    * company itself, one advisor or, for staff, a member company the host hosts
    * that day. An advisor's own plan answers before the company's, the markup

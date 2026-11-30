@@ -29,7 +29,8 @@ export interface Client {
    *
    * Renders the given content as a PDF, Markdown, text or CSV file in the
    * caller's private document storage and returns its name, key and media type.
-   * Only the caller can open it, through `POST /agent/documents/download`.
+   * Only the caller can open it, through `POST /agent/documents/download`. Any
+   * signed-in person may call it.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   readonly download: DownloadClient;

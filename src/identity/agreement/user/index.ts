@@ -10,3 +10,4 @@ export type {
   GetRequest,
   GetResponse,
 } from "./client.js";
+export type { IdentityAgreementUserGetResponse } from "./models.js";

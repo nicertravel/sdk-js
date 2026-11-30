@@ -29,9 +29,10 @@ export interface Client {
    *
    * Opens a card envelope the checkout sealed in the browser to the card intake
    * key, validates the card and stores it encrypted, and answers its brand,
-   * last four digits and payment method id. The caller is authorized through
-   * commerce before the envelope is opened; the same handler serves `POST
-   * /tokenization/payment-link` for a payment-link session.
+   * last four digits and payment method id. Any signed-in person may call it:
+   * commerce authorizes the card for them before the envelope is opened. The
+   * same handler serves `POST /tokenization/payment-link` for a payment-link
+   * session.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   readonly intakeKey: IntakeKeyClient;

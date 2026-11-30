@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { CommunityChannelsLeaveCreateResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,11 +18,13 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Leave a channel
+   * Leave a community channel
    *
-   * Removes the caller from the channel's member group. The channel must belong
-   * to the caller's company. There is no membership pre-check, so leaving a
-   * channel the caller was not in also reports success.
+   * Removes the caller from a channel of the agency's community and answers
+   * left true, also when they were not in it. Any member of the agency may call
+   * it. Errors: 400 ERROR_UNAUTHORIZED for a channel of another agency; 400
+   * ERROR_COMPANY_REQUIRED and 403 ERROR_DO_NOT_HAVE_PERMISSION as on every
+   * community route.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -40,10 +43,11 @@ export interface CreateRequest {
   channelId: string;
 }
 
-export type CreateResponse = void;
+export type CreateResponse = CommunityChannelsLeaveCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/channels/{channelId}/leave",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

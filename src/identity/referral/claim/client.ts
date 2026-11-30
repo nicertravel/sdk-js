@@ -24,7 +24,10 @@ export interface Client {
    * Claim a booking-site referral
    *
    * Links the signed-in traveler to the referring advisor of a booking site
-   * when the traveler has no deliberate advisor yet.
+   * when the traveler has no deliberate advisor yet; a traveler who already has
+   * one is never moved. result says what happened, and companyChanged that the
+   * session must be refreshed before the next call. Any signed-in person, for
+   * themself.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

@@ -7,7 +7,8 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import type { AuthScope, BackofficeUserList } from "./models.js";
+import type { AuthScope } from "../../models.js";
+import type { BackofficeUserList } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**

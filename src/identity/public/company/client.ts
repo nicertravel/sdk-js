@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { PublicCompany } from "../models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,12 +18,13 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Company public get
+   * Get an agency's public profile
    *
    * Returns an agency's display name, booking-site theme and addresses (its
    * booking site, portal and Pay, on its own domains once live) to anyone, for
    * the Pay page and booking site that paint the agency and link to its other
-   * apps before anyone signs in.
+   * apps before anyone signs in. Anyone may call it, without a token. Errors:
+   * 404 ERROR_ITEM_NOT_FOUND for an agency there is not.
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
 }
@@ -41,10 +43,11 @@ export interface GetRequest {
   companyName: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = PublicCompany;
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/identity/public/company/{companyName}",
+  response: null,
   errors: { "400": true },
 };

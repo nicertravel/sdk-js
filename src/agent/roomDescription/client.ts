@@ -23,10 +23,12 @@ export interface Client {
   /**
    * Structure a raw hotel room description
    *
-   * Parses a raw, often uppercase, supplier room description into a clean title
-   * and categorized bullet sections with one model call, cached for 30 days by
-   * description and currency. Public, so the login-free Pay page can call it,
-   * and rate-limited per IP per hour.
+   * Turns a raw hotel room description, often in capitals, into a clean room
+   * title and sections of bullet points (highlights, meals, amenities,
+   * cancellation, beds, bathroom and the rest), with one model call. Answers
+   * are kept for 30 days by description and currency; noCache=true asks for a
+   * fresh one. Anyone may call it without a token, so the Pay page can, up to
+   * 50 times an hour per IP address.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

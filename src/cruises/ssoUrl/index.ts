@@ -10,3 +10,4 @@ export type {
   CreateRequest,
   CreateResponse,
 } from "./client.js";
+export type { CruisesSsoUrlCreateResponse } from "./models.js";

@@ -17,10 +17,11 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Flag list
+   * List my feature flags
    *
    * Returns the feature flags that apply to the caller (their own, their active
-   * agency's and the global ones), one per flag, with a true value winning.
+   * agency's and the global ones), one per flag, with a true value winning. Any
+   * signed-in person, for themself.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

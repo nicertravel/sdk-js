@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { IdentityOnboardingStatusListResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,11 +18,12 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Onboarding status
+   * Get my onboarding status
    *
    * Returns the caller's onboarding status at the agency they act for, computed
    * on read: profile complete, documents uploaded, the current agreement signed
-   * and when, onboarding completed and the Join fee paid.
+   * and when, onboarding completed and the Join fee paid. Any signed-in person,
+   * for themself, at the agency the request acts for.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }
@@ -38,10 +40,11 @@ export function bind(transport: Transport): Client {
 
 export interface ListRequest {}
 
-export type ListResponse = void;
+export type ListResponse = IdentityOnboardingStatusListResponse;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/onboarding/status",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

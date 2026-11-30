@@ -12,4 +12,8 @@ export type {
   ListRequest,
   ListResponse,
 } from "./client.js";
-export type { CommunityDmCreateBody } from "./models.js";
+export type {
+  CommunityDm,
+  CommunityDmCreateBody,
+  CommunityDmListResponse,
+} from "./models.js";

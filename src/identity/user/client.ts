@@ -17,11 +17,20 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * User delete
+   * Close an account
+   *
+   * Closes a person's account everywhere: marks it deleted, removes their
+   * sign-in, frees their email and phone number, and publishes their removal
+   * from every agency they worked for, which leaves the travelers they served
+   * there for its admins to reassign. Answers the account as it was marked. A
+   * person may close their own account; an agency admin only the account of
+   * someone who belongs to the agency the request acts for and to no other;
+   * Nicer staff anyone's. Errors: 403 ERROR_UNAUTHORIZED for an account the
+   * caller may not close.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
   /**
-   * User by id get
+   * Get a person's profile
    *
    * Returns a person's profile by user id. Anyone, signed in or not, gets their
    * name, avatar, biography and Instagram, as a shared itinerary shows the
@@ -31,7 +40,7 @@ export interface Client {
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
-   * User get
+   * Get my account
    *
    * Returns the signed-in person's own account profile: names, contact, avatar,
    * biography, location, time zone, and the agency and role of their last
@@ -39,7 +48,16 @@ export interface Client {
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
-   * User update
+   * Update my account
+   *
+   * Changes the signed-in person's own account: givenName, familyName, email,
+   * biography, calendarUrl, instagram, location, zoneinfo and tourProgress;
+   * companyName, only as the agency the request acts for; and their
+   * bookingAccessEnabled and onboardingCompleted settings at that agency, which
+   * need it to be named (403 ERROR_DO_NOT_HAVE_PERMISSION otherwise). A new
+   * email is also the one they sign in with, in every agency. Any other field
+   * is refused. Answers the account as it now stands. Any signed-in person, for
+   * their own account only.
    */
   update(request?: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
 }

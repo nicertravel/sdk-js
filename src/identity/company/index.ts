@@ -17,6 +17,8 @@ export type {
   UpdateResponse,
 } from "./client.js";
 export type {
+  Company,
   IdentityCompanyCreateBody,
+  IdentityCompanyListResponse,
   IdentityCompanyUpdateBody,
 } from "./models.js";

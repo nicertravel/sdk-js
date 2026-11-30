@@ -23,7 +23,9 @@ export interface Client {
    * Restarts provisioning of a custom domain that failed (FAILED_DNS or
    * FAILED_CERT), or checks the DNS of one waiting for it (PENDING_DNS) right
    * away instead of at its next poll and answers with what it shows instead of
-   * the CNAME in `lastError`.
+   * the CNAME in `lastError`. Admins retry any of the agency's custom domains,
+   * a portal or Pay domain included; an advisor retries only their own page's,
+   * while the agency allows advisor pages.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

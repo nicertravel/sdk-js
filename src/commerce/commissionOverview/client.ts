@@ -30,12 +30,12 @@ export interface Client {
    * last 90 days, and its files in progress or failed. Amounts are integer
    * minor units, per currency; the receivables, the money received and the
    * production also come in the reporting currency (`reporting…` fields, US
-   * dollars, counted as Sion counts them: each booking at its rate frozen when
-   * it was paid, today's until then, and the commission of a paid one what it
-   * received). A hosted member's money is received and reconciled by its host:
-   * its own remittances count here, and its items' received amounts show what
-   * arrived through the host. Admins of the company, and Nicer staff for any
-   * company they name in `x-nicer-company` (each staff read is audited).
+   * dollars: each booking at its rate frozen when it was paid, today's until
+   * then, and the commission of a paid one what it received). A hosted member's
+   * money is received and reconciled by its host: its own remittances count
+   * here, and its items' received amounts show what arrived through the host.
+   * Admins of the company, and Nicer staff for any company they name in
+   * `x-nicer-company` (each staff read is audited).
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

@@ -24,24 +24,27 @@ export interface Client {
    * Remove the email sending domain
    *
    * Stops sending from the agency's own domain: its emails come from Nicer's
-   * domain again and the domain is removed from SES. Agency admins only.
+   * domain again and the domain is removed from the email service, so using it
+   * again means setting it and adding its DNS records anew. Answers status
+   * NONE. Agency admins only.
    */
   delete(request?: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
   /**
    * Get the email sending domain
    *
    * The agency's own email sending domain: the DKIM records to add at its DNS
-   * provider and whether SES has verified them. Checks SES again while the
-   * domain is pending. Agency admins only.
+   * provider and whether the email service has verified them. Asks the email
+   * service again while the domain is pending. Agency admins only.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
    * Set the email sending domain
    *
    * Starts sending the agency's emails from its own domain: registers the
-   * domain with SES under the agency's own tenant and returns the three DKIM
-   * records to add. Emails keep coming from Nicer's domain until they verify.
-   * Agency admins only.
+   * domain with the email service under a sender identity of the agency's own
+   * and returns the three DKIM records to add. Emails keep coming from Nicer's
+   * domain until they verify. A different domain replaces the current one; the
+   * same domain again changes nothing. Agency admins only.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
 }

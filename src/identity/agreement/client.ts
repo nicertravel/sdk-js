@@ -7,7 +7,11 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import type { IdentityAgreementCreateBody } from "./models.js";
+import type {
+  Agreement,
+  IdentityAgreementCreateBody,
+  IdentityAgreementListResponse,
+} from "./models.js";
 import { type Client as SignClient, bind as bindSign } from "./sign/client.js";
 import { type Client as UserClient, bind as bindUser } from "./user/client.js";
 
@@ -20,14 +24,21 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Agreement create
+   * Publish an advisor agreement
+   *
+   * Publishes a new version of the advisor agreement of the agency the request
+   * acts for, with the text sent: it is numbered after the existing versions,
+   * every earlier draft or published version is terminated, and every advisor
+   * must sign the new one. Answers the new version. Agency admins and Nicer
+   * staff only.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
-   * Agreement get
+   * List the published advisor agreements
    *
    * Returns the published advisor agreement of the agency the caller acts for,
-   * with its text and version.
+   * with its text and version; items is empty while the agency has none. Any
+   * signed-in member of the agency the request acts for may read it.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   readonly sign: SignClient;
@@ -55,21 +66,23 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = IdentityAgreementCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = Agreement;
 
 export interface ListRequest {}
 
-export type ListResponse = void;
+export type ListResponse = IdentityAgreementListResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/agreement",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/agreement",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

@@ -10,4 +10,7 @@ export type {
   CreateRequest,
   CreateResponse,
 } from "./client.js";
-export type { IdentityUsersResolveCreateBody } from "./models.js";
+export type {
+  IdentityUsersResolveCreateBody,
+  IdentityUsersResolveCreateResponse,
+} from "./models.js";

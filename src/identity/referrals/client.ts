@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
+import type { IdentityReferralsListResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,7 +18,14 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Referral list
+   * List a person's referrals
+   *
+   * Lists the people someone referred to the agency the request acts for: those
+   * they invited who joined (type User) and their invitations not accepted yet
+   * (type Invite), each with its date and name. Pages with limit and nextToken.
+   * Advisors and admins read their own; an admin also those of an active member
+   * of the agency, and Nicer staff anyone's. Errors: 400 ERROR_UNAUTHORIZED for
+   * someone else's referrals the caller may not read.
    */
   list(request: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }
@@ -36,10 +44,11 @@ export interface ListRequest {
   userId: string;
 }
 
-export type ListResponse = void;
+export type ListResponse = IdentityReferralsListResponse;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/{userId}/referrals",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

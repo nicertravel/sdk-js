@@ -25,7 +25,9 @@ export interface Client {
    *
    * Archives or restores a trip for the caller only. Archiving hides the trip
    * from their list and their inbox; everyone else on the trip keeps seeing it.
-   * Nothing is deleted.
+   * Nothing is deleted. Anyone who can see the trip may call it: the people on
+   * it, its advisor of record, the admins of the agency that owns it and Nicer
+   * staff.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { IdentityAgreementUserGetResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,7 +18,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Agreement user status
+   * Get a member's agreement signatures
    *
    * Lists every agreement version of the active agency with whether the given
    * user signed it, their acceptance and a short-lived link to the signed PDF.
@@ -40,10 +41,11 @@ export interface GetRequest {
   userId: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = IdentityAgreementUserGetResponse;
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/identity/agreement/user/{userId}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

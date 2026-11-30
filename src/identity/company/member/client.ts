@@ -39,7 +39,7 @@ export interface Client {
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
   /**
-   * Company member
+   * Get a member's settings
    *
    * Returns a person's membership in an agency with the onboarding flags the
    * portal reads: role, status, settings, documents, and whether they must

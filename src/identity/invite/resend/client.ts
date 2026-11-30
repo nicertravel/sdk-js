@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { IdentityInviteResendCreateResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,7 +18,15 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Invite resend
+   * Resend a staff invitation
+   *
+   * Sends a pending staff invitation of the agency the request acts for again,
+   * found by the email or the phoneNumber it went to, and gives it seven more
+   * days; at most four times. Agency admins only. Errors: 400
+   * ERROR_MALFORMED_BODY without an email or a phone number, 404
+   * ERROR_ITEM_NOT_FOUND without a pending staff invitation for it that the
+   * caller may resend, 403 ERROR_UNAUTHORIZED for a caller who is not an admin,
+   * 409 ERROR_INVITE_RESEND_LIMIT_EXCEEDED past the fourth time.
    */
   create(request?: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -34,10 +43,11 @@ export function bind(transport: Transport): Client {
 
 export interface CreateRequest {}
 
-export type CreateResponse = void;
+export type CreateResponse = IdentityInviteResendCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/invite/resend",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

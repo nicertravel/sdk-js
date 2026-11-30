@@ -21,7 +21,7 @@ export interface Client {
    * List booking-site hostnames
    *
    * Every agency hostname on the platform (booking sites, portals and Pay), for
-   * support.
+   * support, filtered by app and status when they are sent. Nicer staff only.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

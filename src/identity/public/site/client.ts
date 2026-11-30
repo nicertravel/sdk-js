@@ -23,7 +23,8 @@ export interface Client {
    * Resolves a live hostname to the app it opens (booking site, portal or Pay),
    * its agency, theme, addresses and, on a booking site, its advisor. With
    * `ref`, a booking site also returns that advisor's card when they are an
-   * active member of the site's agency.
+   * active member of the site's agency. Anyone may call it, without a token;
+   * the answer is cached at the edge.
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
 }

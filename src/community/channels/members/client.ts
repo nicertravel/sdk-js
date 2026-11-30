@@ -7,7 +7,11 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
-import type { CommunityChannelsMembersCreateBody } from "./models.js";
+import type {
+  CommunityChannelMembers,
+  CommunityChannelsMembersCreateBody,
+  CommunityChannelsMembersDeleteResponse,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -18,31 +22,39 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Add members to a channel
+   * Add people to a community channel
    *
-   * Adds the given users to the channel's member group and returns the full
-   * updated member list. The channel must belong to the caller's company. On
-   * private channels the caller must be an admin or an existing member; public
-   * channels accept any company user. Every user added must be an active member
-   * of that company, or nothing is added (400 ERROR_UNAUTHORIZED).
+   * Adds people of the agency, by userId (500 at most), to a channel of its
+   * community and answers the channel's whole member list. Anyone in the agency
+   * may add to a public channel; a private one takes one of its members or an
+   * admin. Adding someone already in it changes nothing. Errors: 400
+   * ERROR_UNAUTHORIZED for a caller who may not add to a private channel, for a
+   * channel of another agency, or for a userId who is not an active member of
+   * the agency, and then nobody is added; 400 ERROR_COMPANY_REQUIRED and 403
+   * ERROR_DO_NOT_HAVE_PERMISSION as on every community route.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
-   * Remove a member from a channel
+   * Remove someone from a community channel
    *
-   * Removes the given user from the channel's member group and emits a
-   * member-removed event. The channel must belong to the caller's company. On
-   * private channels the caller must be an admin or a member; on public
-   * channels an admin, or the user removing themselves.
+   * Removes one person (userId) from a channel of the agency's community and
+   * publishes app.CommunityChannelMember.removed. On a public channel only an
+   * admin removes someone else, and anyone may remove themselves; on a private
+   * channel any of its members or an admin may remove anyone. Errors: 400
+   * ERROR_UNAUTHORIZED for a caller who may not, or for a channel of another
+   * agency; 400 ERROR_COMPANY_REQUIRED and 403 ERROR_DO_NOT_HAVE_PERMISSION as
+   * on every community route.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
   /**
-   * List a channel's members
+   * List a community channel's members
    *
-   * Returns the member ids of the channel's the realtime service group. The
-   * channel must be one the caller may open: a channel of the company the
-   * request acts for, public or one the caller is in; any other id answers 404
-   * ERROR_ITEM_NOT_FOUND.
+   * Returns the userIds of everyone in one channel of the agency's community. A
+   * public channel answers to anyone in the agency, a private one only to its
+   * members. Errors: 404 ERROR_ITEM_NOT_FOUND for a channel there is not, a
+   * channel of another agency or a private channel the caller is not in; 400
+   * ERROR_COMPANY_REQUIRED and 403 ERROR_DO_NOT_HAVE_PERMISSION as on every
+   * community route.
    */
   list(request: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }
@@ -63,36 +75,39 @@ export type CreateRequest = {
   channelId: string;
 } & CommunityChannelsMembersCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = CommunityChannelMembers;
 
 export interface DeleteRequest {
   channelId: string;
   userId: string;
 }
 
-export type DeleteResponse = void;
+export type DeleteResponse = CommunityChannelsMembersDeleteResponse;
 
 export interface ListRequest {
   channelId: string;
 }
 
-export type ListResponse = void;
+export type ListResponse = CommunityChannelMembers;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/channels/{channelId}/members",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const DeleteOperation: Operation = {
   method: "DELETE",
   route: "/community/channels/{channelId}/members/{userId}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/community/channels/{channelId}/members",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

@@ -22,8 +22,8 @@ export interface Client {
    * Run a payout run action
    *
    * One action on a payout run. RETRY (finance staff) sends its failed payouts
-   * again: a Stripe transfer is looked up by the payout before a new one is
-   * made, so nothing is paid twice. CANCEL (agency admins and finance staff)
+   * again: the transfer already made for a payout is looked up before a new one
+   * is made, so nothing is paid twice. CANCEL (agency admins and finance staff)
    * drops pending or failed payouts once the run is not being sent (409
    * COMMISSION_PAYOUT_RUN_BUSY while it is), leaving their statements approved
    * for another run or for MARK_PAID on the statement. Returns the run.

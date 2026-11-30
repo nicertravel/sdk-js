@@ -31,8 +31,8 @@ export interface AgentMcpAuthorizationsGetResponse {
   isLocalRedirect: boolean;
   /**
    * Where the client receives its code, as a person reads it: the host of its
-   * redirect URI, such as claude.ai or 127.0.0.1. Redirect URIs are HTTPS or
-   * loopback HTTP only.
+   * redirect URI, such as an assistant's website or 127.0.0.1. Redirect URIs
+   * are HTTPS or loopback HTTP only.
    */
   redirectHost: string;
   /**

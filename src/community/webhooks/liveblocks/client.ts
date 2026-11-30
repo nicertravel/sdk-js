@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { CommunityWebhooksLiveblocksCreateResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,12 +18,13 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Receive the realtime service webhook events
+   * Receive the community's realtime events
    *
-   * Routes the realtime service events, covering thread and comment creation,
-   * notifications and room deletion, into community events. Not anonymous: the
-   * handler verifies the the realtime service webhook signature over the raw
-   * request body and rejects anything that fails.
+   * Receives the events of the realtime service behind the community (new
+   * threads and comments, notifications, deleted rooms) and publishes them as
+   * community events. Only that service calls it: the handler verifies its
+   * signature over the raw request body and refuses anything that fails, so it
+   * is not anonymous.
    */
   create(request?: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -39,10 +41,11 @@ export function bind(transport: Transport): Client {
 
 export interface CreateRequest {}
 
-export type CreateResponse = void;
+export type CreateResponse = CommunityWebhooksLiveblocksCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/webhooks/liveblocks",
+  response: null,
   errors: { "400": true, "401": true },
 };

@@ -22,7 +22,8 @@ export interface Client {
    *
    * Returns the public key the checkout seals card data to before calling the
    * tokenization routes, with the algorithm and key id the envelope must carry.
-   * Cacheable for an hour.
+   * Cacheable for an hour. Anyone may call it, without a token: the key is
+   * public.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

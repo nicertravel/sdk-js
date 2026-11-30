@@ -25,14 +25,14 @@ export interface Client {
    * Get commission settings
    *
    * The company's commission settings (the default payment term, paid
-   * tolerance, archive rules, payouts, whether the Sabre import records
-   * commission, whether its members may use commission tracking, version), its
-   * agency identifiers with payment instructions, the host relationships it is
-   * part of (memberships, from one day until another), its split plans with
-   * their rules and its current and future assignments (to itself, its advisors
-   * and its members), and the import and export presets it may use (built in
-   * and its own). A company that never wrote a commission answers the defaults.
-   * Admins and staff.
+   * tolerance, archive rules, payouts, whether the GDS reservation import
+   * records commission, whether its members may use commission tracking,
+   * version), its agency identifiers with payment instructions, the host
+   * relationships it is part of (memberships, from one day until another), its
+   * split plans with their rules and its current and future assignments (to
+   * itself, its advisors and its members), and the import and export presets it
+   * may use (built in and its own). A company that never wrote a commission
+   * answers the defaults. Admins and staff.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   readonly actions: ActionsClient;

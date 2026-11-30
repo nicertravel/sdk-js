@@ -33,14 +33,17 @@ export interface Client {
    *
    * The active agency's booking site: theme, switches, advisor-pages policy,
    * the link the caller shares, and the agency's hostnames, each with the app
-   * it opens (booking site, portal or Pay).
+   * it opens (booking site, portal or Pay). Advisors and admins of the agency:
+   * an admin sees every hostname and every advisor page, an advisor the
+   * agency's booking-site hostnames and their own page's.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
    * Update the booking site
    *
    * Updates the active agency's booking-site theme, advisor-pages policy, Nicer
-   * subdomain or on/off switch.
+   * subdomain or on/off switch, and answers the booking site as it now stands.
+   * branding replaces the whole theme. Agency admins and Nicer staff only.
    */
   update(request?: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
   readonly hosts: HostsClient;

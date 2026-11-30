@@ -10,6 +10,7 @@ export type {
 } from "./client.js";
 export type {
   AirportCode,
+  AuthScope,
   BaggageSize,
   BaggageWeight,
   BookingCommercialSnapshot,
@@ -24,6 +25,7 @@ export type {
   Destination,
   E164Phone,
   ErrorResponse,
+  FileDownloadLink,
   FlightAirportSnapshot,
   FlightBaggageCharge,
   FlightBaggageSnapshot,

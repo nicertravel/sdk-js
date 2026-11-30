@@ -19,11 +19,15 @@ export interface Client {
   /**
    * Suggest places for a chat message
    *
-   * Runs a read-only assistant turn over the selected message plus recent
-   * messages, the trip's destinations and its existing itinerary, and returns
-   * candidate itinerary segments, or null when nothing usable came back. The
-   * caller must be a participant and the trip must have an itinerary, returning
-   * 409 otherwise. Results are computed live and never cached.
+   * Suggests places to add to a trip's itinerary from one message of its chat
+   * (conversationId): the assistant reads that message and the ones before it,
+   * the trip's destinations and its itinerary, steered by ask when it is sent,
+   * runs one place search and answers up to three places the itinerary does not
+   * have yet, as activity segments, or null when none came back. Computed on
+   * every call and never stored. Only a participant of the chat may call it,
+   * for a chat of a trip that has an itinerary. Errors: 403 ERROR_UNAUTHORIZED
+   * for a caller who is not a participant or a chat without a trip; 409
+   * ERROR_INVALID_REQUEST for a trip without an itinerary.
    */
   list(request: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

@@ -3,6 +3,8 @@
 
 export type AirportCode = string;
 
+export type AuthScope = "advisor" | "traveler" | "admin" | "superadmin";
+
 /**
  * The most a bag may measure: the sum of its sides, each side, or both.
  */
@@ -121,6 +123,14 @@ export type E164Phone = string;
 export interface ErrorResponse {
   errorCode: string;
   errorMessage: string;
+}
+
+export interface FileDownloadLink {
+  /**
+   * The presigned link: anyone holding it can download the file until it
+   * expires, so open it right away and never store it.
+   */
+  url: string;
 }
 
 export interface FlightAirportSnapshot {

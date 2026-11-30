@@ -16,7 +16,9 @@ import {
   bind as bindMember,
 } from "./member/client.js";
 import type {
+  Company,
   IdentityCompanyCreateBody,
+  IdentityCompanyListResponse,
   IdentityCompanyUpdateBody,
 } from "./models.js";
 import {
@@ -37,11 +39,16 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Company create
+   * Create an agency
+   *
+   * Creates an agency, active, with the companyName and displayName sent and an
+   * optional starting config, makes the caller its first member, and publishes
+   * both. Answers the new agency. Nicer staff only. Errors: 400
+   * COMPANY_ALREADY_EXISTS for a companyName already taken.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
-   * Company get
+   * Get an agency
    *
    * Returns an agency's company record: display name, status and configuration
    * (locale, timezone, branding, booking-site switches, and for its admins and
@@ -50,7 +57,7 @@ export interface Client {
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
-   * Company list mine
+   * List my agencies
    *
    * Lists the agencies the caller is an active member of, each with their role
    * in it and its company record, and names the agency the request acts for.
@@ -59,7 +66,18 @@ export interface Client {
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
-   * Company update
+   * Update an agency
+   *
+   * Changes the agency's display name and its card: of config, only locale,
+   * timezone and the branding's logoUrl, faviconUrl and primaryColor are
+   * written, and those three are replaced by what is sent, so one left out is
+   * cleared. The rest of the theme, the booking-site switches and the email
+   * sending domain are kept: they change through their own routes. Only Nicer
+   * staff change status (active or suspended). Publishes the change and answers
+   * the agency as it now stands. Agency admins and Nicer staff, for the agency
+   * the request acts for only. Errors: 403 ERROR_DO_NOT_HAVE_PERMISSION for a
+   * status change by anyone but Nicer staff, 400 ERROR_ITEM_NOT_FOUND for
+   * another agency or one there is not.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
   readonly agreements: AgreementsClient;
@@ -99,40 +117,43 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = IdentityCompanyCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = Company;
 
 export interface GetRequest {
   companyName: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = Company;
 
 export interface ListRequest {}
 
-export type ListResponse = void;
+export type ListResponse = IdentityCompanyListResponse;
 
 export type UpdateRequest = {
   companyName: string;
 } & IdentityCompanyUpdateBody;
 
-export type UpdateResponse = void;
+export type UpdateResponse = Company;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/company",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/identity/company/{companyName}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/company",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -140,5 +161,6 @@ const UpdateOperation: Operation = {
   method: "PUT",
   route: "/identity/company/{companyName}",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

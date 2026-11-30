@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
+import type { FileDownloadLink } from "../../models.js";
 import type { AssetsCreateGetUrlCreateBody } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -18,13 +19,14 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Create get url
+   * Get a private file's download link
    *
    * Returns a presigned link, valid for an hour, to download one private file:
    * an itinerary file to a traveler on the trip, its advisor, an admin of its
    * agency or Nicer staff; the caller's own assistant attachment, uploaded ID
    * document or raw avatar; and to Nicer staff any assistant attachment, ID
-   * document, avatar, private asset or itinerary import output.
+   * document, avatar, private asset or itinerary import output. Errors: 403
+   * ERROR_UNAUTHORIZED for a file the caller may not download.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -41,11 +43,12 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = AssetsCreateGetUrlCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = FileDownloadLink;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/assets/create-get-url",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

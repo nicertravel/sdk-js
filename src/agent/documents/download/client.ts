@@ -7,10 +7,8 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
-import type {
-  AgentDocumentsDownloadCreateBody,
-  AgentDocumentsDownloadCreateResponse,
-} from "./models.js";
+import type { FileDownloadLink } from "../../../models.js";
+import type { AgentDocumentsDownloadCreateBody } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -21,11 +19,12 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Open a private assistant document
+   * Get an assistant document's download link
    *
-   * Returns a download URL, valid for five minutes, for a document the caller
-   * created with `POST /agent/documents`. A key that belongs to another person
-   * answers 403.
+   * Returns a download link, valid for five minutes, for a document the caller
+   * made with the assistant (`POST /agent/documents`), by its key. Any
+   * signed-in person may call it, for their own documents only. Errors: 403
+   * ERROR_UNAUTHORIZED for a key of another person's document.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -42,7 +41,7 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = AgentDocumentsDownloadCreateBody;
 
-export type CreateResponse = AgentDocumentsDownloadCreateResponse;
+export type CreateResponse = FileDownloadLink;
 
 const CreateOperation: Operation = {
   method: "POST",

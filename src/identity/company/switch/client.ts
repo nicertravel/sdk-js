@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { IdentityCompanySwitchCreateResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,12 +18,16 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Company switch
+   * Switch the active agency
    *
    * Makes an agency the one the caller acts for: checks they are an active
-   * member with portal access (Nicer staff enter any agency), writes it as
-   * their active company and role on their account and publishes the switch.
-   * The portal refreshes its token afterwards.
+   * member with portal access (Nicer staff enter any agency, a suspended one
+   * included), writes it as their active company and role on their account and
+   * publishes the switch. The portal refreshes its token afterwards. Any
+   * signed-in person, for themself. Errors: 400 COMPANY_NOT_AVAILABLE for an
+   * agency there is not or one that is suspended, 400 ERROR_UNAUTHORIZED for an
+   * agency the caller is not an active member of or whose portal is closed to
+   * them.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -41,10 +46,11 @@ export interface CreateRequest {
   companyName: string;
 }
 
-export type CreateResponse = void;
+export type CreateResponse = IdentityCompanySwitchCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/company/{companyName}/switch",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

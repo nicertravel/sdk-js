@@ -10,7 +10,4 @@ export type {
   CreateRequest,
   CreateResponse,
 } from "./client.js";
-export type {
-  AgentDocumentsDownloadCreateBody,
-  AgentDocumentsDownloadCreateResponse,
-} from "./models.js";
+export type { AgentDocumentsDownloadCreateBody } from "./models.js";

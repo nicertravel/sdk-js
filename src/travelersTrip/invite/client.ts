@@ -25,7 +25,9 @@ export interface Client {
    * name is enough. A person with a Nicer account joins the trip at once; a
    * person without one becomes a traveler of the agency on the trip in the CRM,
    * and joins the trip when they sign up, so a group can be assembled before
-   * everyone has an account. Returns the trip.
+   * everyone has an account. Returns the trip. Anyone who can see the trip may
+   * call it: the people on it, its advisor of record, the admins of the agency
+   * that owns it and Nicer staff.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

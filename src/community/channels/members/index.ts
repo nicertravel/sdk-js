@@ -14,4 +14,8 @@ export type {
   ListRequest,
   ListResponse,
 } from "./client.js";
-export type { CommunityChannelsMembersCreateBody } from "./models.js";
+export type {
+  CommunityChannelMembers,
+  CommunityChannelsMembersCreateBody,
+  CommunityChannelsMembersDeleteResponse,
+} from "./models.js";

@@ -20,14 +20,15 @@ export interface Client {
   /**
    * Search Nicer's knowledge
    *
-   * Searches what Nicer knows as a whole, rather than what it knows about this
-   * traveller: itineraries that advisors actually built and sent, community
+   * Searches what Nicer knows as a whole, rather than what it knows about one
+   * traveler: itineraries that advisors actually built and sent, community
    * threads where somebody answered a question, and Nicer's own product
-   * documentation. Ask it the way you would ask a colleague — "four nights in
-   * Cartagena with two children", "how do I send a proposal for approval" — and
-   * quote what comes back rather than inventing around it. Results are limited
-   * to the caller's own agencies plus what is public; there is no way to reach
-   * another agency's knowledge and no argument that widens it.
+   * documentation, narrowed to one kind of source when kind says so. Ask it in
+   * words, the way you would ask a colleague ("four nights in Cartagena with
+   * two children", "how do I send a proposal for approval"), and quote what
+   * comes back rather than inventing around it. Any signed-in person may call
+   * it, travelers included: results come only from the caller's own agencies
+   * and what is public, and no argument reaches another agency's knowledge.
    */
   list(request: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

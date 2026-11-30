@@ -25,31 +25,41 @@ export interface Client {
   /**
    * Create a promotion
    *
-   * Creates a promotion for the caller's company from a title, description,
-   * images, button label and optional price, tag and date window. Requires a
-   * company admin. Company, author and status are taken from the caller rather
-   * than the body.
+   * Creates a promotion for the agency the request acts for from a title,
+   * description, images and button label, with an optional price, tag and date
+   * window, and answers it with its promotionId. It is saved as a draft unless
+   * status says otherwise; the agency, its author and its last editor come from
+   * the caller, never from the body. Only the agency's admins may call it.
+   * Errors: 400 ERROR_COMPANY_REQUIRED for a request that names no agency.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
    * Delete a promotion
    *
-   * Deletes a promotion of the caller's company and returns the row as it was.
-   * Requires a company admin.
+   * Deletes one of the agency's promotions for good and answers it as it was.
+   * Only the agency's admins may call it. Errors: 400 ERROR_COMPANY_REQUIRED
+   * for a request that names no agency.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
   /**
    * List promotions
    *
-   * Returns the promotions of the caller's company. Available to any signed-in
-   * role, including travelers.
+   * Returns the promotions of the agency the request acts for, which its
+   * advisors see on the portal's Discover page. The agency's admins get every
+   * promotion, drafts and deactivated ones included; anyone else signed in to
+   * the agency, travelers included, gets only the published ones that have not
+   * ended. Errors: 400 ERROR_COMPANY_REQUIRED for a request that names no
+   * agency.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
    * Update a promotion
    *
-   * Patches any subset of a promotion's editable fields, leaving the rest
-   * untouched. Requires a company admin.
+   * Changes any of the editable fields of one of the agency's promotions,
+   * leaving the rest as they are, and answers the promotion as saved. Only the
+   * agency's admins may call it. Errors: 404 ERROR_ITEM_NOT_FOUND for a
+   * promotion the agency does not have; 400 ERROR_COMPANY_REQUIRED for a
+   * request that names no agency.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
 }

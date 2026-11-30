@@ -7,7 +7,11 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import type { CommunityDmCreateBody } from "./models.js";
+import type {
+  CommunityDm,
+  CommunityDmCreateBody,
+  CommunityDmListResponse,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -18,22 +22,29 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Get or create a direct-message room
+   * Open a community direct message
    *
-   * Returns the direct-message room for the caller plus the given participants,
-   * deduplicated and sorted, creating it when it does not exist. The room id is
-   * a hash of the participant set, so repeated calls with the same participants
-   * return the same room. At least one other participant is required, and every
-   * participant must be an active member of the company the request acts for
-   * (400 ERROR_UNAUTHORIZED otherwise).
+   * Answers the direct-message conversation between the caller and the people
+   * in userIds, creating it when it does not exist yet: the same people always
+   * get the same conversation, so calling again never makes a second one. Every
+   * participant must be an active member of the agency the request acts for.
+   * Any member of the agency may call it. Errors: 400 ERROR_BODY_VALIDATION for
+   * a conversation with nobody but the caller; 400 ERROR_UNAUTHORIZED for a
+   * participant who is not an active member of the agency; 400
+   * ERROR_COMPANY_REQUIRED and 403 ERROR_DO_NOT_HAVE_PERMISSION as on every
+   * community route.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
-   * List the caller's direct messages
+   * List community direct messages
    *
-   * Lists the company direct-message rooms the caller has access to, paginated
-   * by an opaque cursor. Rooms with fewer than two parsable participants are
-   * skipped.
+   * Lists the direct-message conversations the caller is in at the agency the
+   * request acts for, 30 a page unless limit says otherwise (100 at most); send
+   * the answer's nextCursor back as cursor for the next page, until it is
+   * absent. A conversation with fewer than two people is left out. Any member
+   * of the agency may call it. Errors: 400 ERROR_COMPANY_REQUIRED for a request
+   * that names no agency; 403 ERROR_DO_NOT_HAVE_PERMISSION for an agency the
+   * caller does not belong to.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }
@@ -51,19 +62,20 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = CommunityDmCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = CommunityDm;
 
 export interface ListRequest {
   cursor?: string;
   limit?: string;
 }
 
-export type ListResponse = void;
+export type ListResponse = CommunityDmListResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/dm",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -71,5 +83,6 @@ const ListOperation: Operation = {
   method: "GET",
   route: "/community/dm",
   query: { cursor: "cursor", limit: "limit" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

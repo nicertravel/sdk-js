@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { IdentityAgreementSignCreateResponse } from "../models.js";
 import type { IdentityAgreementSignCreateBody } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -18,11 +19,16 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Agreement sign
+   * Sign the advisor agreement
    *
    * Signs the agency's published agreement for the calling advisor: stores
    * their signature (their name as they typed it), their IP address and the
-   * signed PDF. An agreement is signed once.
+   * signed PDF. An agreement is signed once. Answers the signature without the
+   * IP address or where the PDF is stored. Advisors and admins of the agency
+   * the request acts for sign for themselves. Errors: 400 ERROR_ITEM_NOT_FOUND
+   * for an agreement the agency does not have, 400 AGREEMENT_NOT_PUBLISHED for
+   * a version that is not the published one, 400 AGREEMENT_ALREADY_ACCEPTED
+   * when the caller signed it already.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -39,11 +45,12 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = IdentityAgreementSignCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = IdentityAgreementSignCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/agreement/sign",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

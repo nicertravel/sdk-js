@@ -17,22 +17,26 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Internova get
+   * Get a preferred hotel
    *
-   * Returns one hotel of the Internova SELECT and CURATED program, as stored by
-   * the nightly catalog sync, with an absolute URL for each photo. Any
-   * signed-in caller may read it; 404 ERROR_ITEM_NOT_FOUND when no hotel has
-   * that id.
+   * Returns one hotel of the preferred hotel programs (program SELECT or
+   * CURATED), as the nightly catalog sync stores it, with an absolute URL for
+   * each photo. Any signed-in person may call it. Errors: 404
+   * ERROR_ITEM_NOT_FOUND when no hotel has that id.
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
-   * Internova list
+   * List preferred hotels
    *
-   * Lists the hotels of the Internova SELECT and CURATED program for the
-   * portal's Internova hotels page, filtered by the portal's encoded `where`
-   * tree, reduced to `fields` and paged by `limit` and the page number in
-   * `nextToken`, with the total count. Reads the whole catalog on every call.
-   * Any signed-in caller may read it.
+   * Lists the hotels of the preferred hotel programs (program SELECT or
+   * CURATED) as the nightly catalog sync stores them, filtered by the encoded
+   * `where` tree the portal sends, reduced to the attributes in `fields`
+   * (comma-separated), 10 a page unless `limit` says otherwise, with
+   * `nextToken` the page number counted from 0. The answer carries the page's
+   * items, `nextToken` and `prevToken` (null at either end), the total count
+   * (`countHotel`), the number of pages (`countPages`) and how many items it
+   * shows (`showing`). Reads the whole catalog on every call. Any signed-in
+   * person may call it.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

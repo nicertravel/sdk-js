@@ -17,7 +17,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Company users list
+   * List the agency's team
    *
    * Lists the active agency's staff (advisors and admins) with their membership
    * settings, and its pending staff invitations. Agency admins; Nicer staff may

@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
+import type { CruisesSsoUrlCreateResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,14 +18,13 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Create a the cruise booking tool SSO link
+   * Get a cruise booking sign-on link
    *
-   * Authenticates with the the cruise partner using the platform API key and
-   * returns a single sign-on URL for the the cruise booking tool program for
-   * the calling user. Requires an authenticated user. The request body is
-   * accepted but ignored: the program is fixed and `userId` is never read.
-   * Upstream failures surface as 500 `GTC_AUTHENTICATION_FAILED` or
-   * `GTC_SSO_URL_FAILED`.
+   * Signs in to the cruise booking partner with Nicer's own credentials and
+   * answers a single sign-on link that opens its booking tool as the caller.
+   * Any signed-in person may call it. The body is accepted but ignored: the
+   * program is fixed and userId is never read. When the partner fails, the
+   * answer is a 500 error.
    */
   create(request?: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -41,10 +41,11 @@ export function bind(transport: Transport): Client {
 
 export interface CreateRequest {}
 
-export type CreateResponse = void;
+export type CreateResponse = CruisesSsoUrlCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/cruises/sso-url",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

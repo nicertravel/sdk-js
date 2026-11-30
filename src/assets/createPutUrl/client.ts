@@ -17,11 +17,17 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Create put url
+   * Get a file upload form
    *
-   * Returns a presigned POST form to upload one file of the given asset type
-   * and media type, the object key it will have and, for a public type, its
-   * final URL. Itinerary types require a tripItineraryId the caller may edit.
+   * Returns a form to upload one file of the given asset type and media type
+   * straight to storage: the presigned POST (its url and the fields to send
+   * with the file, valid for an hour), the key the file will have and, for a
+   * public type, the URL it will be served at; the metadata sent comes back in
+   * the answer too. Itinerary types need a tripItineraryId the caller may edit.
+   * Any signed-in person may call it. Errors: 400 ERROR_ASSET_INVALID_TYPE for
+   * an asset type that cannot be uploaded this way; 400
+   * ERROR_ASSET_INVALID_MEDIA_TYPE for a media type the asset type does not
+   * take.
    */
   create(request?: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

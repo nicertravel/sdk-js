@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { CommunityChannelsArchiveCreateResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,13 +18,14 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Delete a channel's room and group
+   * Delete a community channel
    *
-   * Permanently deletes the channel's the realtime service room and member
-   * group and emits a channel-archived event. The caller must be an agency
-   * admin and the channel must belong to their company. Deletion errors are
-   * swallowed, so the call reports success even when the realtime service had
-   * already removed the room. Despite the name nothing is retained.
+   * Deletes one of the agency's channels for good, with its messages and its
+   * member list: nothing is archived, whatever the path says. Publishes
+   * app.CommunityChannel.archived and answers archived true. Only the agency's
+   * admins may call it. Errors: 400 ERROR_UNAUTHORIZED for a caller who is not
+   * an admin or a channel of another agency; 400 ERROR_COMPANY_REQUIRED and 403
+   * ERROR_DO_NOT_HAVE_PERMISSION as on every community route.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -42,10 +44,11 @@ export interface CreateRequest {
   channelId: string;
 }
 
-export type CreateResponse = void;
+export type CreateResponse = CommunityChannelsArchiveCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/channels/{channelId}/archive",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

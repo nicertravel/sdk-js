@@ -26,8 +26,10 @@ export interface Client {
    * Revokes one of the caller's MCP connections. Its access token and refresh
    * token stop working on their next request: the MCP server checks the token
    * on every request, so a client already connected is refused too, and must be
-   * approved again to reconnect. Another person's connection is a 404. A token
-   * minted from a connection gets 403 `ERROR_MCP_SESSION_REQUIRED`.
+   * approved again to reconnect. Any signed-in person may call it, for their
+   * own connections, with their own session: another person's connection is a
+   * 404, and a token minted from a connection gets 403
+   * `ERROR_MCP_SESSION_REQUIRED`.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
   /**
@@ -37,8 +39,9 @@ export interface Client {
    * newest first: the client's name and client id, the host it receives its
    * codes at (`redirectHost`), the server it opens (`surface`), the most it may
    * do (`access`), and when it was connected, last used and ends. Connections
-   * that have ended are left out. Never a token. A token minted from a
-   * connection gets 403 `ERROR_MCP_SESSION_REQUIRED`.
+   * that have ended are left out. Never a token. Any signed-in person may call
+   * it, for their own connections, with their own session: a token minted from
+   * a connection gets 403 `ERROR_MCP_SESSION_REQUIRED`.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

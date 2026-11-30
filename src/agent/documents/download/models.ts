@@ -4,7 +4,3 @@
 export interface AgentDocumentsDownloadCreateBody {
   key: string;
 }
-
-export interface AgentDocumentsDownloadCreateResponse {
-  url: string;
-}

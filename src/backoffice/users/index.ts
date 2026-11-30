@@ -11,7 +11,6 @@ export type {
   ListResponse,
 } from "./client.js";
 export type {
-  AuthScope,
   BackofficeUser,
   BackofficeUserList,
 } from "./models.js";

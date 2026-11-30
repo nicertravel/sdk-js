@@ -7,7 +7,10 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
-import type { AgentRephraseCreateBody } from "./models.js";
+import type {
+  AgentRephraseCreateBody,
+  AgentRephraseCreateResponse,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -20,9 +23,10 @@ export interface Client {
   /**
    * Rewrite a description with AI
    *
-   * Sends the given text to the model with a fixed instruction to rewrite it
-   * more engagingly and professionally, and returns only the rewritten text.
-   * Nothing is persisted.
+   * Rewrites the text sent (16,000 characters at most), such as an itinerary
+   * segment's description, to read more engaging and professional, with one
+   * model call and a fixed instruction, and answers only the rewritten text.
+   * Nothing is stored. Any signed-in person may call it.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -39,11 +43,12 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = AgentRephraseCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = AgentRephraseCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/agent/rephrase",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

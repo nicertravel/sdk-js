@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { CommunityChannelsJoinCreateResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,12 +18,15 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Join a public channel
+   * Join a community channel
    *
-   * Adds the caller to the channel's member group. Fails for private channels,
-   * which are invite-only, and for channels outside the caller's company.
-   * Joining a channel the caller is already in is a no-op that still reports
-   * success.
+   * Adds the caller to a public channel of the agency's community; joining a
+   * channel they are already in changes nothing and still answers joined true.
+   * A private channel cannot be joined: one of its members or an admin adds
+   * people with POST /community/channels/{channelId}/members. Any member of the
+   * agency may call it. Errors: 400 ERROR_UNAUTHORIZED for a private channel or
+   * a channel of another agency; 400 ERROR_COMPANY_REQUIRED and 403
+   * ERROR_DO_NOT_HAVE_PERMISSION as on every community route.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -41,10 +45,11 @@ export interface CreateRequest {
   channelId: string;
 }
 
-export type CreateResponse = void;
+export type CreateResponse = CommunityChannelsJoinCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/channels/{channelId}/join",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

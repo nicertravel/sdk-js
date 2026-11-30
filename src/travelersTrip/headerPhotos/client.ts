@@ -20,12 +20,13 @@ export interface Client {
   /**
    * Refresh a trip's header photos
    *
-   * Gives each destination a header photo it can show: one without a photo,
-   * with an expiring Google photo, with the old picker's 500 px thumbnail or
-   * with a photo the media CDN can no longer serve gets a landscape hero picked
-   * for the place. An advisor's own upload is kept while it loads. Anyone who
-   * can see the trip may ask; nothing they send is stored, and the trip comes
-   * back as it is now.
+   * Gives each destination of the trip a header photo it can show: a
+   * destination without a photo, with a place photo that expires, with the old
+   * picker's 500 px thumbnail or with a photo the media CDN can no longer serve
+   * gets a landscape photo picked for the place, saved on the trip. An
+   * advisor's own upload is kept while it loads. Anyone who can see the trip
+   * may call it; nothing they send is stored, and the answer is the trip as it
+   * is now.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

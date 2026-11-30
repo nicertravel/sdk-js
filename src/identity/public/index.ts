@@ -8,3 +8,4 @@ export type {
   Client,
   ClientOptions,
 } from "./client.js";
+export type { PublicCompany } from "./models.js";

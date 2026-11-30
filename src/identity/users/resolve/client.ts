@@ -7,7 +7,10 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
-import type { IdentityUsersResolveCreateBody } from "./models.js";
+import type {
+  IdentityUsersResolveCreateBody,
+  IdentityUsersResolveCreateResponse,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -18,7 +21,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Users resolve
+   * Get the names of users
    *
    * Returns the names and avatars of up to 200 users by id, with the agency's
    * AI assistant user first when its id is among them. Only the caller and the
@@ -40,11 +43,12 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = IdentityUsersResolveCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = IdentityUsersResolveCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/identity/users/resolve",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

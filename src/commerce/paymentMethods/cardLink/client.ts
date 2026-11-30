@@ -22,8 +22,12 @@ export interface Client {
    *
    * Reads a live card authorization link before the card page shows consent:
    * the exact statement the person accepts, when the link expires, and what
-   * completing it grants. The link's capability travels as `Authorization:
-   * PaymentLink <token>` or `X-Payment-Link-Token`, as on the completing route.
+   * completing it grants. Whoever holds the link may read it: its capability
+   * travels as `Authorization: PaymentLink <token>` or `X-Payment-Link-Token`,
+   * as on the completing route, and a signed-in caller changes nothing. Errors:
+   * 401 ERROR_AUTHENTICATION_REQUIRED without a capability; 404
+   * COMMERCE_PAYMENT_METHOD_LINK_NOT_FOUND for a link that is missing, expired
+   * or revoked, or whose advisor is no longer an active advisor of the agency.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

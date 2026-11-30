@@ -19,13 +19,26 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Submit checkout or confirm payment
+   * Submit, confirm or renew a checkout
    *
-   * Submits checkout, confirms a payment, or renews expired payment access. A
-   * held flight is verified with the provider before renewal and keeps the same
-   * order, PNR and payment deadline. Expired unrevoked capabilities may only
-   * read or renew within the existing 24-hour recovery window. No order
-   * management actions are accepted.
+   * The pay page's checkout actions on one order. The caller is whoever holds
+   * the order's payment link (its token as `Authorization: PaymentLink <token>`
+   * or `X-Payment-Link-Token`), a checkout session made from that link, or a
+   * signed-in person with access to the order; a link that expired without
+   * being revoked may still renew, within 24 hours of its end. SUBMIT_CHECKOUT
+   * commits the travelers and the accepted terms, and starts a flight's hold or
+   * a booking that needs no payment. CONFIRM_NICER_PAYMENT reports that a
+   * payment attempt of the order finished: an authorized or succeeded one sends
+   * the order on to be booked. Neither charges a card: `POST
+   * /commerce/orders/{orderId}/payments` does. RENEW_CHECKOUT renews expired
+   * payment access: an unpaid checkout is priced again into a successor order,
+   * and a held flight is verified with the provider and keeps the same order,
+   * reservation and payment deadline. EXCHANGE_CHECKOUT_SESSION trades the
+   * one-time code of a link its creator made for themselves for a checkout
+   * session in that person's name. Order management (payment links,
+   * cancellation) is not accepted here: it is `POST
+   * /commerce/orders/{orderId}/actions`. Requires an Idempotency-Key; at most
+   * 30 calls a minute from one address.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

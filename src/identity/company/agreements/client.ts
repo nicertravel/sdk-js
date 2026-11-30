@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { IdentityCompanyAgreementsListResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,7 +18,7 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Company agreement list
+   * List agreement signatures
    *
    * Lists the agreement acceptances of an agency, each with the signer's name
    * and email and a short-lived link to the signed PDF. Agency admins for their
@@ -40,10 +41,11 @@ export interface ListRequest {
   companyName: string;
 }
 
-export type ListResponse = void;
+export type ListResponse = IdentityCompanyAgreementsListResponse;
 
 const ListOperation: Operation = {
   method: "GET",
   route: "/identity/company/{companyName}/agreements",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

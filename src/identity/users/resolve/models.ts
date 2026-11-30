@@ -4,3 +4,7 @@
 export interface IdentityUsersResolveCreateBody {
   userIds: string[];
 }
+
+export interface IdentityUsersResolveCreateResponse {
+  users: { avatar?: string; familyName: string; fullName: string | null; givenName: string; userId: string }[];
+}

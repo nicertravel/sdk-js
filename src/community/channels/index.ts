@@ -17,6 +17,9 @@ export type {
   UpdateResponse,
 } from "./client.js";
 export type {
+  CommunityChannel,
+  CommunityChannelPage,
   CommunityChannelsCreateBody,
+  CommunityChannelsGetResponse,
   CommunityChannelsUpdateBody,
 } from "./models.js";

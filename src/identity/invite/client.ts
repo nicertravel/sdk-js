@@ -21,11 +21,23 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Invite create
+   * Invite a person to the agency's staff
+   *
+   * Invites a person to the staff of the agency the request acts for, as an
+   * advisor or an admin (role), by email, phoneNumber, givenName and
+   * familyName, and sends them the invitation unless sendMessage is false. A
+   * person who already has a staff account joins the agency at once instead,
+   * with the role sent, and the answer is that membership with alreadyMember
+   * true; otherwise the answer is the pending invitation. Travelers are invited
+   * from the CRM (POST /crm/travelers/{travelerId}/invitation), and a contact
+   * that belongs to a traveler's account is refused with 409
+   * ERROR_USER_IS_TRAVELER unless that account was opened from a staff
+   * invitation. Agency admins only; only Nicer staff name another agency with
+   * companyName.
    */
   create(request?: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
-   * Invite delete
+   * Cancel a staff invitation
    *
    * Cancels a pending staff invitation of the acting agency and frees its email
    * and phone lookup rows when nothing else uses them. An admin cancels any of

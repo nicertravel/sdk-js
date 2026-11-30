@@ -21,7 +21,15 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Users list
+   * List the agency's people
+   *
+   * Lists people of the agency the request acts for, a page at a time with
+   * limit and nextToken; hasMore says whether another page follows. An admin
+   * gets the agency's users, each with their membership settings there, and its
+   * pending invitations in items; an advisor gets the accounts of the travelers
+   * they serve at the agency. For an admin, the where and fields query
+   * parameters narrow the rows and the fields each one carries. Advisors and
+   * admins only. Errors: 400 ERROR_UNAUTHORIZED for any other caller.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   readonly resolve: ResolveClient;

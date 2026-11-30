@@ -29,14 +29,18 @@ export interface Client {
    * to an advisor's site when the agency allows advisor pages. A custom domain
    * may instead open the agency's portal or Pay (`app`), which only its admins
    * add. A custom domain starts in PENDING_DNS with the CNAME target to create.
+   * Admins add any hostname for the agency; an advisor adds one only for their
+   * own page, while the agency allows advisor pages.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
    * Remove a booking-site hostname
    *
    * Removes a hostname. A Nicer subdomain becomes an alias (handles are never
-   * released); a custom domain moves to REMOVING while its CloudFront tenant
-   * and certificate are deleted.
+   * released); a custom domain moves to REMOVING while its certificate and
+   * delivery setup are deleted. Admins remove any of the agency's hostnames, a
+   * portal or Pay domain included; an advisor removes only their own page's,
+   * while the agency allows advisor pages.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
   readonly retry: RetryClient;

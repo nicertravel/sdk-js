@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../_/index.js";
+import type { CommunityAuthCreateResponse } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -17,15 +18,15 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Issue a the realtime service session token
+   * Open a realtime community session
    *
-   * Identifies the caller to the realtime service with their company
-   * organization and channel group memberships, always including the
-   * company-wide group, and returns the raw the realtime service identify
-   * response. Requires a signed-in user who is an active member of the company
-   * the request acts for (403 ERROR_DO_NOT_HAVE_PERMISSION otherwise), and
-   * carries that company's groups only; the client forwards the returned body
-   * verbatim to the the realtime service client.
+   * Opens a session with the realtime service behind the community for the
+   * caller: it names them, the agency the request acts for and the channels
+   * they are in, always with the agency-wide group, and answers the service's
+   * own reply, which holds a session token the portal's realtime client uses as
+   * it is. The session carries that agency's channels only. Any member of the
+   * agency may call it. Errors: 400 ERROR_COMPANY_REQUIRED and 403
+   * ERROR_DO_NOT_HAVE_PERMISSION as on every community route.
    */
   create(request?: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -42,10 +43,11 @@ export function bind(transport: Transport): Client {
 
 export interface CreateRequest {}
 
-export type CreateResponse = void;
+export type CreateResponse = CommunityAuthCreateResponse;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/auth",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

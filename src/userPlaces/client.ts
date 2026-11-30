@@ -18,26 +18,33 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Delete a saved place
+   * Delete a gallery photo
    *
-   * Deletes one saved place and returns the row as it was.
+   * Deletes one of the caller's own gallery photos for good, with its image,
+   * and answers the place as it was. Only the photo's owner may call it: the
+   * place is looked up under the caller.
    */
   delete(request: DeleteRequest, options?: RequestOptions): Promise<DeleteResponse>;
   /**
-   * List a user's saved places
+   * List a person's travel gallery
    *
-   * Returns the places a user has saved, either grouped into albums by country,
-   * with the cities and the last visit date of each, or as a flat paginated
-   * list with a total count. Only the owner gets where each photo was taken
-   * exactly (latitude, longitude, street address and postal code); anyone else
-   * gets the city, state and country.
+   * Lists the places of a person's travel gallery (userId): each photo they
+   * uploaded with where it was taken. With format byCountry the answer is one
+   * album per country, each with its cities, its last visit date and a
+   * representative location; otherwise it is one list with a total count. Any
+   * signed-in person may read anyone's gallery by userId: only its owner gets
+   * where each photo was taken exactly (latitude, longitude, street address and
+   * postal code), anyone else gets the city, state and country.
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
-   * Update a saved place
+   * Update a gallery photo's place
    *
-   * Patches the editable fields of a saved place, such as its city and country,
-   * and returns the stored row.
+   * Corrects where one of the caller's own gallery photos was taken (city,
+   * state, country, country code, street address, postal code, latitude and
+   * longitude) or its description, and answers the place as stored. A changed
+   * country is looked up again for the photo's album. Only the photo's owner
+   * may call it: the place is looked up under the caller.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
 }

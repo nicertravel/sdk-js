@@ -7,6 +7,7 @@ import {
   type RequestOptions,
   Transport,
 } from "../../../_/index.js";
+import type { FileDownloadLink } from "../../../models.js";
 import type { AssetsPublicCreateGetUrlCreateBody } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
@@ -18,13 +19,14 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Public get url
+   * Get a shared itinerary file's download link
    *
    * Returns a presigned link, valid for five minutes, to download a file
    * attached to an itinerary the caller may see: anyone with the shared
    * itinerary while it is visible, its participants and advisor when it is
    * hidden. The file must be listed on the itinerary; intake files and other
-   * keys stay private.
+   * keys stay private. Anyone may call it, with or without a token. Errors: 403
+   * ERROR_UNAUTHORIZED for a file the caller may not download.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
@@ -41,11 +43,12 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = AssetsPublicCreateGetUrlCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = FileDownloadLink;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/assets/public/create-get-url",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };

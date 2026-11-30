@@ -10,3 +10,4 @@ export type {
   CreateRequest,
   CreateResponse,
 } from "./client.js";
+export type { CommunityChannelsJoinCreateResponse } from "./models.js";

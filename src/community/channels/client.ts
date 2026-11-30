@@ -25,7 +25,10 @@ import {
   bind as bindMembers,
 } from "./members/client.js";
 import type {
+  CommunityChannel,
+  CommunityChannelPage,
   CommunityChannelsCreateBody,
+  CommunityChannelsGetResponse,
   CommunityChannelsUpdateBody,
 } from "./models.js";
 
@@ -38,44 +41,58 @@ export interface ClientOptions extends BaseClientOptions {
 
 export interface Client {
   /**
-   * Create a company channel
+   * Create a community channel
    *
-   * Creates a the realtime service group and room for a new channel, seeded
-   * with the creator plus any `initialMemberIds`, and with every non-deleted
-   * company user when `autoJoin` is set on a public channel. Emits a
-   * channel-created event. The caller must be an agency admin. Every
-   * `initialMemberIds` entry must be an active member of the company (400
-   * ERROR_UNAUTHORIZED otherwise), and auto-join seeds active members only.
-   * Returns the channel including its member count.
+   * Creates a channel in the agency's community and answers it with its
+   * memberCount. The creator is always a member; initialMemberIds adds people
+   * by userId, and autoJoin on a public channel adds everyone active in the
+   * agency. private makes it invite-only; writePolicy creator-only lets only
+   * the creator and the writers added later with PUT
+   * /community/channels/{channelId} post. Publishes
+   * app.CommunityChannel.created. Only the agency's admins may call it. Errors:
+   * 400 ERROR_UNAUTHORIZED for a caller who is not an admin, or for an
+   * initialMemberIds entry who is not an active member of the agency; 400
+   * ERROR_COMPANY_REQUIRED and 403 ERROR_DO_NOT_HAVE_PERMISSION as on every
+   * community route.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
-   * Get a channel with members and writers
+   * Get a community channel
    *
-   * Returns the channel, its member list and its writers, meaning the creator
-   * plus users granted explicit write access. Returns 404 when the room or
-   * group is missing. The channel must belong to the caller's company and the
-   * caller must be a member unless the channel is public.
+   * Returns one channel of the agency's community with its memberCount, the
+   * userIds of its members, and its writers: its creator (isCreator) and anyone
+   * granted posting on a creator-only channel. A public channel answers to
+   * anyone in the agency, a private one only to its members. Errors: 404
+   * ERROR_ITEM_NOT_FOUND for a channel there is not; 400 ERROR_UNAUTHORIZED for
+   * a channel of another agency or a private channel the caller is not in; 400
+   * ERROR_COMPANY_REQUIRED and 403 ERROR_DO_NOT_HAVE_PERMISSION as on every
+   * community route.
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
-   * List the caller's channels
+   * List community channels
    *
-   * Lists the company channels the caller can see: public ones through the
-   * company-wide group, and private ones they belong to, paginated by an opaque
-   * cursor. Channels returned here do not carry a member count.
+   * Lists the channels of the agency's community that the caller can see: every
+   * public channel and the private ones they belong to, 30 a page unless limit
+   * says otherwise (100 at most); send the answer's nextCursor back as cursor
+   * for the next page, until it is absent. Channels here carry no memberCount.
+   * Any member of the agency the request acts for may call it: the
+   * x-nicer-company header names it, or the caller's only agency. Errors: 400
+   * ERROR_COMPANY_REQUIRED for a request that names no agency; 403
+   * ERROR_DO_NOT_HAVE_PERMISSION for an agency the caller does not belong to.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
-   * Update a channel's name or writers
+   * Update a community channel
    *
-   * Patches the channel's name and description and/or its explicit writer list.
-   * Name and description changes require the creator or an admin. Writer
-   * changes additionally require the channel to use the creator-only write
-   * policy and are rejected otherwise, and the creator cannot be removed; every
-   * writer added must be an active member of the company (400
-   * ERROR_UNAUTHORIZED otherwise). Returns the updated channel without a member
-   * count.
+   * Changes a channel's name or description, or, on a creator-only channel, who
+   * may post (writersToAdd and writersToRemove, by userId), and answers the
+   * channel without a memberCount. Only the channel's creator or the agency's
+   * admins may call it. Errors: 400 ERROR_UNAUTHORIZED for any other caller,
+   * for writer changes on a channel where all members post, for removing the
+   * creator from the writers, for a writer who is not an active member of the
+   * agency, or for a channel of another agency; 400 ERROR_COMPANY_REQUIRED and
+   * 403 ERROR_DO_NOT_HAVE_PERMISSION as on every community route.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
   readonly archive: ArchiveClient;
@@ -120,37 +137,39 @@ export function bind(transport: Transport): Client {
 
 export type CreateRequest = CommunityChannelsCreateBody;
 
-export type CreateResponse = void;
+export type CreateResponse = CommunityChannel;
 
 export interface GetRequest {
   channelId: string;
 }
 
-export type GetResponse = void;
+export type GetResponse = CommunityChannelsGetResponse;
 
 export interface ListRequest {
   cursor?: string;
   limit?: string;
 }
 
-export type ListResponse = void;
+export type ListResponse = CommunityChannelPage;
 
 export type UpdateRequest = {
   channelId: string;
 } & CommunityChannelsUpdateBody;
 
-export type UpdateResponse = void;
+export type UpdateResponse = CommunityChannel;
 
 const CreateOperation: Operation = {
   method: "POST",
   route: "/community/channels",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
 const GetOperation: Operation = {
   method: "GET",
   route: "/community/channels/{channelId}",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -158,6 +177,7 @@ const ListOperation: Operation = {
   method: "GET",
   route: "/community/channels",
   query: { cursor: "cursor", limit: "limit" },
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 
@@ -165,5 +185,6 @@ const UpdateOperation: Operation = {
   method: "PUT",
   route: "/community/channels/{channelId}",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
