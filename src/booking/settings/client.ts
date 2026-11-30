@@ -59,7 +59,7 @@ export function bind(transport: Transport): Client {
 
 export interface ListRequest {
   providerKey?: ProviderKey;
-  resource: "SABRE_ADVISORS";
+  resource: "PROVIDERS" | "SABRE_ADVISORS";
   providerConfigId?: string;
 }
 
