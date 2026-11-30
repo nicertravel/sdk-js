@@ -66,6 +66,7 @@ import {
   type ExternalBookingCreateBody,
   type ExternalBookingUpdateBody,
   type ExternalPaymentRecordBody,
+  type ExternalPaymentRecordResponse as ExternalPaymentRecordResponse$,
   type Favorite,
   type FavoriteKind,
   type FlightDetailsResponse,
@@ -79,6 +80,7 @@ import {
   type GetTravelersTripResponse as GetTravelersTripResponse$,
   type GetTripItineraryAgentViewResponse as GetTripItineraryAgentViewResponse$,
   type HotelDiscoveryResponse,
+  type ImportRowStatus,
   type ListFavoritesResponse as ListFavoritesResponse$,
   type ListTravelersTripResponse as ListTravelersTripResponse$,
   type OrderActionRunBody,
@@ -98,6 +100,7 @@ import {
   type PayeesListResponse as PayeesListResponse$,
   type PaymentMethodActionRunBody,
   type PaymentMethodCardLinkCompleteResponse,
+  type PeriodComparison,
   type PlaceDetails,
   type PlacesResponse,
   type QuoteOutcomeResponse,
@@ -131,6 +134,7 @@ import {
   type SupplierActionRunBody,
   type SupplierCreateBody,
   type SupplierDetail,
+  type SupplierKind,
   type SuppliersSearchResponse as SuppliersSearchResponse$,
   type ToggleArchiveBody,
   type ToggleArchiveResponse as ToggleArchiveResponse$,
@@ -1408,7 +1412,7 @@ export interface CommissionImportGetRequest {
   importId: string;
   cursor?: string;
   limit?: number;
-  status?: "VALID" | "INVALID" | "DUPLICATE" | "COMMITTED" | "SKIPPED";
+  status?: ImportRowStatus;
 }
 
 export type CommissionImportGetResponse = CommissionImportGetResponse$;
@@ -1453,7 +1457,7 @@ export interface CommissionReportGetRequest {
   basis?: "TRAVEL_END" | "BOOKED" | "TRAVEL_START";
   category?: string;
   city?: string;
-  compare?: "PREVIOUS_PERIOD" | "SAME_PERIOD_LAST_YEAR" | "NONE";
+  compare?: PeriodComparison;
   countryCode?: string;
   currency?: CurrencyCode;
   cursor?: string;
@@ -1717,7 +1721,7 @@ export type ExternalBookingUpdateResponse = ExternalBooking;
 
 export type ExternalPaymentRecordRequest = ExternalPaymentRecordBody;
 
-export type ExternalPaymentRecordResponse = void;
+export type ExternalPaymentRecordResponse = ExternalPaymentRecordResponse$;
 
 export interface GetBookingSelectionRequest {
   selectionId: string;
@@ -2105,7 +2109,7 @@ export interface SupplierGetRequest {
 export type SupplierGetResponse = SupplierDetail;
 
 export interface SuppliersSearchRequest {
-  kind?: "PROPERTY" | "CRUISE_LINE" | "TOUR_OPERATOR" | "DMC" | "AIRLINE" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "OTHER";
+  kind?: SupplierKind;
   limit?: number;
   q: string;
 }
@@ -2416,6 +2420,7 @@ const ExternalPaymentRecordOperation: Operation = {
   method: "POST",
   route: "/commerce/external-payments",
   body: "flat",
+  response: null,
   errors: { "400": true, "401": true, "403": true },
 };
 

@@ -30,6 +30,8 @@ export interface AddOfferResponse {
   title: string | null;
 }
 
+export type AgingBucket = "NOT_TRAVELED" | "0_30" | "31_60" | "61_90" | "91_180" | "180_PLUS";
+
 /**
  * How the traveler likes to fly: cabin, seat, meal code, preferred airlines and
  * airports.
@@ -74,6 +76,8 @@ export interface Attachment {
   url?: string;
 }
 
+export type AttachmentContentType = "application/pdf" | "image/jpeg" | "image/png" | "message/rfc822" | "text/csv" | "text/plain" | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
 /**
  * The most a bag may measure: the sum of its sides, each side, or both.
  */
@@ -103,6 +107,8 @@ export interface BookingCommercialSnapshot {
   expectedTravelerReward: { amountMinor: number; basis: string | null; currency: CurrencyCode; rateBps: number | null } | null;
   policyVersion: string;
 }
+
+export type BookingImportField = "bookedOn" | "category" | "clientName" | "commission" | "confirmationNumber" | "currency" | "dueOn" | "externalReference" | "gross" | "identifierNumber" | "kind" | "note" | "paymentTermDays" | "providerLocator" | "quantity" | "rate" | "supplierName" | "tags" | "travelEnd" | "travelStart" | "advisorEmail";
 
 export interface BookingImportMapping {
   columns: { [key: string]: string };
@@ -330,6 +336,10 @@ export interface CommissionAttachment {
   uploadedByUserId: string;
 }
 
+export type CommissionCategory = "HOTEL" | "CRUISE" | "TOUR" | "DMC" | "FLIGHT" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "CONCIERGE" | "FEE" | "OTHER";
+
+export type CommissionChannel = "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER";
+
 export interface CommissionExport {
   columns: ExportColumn[];
   companyName: string;
@@ -341,24 +351,28 @@ export interface CommissionExport {
   fileName: string;
   filter: { [key: string]: unknown };
   finishedAt: string | null;
-  format: "CSV" | "XLSX" | "PDF";
+  format: ExportFormat;
   groupBy: ExportColumn | null;
   presetId: string | null;
   requestedByUserId: string;
   rowCount: number | null;
   sizeBytes: number | null;
   startedAt: string | null;
-  status: "QUEUED" | "RUNNING" | "READY" | "FAILED" | "EXPIRED";
-  subject: "COMMISSION_ITEMS" | "PAYMENTS" | "REMITTANCES" | "STATEMENTS" | "SUPPLIERS" | "PAYEES" | "PAYOUTS" | "COMMISSION_INVOICES" | "EARNINGS" | "AGENCY";
+  status: CommissionExportStatus;
+  subject: ExportSubject;
   totalsOnly: boolean;
 }
 
-export type CommissionExportCreateBody = { columns?: ExportColumn[]; fileName?: string; filter?: CommissionFilter; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "COMMISSION_ITEMS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { channel?: string; from?: string; remittanceId?: string; to?: string }; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "PAYMENTS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { batchId?: string; channel?: string; from?: string; q?: string; state?: string; to?: string; unallocated?: "true" | "false" }; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "REMITTANCES"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { currency?: CurrencyCode; from?: string; payeeId?: string; payeeKind?: "ADVISOR" | "COMPANY"; status?: string; to?: string }; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "STATEMENTS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { kind?: string; q?: string }; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "SUPPLIERS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { [key: string]: unknown }; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "PAYEES"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { [key: string]: unknown }; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "PAYOUTS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { [key: string]: unknown }; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "COMMISSION_INVOICES"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { [key: string]: unknown }; format?: "CSV" | "XLSX" | "PDF"; groupBy?: ExportColumn | null; presetId?: string; subject: "EARNINGS"; totalsOnly?: boolean } | { subject: "AGENCY" };
+export type CommissionExportCreateBody = { columns?: ExportColumn[]; fileName?: string; filter?: CommissionFilter; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "COMMISSION_ITEMS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { channel?: string; from?: string; remittanceId?: string; to?: string }; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "PAYMENTS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { batchId?: string; channel?: string; from?: string; q?: string; state?: string; to?: string; unallocated?: "true" | "false" }; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "REMITTANCES"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { currency?: CurrencyCode; from?: string; payeeId?: string; payeeKind?: "ADVISOR" | "COMPANY"; status?: string; to?: string }; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "STATEMENTS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { kind?: string; q?: string }; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "SUPPLIERS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { [key: string]: unknown }; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "PAYEES"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { [key: string]: unknown }; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "PAYOUTS"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { [key: string]: unknown }; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "COMMISSION_INVOICES"; totalsOnly?: boolean } | { columns?: ExportColumn[]; fileName?: string; filter?: { [key: string]: unknown }; format?: ExportFormat; groupBy?: ExportColumn | null; presetId?: string; subject: "EARNINGS"; totalsOnly?: boolean } | { subject: "AGENCY" };
+
+export type CommissionExportStatus = "QUEUED" | "RUNNING" | "READY" | "FAILED" | "EXPIRED";
 
 export interface CommissionExportsListResponse {
   items: CommissionExport[];
   nextCursor: string | null;
 }
+
+export type CommissionFileStatus = "AWAITING_UPLOAD" | "UPLOADED" | "PARSING" | "READY" | "COMMITTING" | "COMMITTED" | "UNDONE" | "DISCARDED" | "FAILED";
 
 export interface CommissionFilter {
   advisorUserId?: string;
@@ -403,7 +417,7 @@ export interface CommissionImport {
   presetId: string | null;
   sizeBytes: number;
   source: "FILE_IMPORT";
-  status: "AWAITING_UPLOAD" | "UPLOADED" | "PARSING" | "READY" | "COMMITTING" | "COMMITTED" | "UNDONE" | "DISCARDED" | "FAILED";
+  status: CommissionFileStatus;
   updatedAt: string;
 }
 
@@ -432,7 +446,7 @@ export interface CommissionImportGetResponse {
   rows: ImportRow[];
 }
 
-export type CommissionItemActionRunBody = { commissionableMinor?: number; expectationVersion: number; expectedMinor?: number; grossMinor?: number; rateBps?: number; reason: string; supplierCostMinor?: number; type: "CHANGE_EXPECTED" } | { bookedOn?: string; expectationVersion: number; reason: string; travelEnd?: string; travelStart?: string; type: "CHANGE_DATES" } | { dueOn: string; expectationVersion: number; reason: string; type: "SET_DUE_DATE" } | { expectationVersion: number; reason: string; type: "CANCEL" } | { expectationVersion: number; reason: string; type: "REOPEN" } | { expectationVersion: number; isCommissionable: boolean; reason: string; type: "SET_COMMISSIONABLE" } | { expectationVersion: number; reason: string; type: "WRITE_OFF" } | { expectationVersion: number; type: "CONFIRM_IMPORTED" } | { advisorUserId: string; expectationVersion: number; reason: string; type: "REASSIGN_ADVISOR" } | { flagged: boolean; type: "SET_FLAG" } | { bodyMarkdown: string; type: "ADD_NOTE" } | { tags: CommissionTag[]; type: "SET_TAGS" } | { contentType: "application/pdf" | "image/jpeg" | "image/png" | "message/rfc822" | "text/csv" | "text/plain" | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document"; fileName: string; label?: string; sha256: string; sizeBytes: number; type: "ADD_ATTACHMENT" } | { note: string; type: "REPORT_MISSING" };
+export type CommissionItemActionRunBody = { commissionableMinor?: number; expectationVersion: number; expectedMinor?: number; grossMinor?: number; rateBps?: number; reason: string; supplierCostMinor?: number; type: "CHANGE_EXPECTED" } | { bookedOn?: string; expectationVersion: number; reason: string; travelEnd?: string; travelStart?: string; type: "CHANGE_DATES" } | { dueOn: string; expectationVersion: number; reason: string; type: "SET_DUE_DATE" } | { expectationVersion: number; reason: string; type: "CANCEL" } | { expectationVersion: number; reason: string; type: "REOPEN" } | { expectationVersion: number; isCommissionable: boolean; reason: string; type: "SET_COMMISSIONABLE" } | { expectationVersion: number; reason: string; type: "WRITE_OFF" } | { expectationVersion: number; type: "CONFIRM_IMPORTED" } | { advisorUserId: string; expectationVersion: number; reason: string; type: "REASSIGN_ADVISOR" } | { flagged: boolean; type: "SET_FLAG" } | { bodyMarkdown: string; type: "ADD_NOTE" } | { tags: CommissionTag[]; type: "SET_TAGS" } | { contentType: AttachmentContentType; fileName: string; label?: string; sha256: string; sizeBytes: number; type: "ADD_ATTACHMENT" } | { note: string; type: "REPORT_MISSING" };
 
 export interface CommissionItemActionRunResponse {
   item: CommissionItemDetail;
@@ -441,14 +455,14 @@ export interface CommissionItemActionRunResponse {
 
 export interface CommissionItemDetail {
   advisorUserId: string | null;
-  agingBucket: "NOT_TRAVELED" | "0_30" | "31_60" | "61_90" | "91_180" | "180_PLUS";
+  agingBucket: AgingBucket;
   allowedActions: ("CHANGE_EXPECTED" | "CHANGE_DATES" | "SET_DUE_DATE" | "CANCEL" | "REOPEN" | "SET_COMMISSIONABLE" | "WRITE_OFF" | "CONFIRM_IMPORTED" | "REASSIGN_ADVISOR" | "SET_FLAG" | "ADD_NOTE" | "SET_TAGS" | "ADD_ATTACHMENT" | "REPORT_MISSING")[];
   attachments: CommissionAttachment[];
   balanceMinor: number;
   bookedOn: string;
   cancelReason: string | null;
   cancelledAt: string | null;
-  category: "HOTEL" | "CRUISE" | "TOUR" | "DMC" | "FLIGHT" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "CONCIERGE" | "FEE" | "OTHER";
+  category: CommissionCategory;
   clientName: string;
   clientUserId: string | null;
   collectedByNicer: boolean;
@@ -469,13 +483,13 @@ export interface CommissionItemDetail {
   isCommissionable: boolean;
   isFlagged: boolean;
   isOverdue: boolean;
-  kind: "SUPPLIER_COMMISSION" | "CLIENT_NET_MARKUP" | "CLIENT_FEE";
+  kind: CommissionItemKind;
   lastReceivedOn: string | null;
   needsReview: boolean;
   notes: CommissionNote[];
   number: string;
   orderId: string | null;
-  paymentStatus: "UPCOMING" | "DUE" | "OVERDUE" | "PAID" | "CANCELLED" | "NOT_COMMISSIONABLE";
+  paymentStatus: CommissionPaymentStatus;
   paymentTermDays: number;
   percentPaid: number | null;
   providerLocator: string | null;
@@ -484,7 +498,7 @@ export interface CommissionItemDetail {
   receivedMinor: number;
   receivingCompanyName: string;
   revisions: CommissionItemRevision[];
-  source: "CHECKOUT" | "GDS_IMPORT" | "MANUAL" | "FILE_IMPORT";
+  source: CommissionItemSource;
   supplier: { name: string | null; supplierId: string | null; verified: boolean };
   supplierCostMinor: number;
   tags: CommissionTag[];
@@ -496,6 +510,8 @@ export interface CommissionItemDetail {
   writtenOffAt: string | null;
 }
 
+export type CommissionItemKind = "SUPPLIER_COMMISSION" | "CLIENT_NET_MARKUP" | "CLIENT_FEE";
+
 export interface CommissionItemRevision {
   actorUserId: string | null;
   changedFields: { [key: string]: unknown };
@@ -504,12 +520,14 @@ export interface CommissionItemRevision {
   version: number;
 }
 
+export type CommissionItemSource = "CHECKOUT" | "GDS_IMPORT" | "MANUAL" | "FILE_IMPORT";
+
 export interface CommissionItemSummary {
   advisorUserId: string | null;
-  agingBucket: "NOT_TRAVELED" | "0_30" | "31_60" | "61_90" | "91_180" | "180_PLUS";
+  agingBucket: AgingBucket;
   balanceMinor: number;
   bookedOn: string;
-  category: "HOTEL" | "CRUISE" | "TOUR" | "DMC" | "FLIGHT" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "CONCIERGE" | "FEE" | "OTHER";
+  category: CommissionCategory;
   clientName: string;
   collectedByNicer: boolean;
   commissionItemId: string;
@@ -524,17 +542,17 @@ export interface CommissionItemSummary {
   isCommissionable: boolean;
   isFlagged: boolean;
   isOverdue: boolean;
-  kind: "SUPPLIER_COMMISSION" | "CLIENT_NET_MARKUP" | "CLIENT_FEE";
+  kind: CommissionItemKind;
   lastReceivedOn: string | null;
   needsReview: boolean;
   number: string;
   orderId: string | null;
-  paymentStatus: "UPCOMING" | "DUE" | "OVERDUE" | "PAID" | "CANCELLED" | "NOT_COMMISSIONABLE";
+  paymentStatus: CommissionPaymentStatus;
   percentPaid: number | null;
   providerLocator: string | null;
   receivedMinor: number;
   receivingCompanyName: string;
-  source: "CHECKOUT" | "GDS_IMPORT" | "MANUAL" | "FILE_IMPORT";
+  source: CommissionItemSource;
   supplier: { name: string | null; supplierId: string | null; verified: boolean };
   tags: CommissionTag[];
   travelEnd: string;
@@ -554,6 +572,8 @@ export interface CommissionNote {
   noteId: string;
 }
 
+export type CommissionPaymentStatus = "UPCOMING" | "DUE" | "OVERDUE" | "PAID" | "CANCELLED" | "NOT_COMMISSIONABLE";
+
 export type CommissionReport = { nextCursor: string | null; period: CommissionReportPeriod; reportKind: "PRODUCTION_BY_SUPPLIER"; reportingCurrency: CurrencyCode; reportingTotals: ProductionTotal; rows: ProductionBySupplierRow[]; totals: ProductionTotal[]; unconvertedCurrencies: CurrencyCode[] } | { nextCursor: string | null; period: CommissionReportPeriod; reportKind: "PRODUCTION_BY_ADVISOR"; reportingCurrency: CurrencyCode; reportingTotals: ProductionTotal; rows: ProductionByAdvisorRow[]; totals: ProductionTotal[]; unconvertedCurrencies: CurrencyCode[] } | { nextCursor: string | null; period: CommissionReportPeriod; reportKind: "PRODUCTION_BY_CLIENT"; reportingCurrency: CurrencyCode; reportingTotals: ProductionTotal; rows: ProductionByClientRow[]; totals: ProductionTotal[]; unconvertedCurrencies: CurrencyCode[] } | { nextCursor: string | null; period: CommissionReportPeriod; reportKind: "PRODUCTION_BY_DESTINATION"; reportingCurrency: CurrencyCode; reportingTotals: ProductionTotal; rows: ProductionByDestinationRow[]; totals: ProductionTotal[]; unconvertedCurrencies: CurrencyCode[] } | { nextCursor: string | null; period: CommissionReportPeriod; reportKind: "RECEIVABLES_AGING"; reportingCurrency: CurrencyCode; reportingTotals: ReceivablesTotal; rows: ReceivablesAgingRow[]; totals: ReceivablesTotal[]; unconvertedCurrencies: CurrencyCode[] } | { nextCursor: string | null; period: CommissionReportPeriod; reportKind: "RECONCILIATION_EXCEPTIONS"; rows: ReconciliationExceptionRow[]; totals: ReconciliationExceptionTotal[] } | { nextCursor: string | null; period: CommissionReportPeriod; previousPeriod: CommissionReportPeriod; previousTotals: ProductionTotal[]; reportKind: "SUPPLIER_DIRECTORY"; reportingCurrency: CurrencyCode; rows: SupplierDirectoryRow[]; supplierCount: number | null; totals: ProductionTotal[]; unconvertedCurrencies: CurrencyCode[] };
 
 export interface CommissionReportPeriod {
@@ -564,11 +584,11 @@ export interface CommissionReportPeriod {
 }
 
 export interface CommissionSummary {
-  byAgingBucket: { agingBucket: "NOT_TRAVELED" | "0_30" | "31_60" | "61_90" | "91_180" | "180_PLUS"; balanceMinor: number; count: number; currency: CurrencyCode }[];
-  byStatus: { balanceMinor: number; count: number; currency: CurrencyCode; expectedMinor: number; paymentStatus: "UPCOMING" | "DUE" | "OVERDUE" | "PAID" | "CANCELLED" | "NOT_COMMISSIONABLE"; receivedMinor: number }[];
+  byAgingBucket: { agingBucket: AgingBucket; balanceMinor: number; count: number; currency: CurrencyCode }[];
+  byStatus: { balanceMinor: number; count: number; currency: CurrencyCode; expectedMinor: number; paymentStatus: CommissionPaymentStatus; receivedMinor: number }[];
   period: { dateField: "TRAVEL_END" | "TRAVEL_START" | "BOOKED" | "DUE"; from: string | null; to: string | null };
-  reportingByAgingBucket: { agingBucket: "NOT_TRAVELED" | "0_30" | "31_60" | "61_90" | "91_180" | "180_PLUS"; balanceMinor: number; count: number; currency: CurrencyCode }[];
-  reportingByStatus: { balanceMinor: number; count: number; currency: CurrencyCode; expectedMinor: number; grossMinor: number; paymentStatus: "UPCOMING" | "DUE" | "OVERDUE" | "PAID" | "CANCELLED" | "NOT_COMMISSIONABLE"; receivedMinor: number }[];
+  reportingByAgingBucket: { agingBucket: AgingBucket; balanceMinor: number; count: number; currency: CurrencyCode }[];
+  reportingByStatus: { balanceMinor: number; count: number; currency: CurrencyCode; expectedMinor: number; grossMinor: number; paymentStatus: CommissionPaymentStatus; receivedMinor: number }[];
   reportingCurrency: CurrencyCode;
   reportingTopSuppliers: { balanceMinor: number; count: number; currency: CurrencyCode; name: string | null; supplierId: string | null }[];
   reportingTotals: { balanceMinor: number; count: number; currency: CurrencyCode; dueNext30Minor: number; expectedMinor: number; grossMinor: number; overdueCount: number; overdueMinor: number; receivedMinor: number };
@@ -620,6 +640,81 @@ export interface CreateItineraryDocumentBody {
 export interface CreateItineraryDocumentResponse {
   key: string;
   presignedPost: { fields: { [key: string]: string }; url: string };
+}
+
+export interface CreateOrderResponse {
+  /**
+   * Air planning fee in USD cents for the whole reservation.
+   */
+  airPlanningFeeMinor?: number;
+  allowedActions: ("SUBMIT_CHECKOUT" | "CREATE_PAYMENT_LINK" | "CONFIRM_NICER_PAYMENT" | "PAY" | "CANCEL" | "REVOKE_PAYMENT_LINK" | "RECORD_EXTERNAL_PAYMENT")[];
+  bookingSelectionId: string | null;
+  /**
+   * True when the caller may authorize the card they pay with to the order's
+   * advisor: a traveler-side payer on an order that has an advisor.
+   */
+  canSaveCard?: boolean;
+  cancellation: { allowed: boolean; estimatedPenalty: Money | null; kind: "CANCEL_BOOKING" | "NONE" | "RELEASE_HOLD"; policy: QuotePolicy | null };
+  /**
+   * The original checkout choice: HOLD reserves to pay later; BOOK requests
+   * immediate booking and ticketing. Null or absent means the choice was not
+   * recorded; never infer it from payment terms or reservation state.
+   */
+  checkoutIntent?: "HOLD" | "BOOK" | null;
+  /**
+   * Expiry of the caller's secure payment access, independent of the quote and
+   * airline hold deadlines.
+   */
+  checkoutSessionExpiresAt?: string;
+  commercialSnapshot: BookingCommercialSnapshot;
+  committedAt: string | null;
+  companyName: string;
+  createdAt: string;
+  currentProductSnapshot: OrderProductSnapshot;
+  expiresAt: string;
+  externalPayments: { amount: Money; externalPaymentId: string; paidAt: string; paymentMethod: string; providerReference: string | null; receiptAttached: boolean; recordedAt: string; status: "RECORDED" | "REVERSED" }[];
+  flight: { changes: { changeId: string; currentValue: string | null; detectedAt: string; kind: "SCHEDULE" | "TERMINAL" | "EQUIPMENT" | "MARKETING_CARRIER" | "OPERATING_CARRIER" | "FLIGHT_NUMBER" | "ROUTE" | "CABIN_OR_BOOKING_CLASS" | "STATUS_OR_CANCELLATION"; legId: string; previousValue: string | null; version: number }[]; legs: { aircraftCode: string | null; arrivalAt: string; arrivalTerminal: string | null; companyName: string; currentVersion: number; departureAt: string; departureTerminal: string | null; destinationAirport: AirportCode; legId: string; marketingCarrierCode: CarrierCode; marketingFlightNumber: string; operatingCarrierCode: CarrierCode | null; operatingFlightNumber: string | null; orderId: string; originAirport: AirportCode; sequence: number; status: string }[]; validatingCarrier?: CarrierCode } | null;
+  fulfillment: { agencyTicketing?: { queuedAt: string | null }; issuedDocuments: number; items: OrderFulfillment[]; requiredDocuments: number; state: FulfillmentState };
+  itineraryItemId: string | null;
+  message: string | null;
+  /**
+   * False when the checkout asked for this order's emails to reach its advisor
+   * alone, not its travelers or payer. Absent means they reach the travelers
+   * too.
+   */
+  notifyTravelers?: boolean;
+  orderId: string;
+  orderVersion: number;
+  participantRequirements: ParticipantRequirements;
+  participants: { completedFields: ParticipantField[]; displayName: string | null; email?: string | null; emailMasked: string | null; participantId: string; phone?: string | null; phoneMasked: string | null; role: "DRIVER" | "GUEST" | "INSURED" | "PAYER" | "TRAVELER"; status: "COMPLETE" | "INCOMPLETE"; travelerId?: string | null }[];
+  payment: { latestAttempt: PaymentAttempt | null; methods: PaymentMethodSummary[]; newAttemptAllowed: boolean; presentation: { type: "NONE" } | { type: "STRIPE_PAYMENT_ELEMENT" } | { type: "PROVIDER_CARD_FORM" } | { message: string; type: "WAITING_PROVIDER" }; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT" };
+  paymentLink?: { expiresAt: string | null; paymentUrl: string | null };
+  paymentState: PaymentState;
+  paymentTerms: PaymentTerms;
+  pollAfterMs: number | null;
+  priceSnapshot: BookingPriceSnapshot;
+  productSnapshot: OrderProductSnapshot;
+  productType: "PLANNING_FEE" | "EXTRA_PAYMENT" | "HOTEL" | "FLIGHT" | "INSURANCE" | "CAR_RENTAL";
+  providerKey: ProviderKey;
+  providerObservation?: { evidence: { ancillaries: { applicability?: string; categoryCode?: string; categoryName?: string; code?: string; commissionable?: boolean; documentReference?: string; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; name?: string; quantity?: number; reference: string; refundable?: boolean; scope: ReservationAssociation; source?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; subcode?: string; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; vendorCode?: string }[]; baggage: { allowance?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; charges?: { amount?: { currency: string; totalMinor: number }; checkInOnly?: boolean; description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; kind: "CHECKED" | "CABIN" | "OTHER"; reference: string; scope: ReservationAssociation }[]; cancelable?: boolean; contacts: { address?: ReservationAddress; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; reference: string; scope: ReservationAssociation; surname?: string }[]; createdAt?: ReservationTimestamp; creator?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; documents: { bundled?: boolean; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; coupons?: { number?: number; reference?: string; segmentReference?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; issuedAt?: ReservationTimestamp; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "ELECTRONIC_TICKET" | "NON_ELECTRONIC_TICKET" | "ANCILLARY_DOCUMENT" | "OTHER"; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; number?: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; fareRules: { cancelable?: boolean; changeable?: boolean; destination?: string; exchangePenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; origin?: string; passengerType?: string; reference: string; refundPenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; refundable?: boolean; scope: ReservationAssociation; supplierCode?: string }[]; fares: { bundledServices?: { amount?: { currency: string; totalMinor: number }; code?: string; description?: string; quantity?: number; type?: string }[]; calculationLine?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; components?: { accountCode?: string; baseAmount?: { currency: string; totalMinor: number }; brandAttributes?: string[]; brandCode?: string; brandName?: string; checkedBaggage?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; currentItinerary?: boolean; fareBasis?: string; programCode?: string; programName?: string; reference?: string; scope: ReservationAssociation }[]; createdAt?: ReservationTimestamp; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; negotiated?: boolean; originalMoney?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; pricedTravelerType?: string; purchaseDeadline?: ReservationTimestamp; recordTypeCode?: string; recordTypeName?: string; reference: string; requestedTravelerType?: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; tourCode?: string; typeCode?: string; typeName?: string; validPricing?: boolean }[]; guarantees: { approval?: { amount?: { currency: string; totalMinor: number }; expiresAt?: ReservationTimestamp; requestedAt?: ReservationTimestamp; supplierCode?: string }; card?: { brand: string | null; expiresYearMonth: string | null; holderName?: string | null; last4: string | null }; holder?: { address?: ReservationAddress; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; surname?: string }; kind: "CARD" | "CASH" | "CHECK" | "AGENCY" | "OTHER" | "UNKNOWN"; linkedGuaranteeReferences?: string[]; reference: string; scope: ReservationAssociation; tripTypes?: string[]; typeCode?: string; typeName?: string; useTypes?: string[] }[]; history: { address?: ReservationAddress; cardLast4?: string; code?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; confirmation?: string; description?: string; destination?: string; documentReference?: string; end?: ReservationTimestamp; endAddress?: ReservationAddress; fareApplicationType?: string; guaranteeReferences?: string[]; invoiceReferences?: string[]; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "SEGMENT" | "SERVICE" | "ACCOUNTING" | "CREATED" | "UPDATED" | "TICKETING" | "RETENTION" | "OTHER"; messageOmitted?: boolean; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; occurredAt?: ReservationTimestamp; origin?: string; paymentType?: string; quantity?: number; reference: string; scope: ReservationAssociation; start?: ReservationTimestamp; startAddress?: ReservationAddress; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxAmount?: { currency: string; totalMinor: number }; typeCode?: string; unconvertedAmount?: string; unconvertedTaxAmount?: string }[]; journeys: { departureAt?: ReservationTimestamp; destination?: string; durationMinutes?: number; origin?: string; reference: string; scope: ReservationAssociation; segmentCount?: number }[]; meals: { code?: string; description?: string; reference: string; scope: ReservationAssociation }[]; profiles: { reference: string; scope: ReservationAssociation; type?: string }[]; retentionEndsOn?: string; retrievedAt?: ReservationTimestamp; seats: { characteristics?: string[]; number: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; segments: { aircraftCode?: string; aircraftName?: string; arrival?: { airportCode?: string; gate?: string; scheduledAt?: ReservationTimestamp; terminalCode?: string; terminalName?: string; updatedAt?: ReservationTimestamp }; bookingClass?: string; cabinCode?: string; cabinName?: string; createdAt?: ReservationTimestamp; departure?: { airportCode?: string; gate?: string; scheduledAt?: ReservationTimestamp; terminalCode?: string; terminalName?: string; updatedAt?: ReservationTimestamp }; distanceMiles?: number; durationMinutes?: number; fareBasis?: string; hiddenStops?: { airportCode?: string; arrivalAt?: ReservationTimestamp; departureAt?: ReservationTimestamp; durationMinutes?: number }[]; identityDocuments?: { reference: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; kind: "FLIGHT"; marketingCarrierCode?: string; marketingCarrierName?: string; marketingFlightNumber?: string; operatingCarrierCode?: string; operatingCarrierName?: string; operatingFlightNumber?: string; past?: boolean; reference: string; scope: ReservationAssociation; seats?: number; sourceType?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierConfirmation?: string }[]; sourceDigest?: string; specialRequests: { code: string; description?: string; messageOmitted?: boolean; name?: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; ticketed?: boolean; totals: { kind: "FLIGHT" | "FLIGHT_CURRENT" | "HOTEL" | "CAR_RENTAL" | "ANCILLARY" | "RESERVATION"; money: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; scope: ReservationAssociation }[]; travelers: { address?: ReservationAddress; birthDate?: string; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; gender?: string; givenName?: string; guaranteeReferences?: string[]; identityDocuments?: { birthDate?: string; citizenshipCountryCode?: string; destinationAddress?: ReservationAddress; expiresOn?: string; gender?: string; givenName?: string; hostCountryCode?: string; issuedOn?: string; issuingCountryCode?: string; middleName?: string; number?: string; passportType?: string; placeOfIssue?: string; primaryHolder?: boolean; reference?: string; residenceCountryCode?: string; surname?: string; type?: string; visaType?: string }[]; loyaltyPrograms?: LoyaltyProgram[]; middleName?: string; nameReference?: string; passengerType?: string; phones?: { label?: string; number: string }[]; reference: string; sourceReference?: string; surname?: string; unresolvedPaymentMethodIndices?: number[] }[]; updateCount?: number; updatedAt?: ReservationTimestamp; updater?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; version: 1 }; normalizationVersion: number; observedAt: string; recordedAt: string };
+  providerProductId: string;
+  quoteId: string | null;
+  reservation: { holdExpiresAt: string | null; observation: { isCancelable: boolean | null; isTicketed: boolean | null; observedAt: string; statuses: { code: string | null; itemId: string; kind: "FLIGHT" | "HOTEL" | "TICKET"; name: string | null }[] } | null; paymentDeadline: string | null; providerLocator: string | null; refusal?: { code: string; message: string } | null; state: ReservationState; supplierConfirmations?: { marketingCarrierCode: CarrierCode; supplierConfirmation: string }[]; ticketingDeadlines?: ReservationTimestamp[] };
+  reservationState: ReservationState;
+  /**
+   * The exact statement the payer accepts to authorize the card to the order's
+   * advisor, by name, and their agency. Present only when canSaveCard is true.
+   */
+  saveCardConsentCopy?: string;
+  specialRequest?: string | null;
+  status: OrderLifecycleStatus;
+  termsDigest: TermsDigest;
+  timeline: { code: string; occurredAt: string; summary: string }[];
+  travelReferenceId: string | null;
+  travelersTripId: string | null;
+  tripItineraryId?: string;
+  updatedAt: string;
+  viewerRole?: "ADVISOR" | "GUEST" | "PAYER" | "STAFF" | "TRAVELER";
 }
 
 export type CreateQuoteRequest = { itineraryItemId?: string; offerReference: string; travelersTripId?: string } | { bookingSelectionId: string };
@@ -795,11 +890,15 @@ export interface EstimatedCommission {
 
 export type ExportColumn = string;
 
+export type ExportFormat = "CSV" | "XLSX" | "PDF";
+
+export type ExportSubject = "COMMISSION_ITEMS" | "PAYMENTS" | "REMITTANCES" | "STATEMENTS" | "SUPPLIERS" | "PAYEES" | "PAYOUTS" | "COMMISSION_INVOICES" | "EARNINGS" | "AGENCY";
+
 export interface ExternalBooking {
   advisorUserId: string | null;
   bookedOn: string;
   bookingVersion: number;
-  category: "HOTEL" | "CRUISE" | "TOUR" | "DMC" | "FLIGHT" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "CONCIERGE" | "FEE" | "OTHER";
+  category: CommissionCategory;
   clientName: string;
   clientUserId: string | null;
   companyName: string;
@@ -827,7 +926,7 @@ export interface ExternalBooking {
 export interface ExternalBookingCreateBody {
   advisorUserId?: string | null;
   bookedOn?: string;
-  category: "HOTEL" | "CRUISE" | "TOUR" | "DMC" | "FLIGHT" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "CONCIERGE" | "FEE" | "OTHER";
+  category: CommissionCategory;
   clientName: string;
   clientUserId?: string | null;
   confirmationNumber: string | null;
@@ -850,7 +949,7 @@ export interface ExternalBookingUpdateBody {
   advisorUserId?: string | null;
   bookedOn?: string;
   bookingVersion: number;
-  category: "HOTEL" | "CRUISE" | "TOUR" | "DMC" | "FLIGHT" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "CONCIERGE" | "FEE" | "OTHER";
+  category: CommissionCategory;
   clientName: string;
   clientUserId?: string | null;
   confirmationNumber: string | null;
@@ -866,6 +965,8 @@ export interface ExternalBookingUpdateBody {
 }
 
 export type ExternalPaymentRecordBody = { amount: { amountMinor: number; currency: CurrencyCode }; paidAt: string; payee: string; paymentMethod: "BANK_TRANSFER" | "CARD" | "CASH" | "CHECK" | "OTHER"; providerReference: string; purpose: "DEPOSIT" | "FULL_PAYMENT" | "GUARANTEE" | "OTHER"; receipt: { assetKey: string; checksumSha256: string }; target: { kind: "ORDER"; orderId: string } | { itineraryItemId: string; kind: "ITINERARY_ITEM"; travelersTripId: string }; type: "RECORD" } | { externalPaymentId: string; reason: string; type: "REVERSE" };
+
+export type ExternalPaymentRecordResponse = { amount: { amountMinor: number; currency: CurrencyCode }; externalPaymentId: string; itineraryItemId: string | null; orderId: string | null; paidAt: string; recordedAt: string; status: "RECORDED"; travelersTripId: string | null } | { externalPaymentId: string; reversalEntryId: string; reversedAt: string; status: "REVERSED" };
 
 export interface Favorite {
   activity?: FavoriteActivity | null;
@@ -1220,6 +1321,8 @@ export interface FrequentFlyerProgram {
   memberNumber: string;
 }
 
+export type FulfillmentState = "NOT_STARTED" | "PENDING_ISSUANCE" | "PARTIALLY_ISSUED" | "ISSUED" | "FAILED" | "UNKNOWN";
+
 export type FxRate = string;
 
 export interface GetBookingSelectionResponse {
@@ -1291,6 +1394,8 @@ export interface GetTripItineraryAgentViewResponse {
   segments: { attachmentCount?: number; endDateTime: string | null; id: string; imageCount?: number; lockedReason: string | null; sourceDocumentKey?: string | null; startDateTime: string | null; title: string | null; type: string }[];
   trip: { destinations: string[]; endDate: string | null; startDate: string | null; title: string | null; travelers: { adults: number | null; children: number | null } };
 }
+
+export type GrantScopeKind = "USER" | "TRIP" | "ADVISOR";
 
 export interface HotelBookingRequirements {
   acceptedCardCodes: string[] | null;
@@ -1416,17 +1521,19 @@ export interface ImportAdvisor {
 export interface ImportRow {
   cells: { [key: string]: string };
   commissionItemId: string | null;
-  errors: { code: "REQUIRED" | "INVALID_DATE" | "INVALID_AMOUNT" | "INVALID_RATE" | "INVALID_VALUE" | "TRAVEL_END_BEFORE_START" | "NO_COMMISSION" | "UNKNOWN_IDENTIFIER" | "UNKNOWN_ADVISOR"; field: "bookedOn" | "category" | "clientName" | "commission" | "confirmationNumber" | "currency" | "dueOn" | "externalReference" | "gross" | "identifierNumber" | "kind" | "note" | "paymentTermDays" | "providerLocator" | "quantity" | "rate" | "supplierName" | "tags" | "travelEnd" | "travelStart" | "advisorEmail" }[];
+  errors: { code: "REQUIRED" | "INVALID_DATE" | "INVALID_AMOUNT" | "INVALID_RATE" | "INVALID_VALUE" | "TRAVEL_END_BEFORE_START" | "NO_COMMISSION" | "UNKNOWN_IDENTIFIER" | "UNKNOWN_ADVISOR"; field: BookingImportField }[];
   externalBookingId: string | null;
   rowNumber: number;
-  status: "VALID" | "INVALID" | "DUPLICATE" | "COMMITTED" | "SKIPPED";
+  status: ImportRowStatus;
   values: ImportRowValues | null;
 }
+
+export type ImportRowStatus = "VALID" | "INVALID" | "DUPLICATE" | "COMMITTED" | "SKIPPED";
 
 export interface ImportRowValues {
   advisorEmail?: string;
   bookedOn: string | null;
-  category: "HOTEL" | "CRUISE" | "TOUR" | "DMC" | "FLIGHT" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "CONCIERGE" | "FEE" | "OTHER";
+  category: CommissionCategory;
   clientName: string;
   commissionMinor: number | null;
   confirmationNumber: string | null;
@@ -1435,7 +1542,7 @@ export interface ImportRowValues {
   externalReference: string | null;
   grossMinor: number | null;
   identifierNumber: string | null;
-  kind: "SUPPLIER_COMMISSION" | "CLIENT_NET_MARKUP" | "CLIENT_FEE";
+  kind: CommissionItemKind;
   note: string | null;
   paymentTermDays: number | null;
   providerLocator: string | null;
@@ -1541,6 +1648,8 @@ export interface Interests {
  */
 export type LanguageTag = string;
 
+export type LineExclusionReason = "DUPLICATE" | "NOT_COMMISSION" | "OTHER_COMPANY" | "OTHER";
+
 export interface ListFavoritesResponse {
   items: Favorite[];
 }
@@ -1633,6 +1742,23 @@ export interface Money {
   currency: CurrencyCode;
 }
 
+export interface OfferOrderSource {
+  acceptedQuoteId?: string;
+  groupId?: string;
+  /**
+   * A live offer from getHotelRooms, searchFlights or searchCarRentals.
+   */
+  offerReference: string;
+  paymentLink?: { audience?: "SELF" | "TRAVELER"; expiresInMinutes?: number };
+  reviewChanges?: true;
+  /**
+   * The trip, with offerReference (the offer also goes on its itinerary) or
+   * directProduct. Never with quoteId: a quote keeps the trip it was quoted for
+   * (createBookingQuote takes travelersTripId).
+   */
+  travelersTripId?: string;
+}
+
 export interface Order {
   /**
    * Air planning fee in USD cents for the whole reservation.
@@ -1665,7 +1791,7 @@ export interface Order {
   expiresAt: string;
   externalPayments: { amount: Money; externalPaymentId: string; paidAt: string; paymentMethod: string; providerReference: string | null; receiptAttached: boolean; recordedAt: string; status: "RECORDED" | "REVERSED" }[];
   flight: { changes: { changeId: string; currentValue: string | null; detectedAt: string; kind: "SCHEDULE" | "TERMINAL" | "EQUIPMENT" | "MARKETING_CARRIER" | "OPERATING_CARRIER" | "FLIGHT_NUMBER" | "ROUTE" | "CABIN_OR_BOOKING_CLASS" | "STATUS_OR_CANCELLATION"; legId: string; previousValue: string | null; version: number }[]; legs: { aircraftCode: string | null; arrivalAt: string; arrivalTerminal: string | null; companyName: string; currentVersion: number; departureAt: string; departureTerminal: string | null; destinationAirport: AirportCode; legId: string; marketingCarrierCode: CarrierCode; marketingFlightNumber: string; operatingCarrierCode: CarrierCode | null; operatingFlightNumber: string | null; orderId: string; originAirport: AirportCode; sequence: number; status: string }[]; validatingCarrier?: CarrierCode } | null;
-  fulfillment: { agencyTicketing?: { queuedAt: string | null }; issuedDocuments: number; items: ({ externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "TICKET"; passengerReference: string; ticketNumber: string } | { confirmationNumber: string; externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "HOTEL_CONFIRMATION" } | { documentUrl?: string | null; externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "POLICY"; policyNumber: string } | { externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "VOUCHER"; voucherReference: string })[]; requiredDocuments: number; state: "NOT_STARTED" | "PENDING_ISSUANCE" | "PARTIALLY_ISSUED" | "ISSUED" | "FAILED" | "UNKNOWN" };
+  fulfillment: { agencyTicketing?: { queuedAt: string | null }; issuedDocuments: number; items: OrderFulfillment[]; requiredDocuments: number; state: FulfillmentState };
   itineraryItemId: string | null;
   message: string | null;
   /**
@@ -1678,26 +1804,26 @@ export interface Order {
   orderVersion: number;
   participantRequirements: ParticipantRequirements;
   participants: { completedFields: ParticipantField[]; displayName: string | null; email?: string | null; emailMasked: string | null; participantId: string; phone?: string | null; phoneMasked: string | null; role: "DRIVER" | "GUEST" | "INSURED" | "PAYER" | "TRAVELER"; status: "COMPLETE" | "INCOMPLETE"; travelerId?: string | null }[];
-  payment: { latestAttempt: { amount: Money; createdAt: string; nextAction: { clientSecret?: string; type: "CONFIRM_NICER_PAYMENT" } | null; paymentAttemptId: string; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT"; reason: { code: string; message: string; retryable: boolean } | null; status: "REQUIRES_ACTION" | "AUTHORIZED" | "PROCESSING" | "SUCCEEDED" | "DECLINED" | "UNKNOWN" | "CANCELLED"; usedMethod?: { brand: string | null; funding?: string | null; last4: string | null; wallet?: string | null } | null } | null; methods: { authorizations: { advisorName?: string | null; advisorUserId: string | null; authorizedAt: string | null; kind: "TRIP" | "ADVISOR"; recipientEmail?: string | null; travelerId?: TravelerId | null; travelersTripId: string | null; tripTitle?: string | null }[]; brand: string | null; expiry: string | null; label: string; last4: string | null; paymentMethodId: string; scopes: ("USER" | "TRIP" | "ADVISOR")[]; usable: boolean; usableUntil: string | null }[]; newAttemptAllowed: boolean; presentation: { type: "NONE" } | { type: "STRIPE_PAYMENT_ELEMENT" } | { type: "PROVIDER_CARD_FORM" } | { message: string; type: "WAITING_PROVIDER" }; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT" };
-  paymentState: "NOT_STARTED" | "AWAITING_METHOD" | "REQUIRES_ACTION" | "PROCESSING" | "AUTHORIZED" | "SUCCEEDED" | "DECLINED" | "CANCELLED" | "PARTIALLY_REFUNDED" | "REFUNDED" | "UNKNOWN";
+  payment: { latestAttempt: PaymentAttempt | null; methods: PaymentMethodSummary[]; newAttemptAllowed: boolean; presentation: { type: "NONE" } | { type: "STRIPE_PAYMENT_ELEMENT" } | { type: "PROVIDER_CARD_FORM" } | { message: string; type: "WAITING_PROVIDER" }; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT" };
+  paymentState: PaymentState;
   paymentTerms: PaymentTerms;
   pollAfterMs: number | null;
   priceSnapshot: BookingPriceSnapshot;
   productSnapshot: OrderProductSnapshot;
   productType: "PLANNING_FEE" | "EXTRA_PAYMENT" | "HOTEL" | "FLIGHT" | "INSURANCE" | "CAR_RENTAL";
   providerKey: ProviderKey;
-  providerObservation?: { evidence: { ancillaries: { applicability?: string; categoryCode?: string; categoryName?: string; code?: string; commissionable?: boolean; documentReference?: string; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; name?: string; quantity?: number; reference: string; refundable?: boolean; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; source?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; subcode?: string; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; vendorCode?: string }[]; baggage: { allowance?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; charges?: { amount?: { currency: string; totalMinor: number }; checkInOnly?: boolean; description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; kind: "CHECKED" | "CABIN" | "OTHER"; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; cancelable?: boolean; contacts: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; surname?: string }[]; createdAt?: string | { date: string; time?: string; timeZone?: string }; creator?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; documents: { bundled?: boolean; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; coupons?: { number?: number; reference?: string; segmentReference?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; issuedAt?: string | { date: string; time?: string; timeZone?: string }; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "ELECTRONIC_TICKET" | "NON_ELECTRONIC_TICKET" | "ANCILLARY_DOCUMENT" | "OTHER"; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; number?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; fareRules: { cancelable?: boolean; changeable?: boolean; destination?: string; exchangePenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; origin?: string; passengerType?: string; reference: string; refundPenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; refundable?: boolean; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; supplierCode?: string }[]; fares: { bundledServices?: { amount?: { currency: string; totalMinor: number }; code?: string; description?: string; quantity?: number; type?: string }[]; calculationLine?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; components?: { accountCode?: string; baseAmount?: { currency: string; totalMinor: number }; brandAttributes?: string[]; brandCode?: string; brandName?: string; checkedBaggage?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; currentItinerary?: boolean; fareBasis?: string; programCode?: string; programName?: string; reference?: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; createdAt?: string | { date: string; time?: string; timeZone?: string }; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; negotiated?: boolean; originalMoney?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; pricedTravelerType?: string; purchaseDeadline?: string | { date: string; time?: string; timeZone?: string }; recordTypeCode?: string; recordTypeName?: string; reference: string; requestedTravelerType?: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; tourCode?: string; typeCode?: string; typeName?: string; validPricing?: boolean }[]; guarantees: { approval?: { amount?: { currency: string; totalMinor: number }; expiresAt?: string | { date: string; time?: string; timeZone?: string }; requestedAt?: string | { date: string; time?: string; timeZone?: string }; supplierCode?: string }; card?: { brand: string | null; expiresYearMonth: string | null; holderName?: string | null; last4: string | null }; holder?: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; surname?: string }; kind: "CARD" | "CASH" | "CHECK" | "AGENCY" | "OTHER" | "UNKNOWN"; linkedGuaranteeReferences?: string[]; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; tripTypes?: string[]; typeCode?: string; typeName?: string; useTypes?: string[] }[]; history: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; cardLast4?: string; code?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; confirmation?: string; description?: string; destination?: string; documentReference?: string; end?: string | { date: string; time?: string; timeZone?: string }; endAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; fareApplicationType?: string; guaranteeReferences?: string[]; invoiceReferences?: string[]; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "SEGMENT" | "SERVICE" | "ACCOUNTING" | "CREATED" | "UPDATED" | "TICKETING" | "RETENTION" | "OTHER"; messageOmitted?: boolean; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; occurredAt?: string | { date: string; time?: string; timeZone?: string }; origin?: string; paymentType?: string; quantity?: number; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; start?: string | { date: string; time?: string; timeZone?: string }; startAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxAmount?: { currency: string; totalMinor: number }; typeCode?: string; unconvertedAmount?: string; unconvertedTaxAmount?: string }[]; journeys: { departureAt?: string | { date: string; time?: string; timeZone?: string }; destination?: string; durationMinutes?: number; origin?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; segmentCount?: number }[]; meals: { code?: string; description?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; profiles: { reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; type?: string }[]; retentionEndsOn?: string; retrievedAt?: string | { date: string; time?: string; timeZone?: string }; seats: { characteristics?: string[]; number: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; segments: { aircraftCode?: string; aircraftName?: string; arrival?: { airportCode?: string; gate?: string; scheduledAt?: string | { date: string; time?: string; timeZone?: string }; terminalCode?: string; terminalName?: string; updatedAt?: string | { date: string; time?: string; timeZone?: string } }; bookingClass?: string; cabinCode?: string; cabinName?: string; createdAt?: string | { date: string; time?: string; timeZone?: string }; departure?: { airportCode?: string; gate?: string; scheduledAt?: string | { date: string; time?: string; timeZone?: string }; terminalCode?: string; terminalName?: string; updatedAt?: string | { date: string; time?: string; timeZone?: string } }; distanceMiles?: number; durationMinutes?: number; fareBasis?: string; hiddenStops?: { airportCode?: string; arrivalAt?: string | { date: string; time?: string; timeZone?: string }; departureAt?: string | { date: string; time?: string; timeZone?: string }; durationMinutes?: number }[]; identityDocuments?: { reference: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; kind: "FLIGHT"; marketingCarrierCode?: string; marketingCarrierName?: string; marketingFlightNumber?: string; operatingCarrierCode?: string; operatingCarrierName?: string; operatingFlightNumber?: string; past?: boolean; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; seats?: number; sourceType?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierConfirmation?: string }[]; sourceDigest?: string; specialRequests: { code: string; description?: string; messageOmitted?: boolean; name?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; ticketed?: boolean; totals: { kind: "FLIGHT" | "FLIGHT_CURRENT" | "HOTEL" | "CAR_RENTAL" | "ANCILLARY" | "RESERVATION"; money: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; travelers: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; birthDate?: string; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; gender?: string; givenName?: string; guaranteeReferences?: string[]; identityDocuments?: { birthDate?: string; citizenshipCountryCode?: string; destinationAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; expiresOn?: string; gender?: string; givenName?: string; hostCountryCode?: string; issuedOn?: string; issuingCountryCode?: string; middleName?: string; number?: string; passportType?: string; placeOfIssue?: string; primaryHolder?: boolean; reference?: string; residenceCountryCode?: string; surname?: string; type?: string; visaType?: string }[]; loyaltyPrograms?: LoyaltyProgram[]; middleName?: string; nameReference?: string; passengerType?: string; phones?: { label?: string; number: string }[]; reference: string; sourceReference?: string; surname?: string; unresolvedPaymentMethodIndices?: number[] }[]; updateCount?: number; updatedAt?: string | { date: string; time?: string; timeZone?: string }; updater?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; version: 1 }; normalizationVersion: number; observedAt: string; recordedAt: string };
+  providerObservation?: { evidence: { ancillaries: { applicability?: string; categoryCode?: string; categoryName?: string; code?: string; commissionable?: boolean; documentReference?: string; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; name?: string; quantity?: number; reference: string; refundable?: boolean; scope: ReservationAssociation; source?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; subcode?: string; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; vendorCode?: string }[]; baggage: { allowance?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; charges?: { amount?: { currency: string; totalMinor: number }; checkInOnly?: boolean; description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; kind: "CHECKED" | "CABIN" | "OTHER"; reference: string; scope: ReservationAssociation }[]; cancelable?: boolean; contacts: { address?: ReservationAddress; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; reference: string; scope: ReservationAssociation; surname?: string }[]; createdAt?: ReservationTimestamp; creator?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; documents: { bundled?: boolean; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; coupons?: { number?: number; reference?: string; segmentReference?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; issuedAt?: ReservationTimestamp; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "ELECTRONIC_TICKET" | "NON_ELECTRONIC_TICKET" | "ANCILLARY_DOCUMENT" | "OTHER"; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; number?: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; fareRules: { cancelable?: boolean; changeable?: boolean; destination?: string; exchangePenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; origin?: string; passengerType?: string; reference: string; refundPenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; refundable?: boolean; scope: ReservationAssociation; supplierCode?: string }[]; fares: { bundledServices?: { amount?: { currency: string; totalMinor: number }; code?: string; description?: string; quantity?: number; type?: string }[]; calculationLine?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; components?: { accountCode?: string; baseAmount?: { currency: string; totalMinor: number }; brandAttributes?: string[]; brandCode?: string; brandName?: string; checkedBaggage?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; currentItinerary?: boolean; fareBasis?: string; programCode?: string; programName?: string; reference?: string; scope: ReservationAssociation }[]; createdAt?: ReservationTimestamp; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; negotiated?: boolean; originalMoney?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; pricedTravelerType?: string; purchaseDeadline?: ReservationTimestamp; recordTypeCode?: string; recordTypeName?: string; reference: string; requestedTravelerType?: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; tourCode?: string; typeCode?: string; typeName?: string; validPricing?: boolean }[]; guarantees: { approval?: { amount?: { currency: string; totalMinor: number }; expiresAt?: ReservationTimestamp; requestedAt?: ReservationTimestamp; supplierCode?: string }; card?: { brand: string | null; expiresYearMonth: string | null; holderName?: string | null; last4: string | null }; holder?: { address?: ReservationAddress; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; surname?: string }; kind: "CARD" | "CASH" | "CHECK" | "AGENCY" | "OTHER" | "UNKNOWN"; linkedGuaranteeReferences?: string[]; reference: string; scope: ReservationAssociation; tripTypes?: string[]; typeCode?: string; typeName?: string; useTypes?: string[] }[]; history: { address?: ReservationAddress; cardLast4?: string; code?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; confirmation?: string; description?: string; destination?: string; documentReference?: string; end?: ReservationTimestamp; endAddress?: ReservationAddress; fareApplicationType?: string; guaranteeReferences?: string[]; invoiceReferences?: string[]; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "SEGMENT" | "SERVICE" | "ACCOUNTING" | "CREATED" | "UPDATED" | "TICKETING" | "RETENTION" | "OTHER"; messageOmitted?: boolean; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; occurredAt?: ReservationTimestamp; origin?: string; paymentType?: string; quantity?: number; reference: string; scope: ReservationAssociation; start?: ReservationTimestamp; startAddress?: ReservationAddress; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxAmount?: { currency: string; totalMinor: number }; typeCode?: string; unconvertedAmount?: string; unconvertedTaxAmount?: string }[]; journeys: { departureAt?: ReservationTimestamp; destination?: string; durationMinutes?: number; origin?: string; reference: string; scope: ReservationAssociation; segmentCount?: number }[]; meals: { code?: string; description?: string; reference: string; scope: ReservationAssociation }[]; profiles: { reference: string; scope: ReservationAssociation; type?: string }[]; retentionEndsOn?: string; retrievedAt?: ReservationTimestamp; seats: { characteristics?: string[]; number: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; segments: { aircraftCode?: string; aircraftName?: string; arrival?: { airportCode?: string; gate?: string; scheduledAt?: ReservationTimestamp; terminalCode?: string; terminalName?: string; updatedAt?: ReservationTimestamp }; bookingClass?: string; cabinCode?: string; cabinName?: string; createdAt?: ReservationTimestamp; departure?: { airportCode?: string; gate?: string; scheduledAt?: ReservationTimestamp; terminalCode?: string; terminalName?: string; updatedAt?: ReservationTimestamp }; distanceMiles?: number; durationMinutes?: number; fareBasis?: string; hiddenStops?: { airportCode?: string; arrivalAt?: ReservationTimestamp; departureAt?: ReservationTimestamp; durationMinutes?: number }[]; identityDocuments?: { reference: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; kind: "FLIGHT"; marketingCarrierCode?: string; marketingCarrierName?: string; marketingFlightNumber?: string; operatingCarrierCode?: string; operatingCarrierName?: string; operatingFlightNumber?: string; past?: boolean; reference: string; scope: ReservationAssociation; seats?: number; sourceType?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierConfirmation?: string }[]; sourceDigest?: string; specialRequests: { code: string; description?: string; messageOmitted?: boolean; name?: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; ticketed?: boolean; totals: { kind: "FLIGHT" | "FLIGHT_CURRENT" | "HOTEL" | "CAR_RENTAL" | "ANCILLARY" | "RESERVATION"; money: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; scope: ReservationAssociation }[]; travelers: { address?: ReservationAddress; birthDate?: string; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; gender?: string; givenName?: string; guaranteeReferences?: string[]; identityDocuments?: { birthDate?: string; citizenshipCountryCode?: string; destinationAddress?: ReservationAddress; expiresOn?: string; gender?: string; givenName?: string; hostCountryCode?: string; issuedOn?: string; issuingCountryCode?: string; middleName?: string; number?: string; passportType?: string; placeOfIssue?: string; primaryHolder?: boolean; reference?: string; residenceCountryCode?: string; surname?: string; type?: string; visaType?: string }[]; loyaltyPrograms?: LoyaltyProgram[]; middleName?: string; nameReference?: string; passengerType?: string; phones?: { label?: string; number: string }[]; reference: string; sourceReference?: string; surname?: string; unresolvedPaymentMethodIndices?: number[] }[]; updateCount?: number; updatedAt?: ReservationTimestamp; updater?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; version: 1 }; normalizationVersion: number; observedAt: string; recordedAt: string };
   providerProductId: string;
   quoteId: string | null;
-  reservation: { holdExpiresAt: string | null; observation: { isCancelable: boolean | null; isTicketed: boolean | null; observedAt: string; statuses: { code: string | null; itemId: string; kind: "FLIGHT" | "HOTEL" | "TICKET"; name: string | null }[] } | null; paymentDeadline: string | null; providerLocator: string | null; refusal?: { code: string; message: string } | null; state: "NOT_STARTED" | "HOLDING" | "HELD" | "CONFIRMED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "UNKNOWN"; supplierConfirmations?: { marketingCarrierCode: CarrierCode; supplierConfirmation: string }[]; ticketingDeadlines?: (string | { date: string; time?: string; timeZone?: string })[] };
-  reservationState: "NOT_STARTED" | "HOLDING" | "HELD" | "CONFIRMED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "UNKNOWN";
+  reservation: { holdExpiresAt: string | null; observation: { isCancelable: boolean | null; isTicketed: boolean | null; observedAt: string; statuses: { code: string | null; itemId: string; kind: "FLIGHT" | "HOTEL" | "TICKET"; name: string | null }[] } | null; paymentDeadline: string | null; providerLocator: string | null; refusal?: { code: string; message: string } | null; state: ReservationState; supplierConfirmations?: { marketingCarrierCode: CarrierCode; supplierConfirmation: string }[]; ticketingDeadlines?: ReservationTimestamp[] };
+  reservationState: ReservationState;
   /**
    * The exact statement the payer accepts to authorize the card to the order's
    * advisor, by name, and their agency. Present only when canSaveCard is true.
    */
   saveCardConsentCopy?: string;
   specialRequest?: string | null;
-  status: "DRAFT" | "AWAITING_PAYMENT" | "HOLDING" | "HELD" | "PAYMENT_PROCESSING" | "TICKETING" | "BOOKED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "NEEDS_ATTENTION" | "FAILED";
+  status: OrderLifecycleStatus;
   termsDigest: TermsDigest;
   timeline: { code: string; occurredAt: string; summary: string }[];
   travelReferenceId: string | null;
@@ -1712,7 +1838,7 @@ export interface OrderActionRunResponse {
   checkoutSession?: { expiresAt: string; token: string };
   expiresAt: string | null;
   orderId: string;
-  orderStatus: "DRAFT" | "AWAITING_PAYMENT" | "HOLDING" | "HELD" | "PAYMENT_PROCESSING" | "TICKETING" | "BOOKED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "NEEDS_ATTENTION" | "FAILED";
+  orderStatus: OrderLifecycleStatus;
   paymentUrl: string | null;
   status: "ACCEPTED" | "COMPLETED";
   type: "EXCHANGE_CHECKOUT_SESSION" | "RENEW_CHECKOUT" | "SUBMIT_CHECKOUT" | "CREATE_PAYMENT_LINK" | "CONFIRM_NICER_PAYMENT" | "CANCEL" | "REVOKE_PAYMENT_LINK";
@@ -1740,11 +1866,15 @@ export interface OrderConfirmationSendResponse {
   success: true;
 }
 
-export type OrderCreateBody = { paymentLink?: { audience?: "SELF" | "TRAVELER"; expiresInMinutes?: number }; quoteId: string } | { directProduct: { amount: { amountMinor: number; currency: CurrencyCode }; description: string; kind: "EXTRA_PAYMENT" | "PLANNING_FEE"; name: string }; itineraryItemId?: string; paymentLink?: { audience?: "SELF" | "TRAVELER"; expiresInMinutes?: number }; travelersTripId?: string } | { acceptedQuoteId?: string; groupId?: string; offerReference: string; paymentLink?: { audience?: "SELF" | "TRAVELER"; expiresInMinutes?: number }; reviewChanges?: true; travelersTripId?: string };
+export type OrderCreateBody = { paymentLink?: { audience?: "SELF" | "TRAVELER"; expiresInMinutes?: number }; quoteId: string } | { directProduct: { amount: { amountMinor: number; currency: CurrencyCode }; description: string; kind: "EXTRA_PAYMENT" | "PLANNING_FEE"; name: string }; itineraryItemId?: string; paymentLink?: { audience?: "SELF" | "TRAVELER"; expiresInMinutes?: number }; travelersTripId?: string } | OfferOrderSource;
 
-export type OrderCreateResponse = { airPlanningFeeMinor?: number; allowedActions: ("SUBMIT_CHECKOUT" | "CREATE_PAYMENT_LINK" | "CONFIRM_NICER_PAYMENT" | "PAY" | "CANCEL" | "REVOKE_PAYMENT_LINK" | "RECORD_EXTERNAL_PAYMENT")[]; bookingSelectionId: string | null; canSaveCard?: boolean; cancellation: { allowed: boolean; estimatedPenalty: Money | null; kind: "CANCEL_BOOKING" | "NONE" | "RELEASE_HOLD"; policy: QuotePolicy | null }; checkoutIntent?: "HOLD" | "BOOK" | null; checkoutSessionExpiresAt?: string; commercialSnapshot: BookingCommercialSnapshot; committedAt: string | null; companyName: string; createdAt: string; currentProductSnapshot: OrderProductSnapshot; expiresAt: string; externalPayments: { amount: Money; externalPaymentId: string; paidAt: string; paymentMethod: string; providerReference: string | null; receiptAttached: boolean; recordedAt: string; status: "RECORDED" | "REVERSED" }[]; flight: { changes: { changeId: string; currentValue: string | null; detectedAt: string; kind: "SCHEDULE" | "TERMINAL" | "EQUIPMENT" | "MARKETING_CARRIER" | "OPERATING_CARRIER" | "FLIGHT_NUMBER" | "ROUTE" | "CABIN_OR_BOOKING_CLASS" | "STATUS_OR_CANCELLATION"; legId: string; previousValue: string | null; version: number }[]; legs: { aircraftCode: string | null; arrivalAt: string; arrivalTerminal: string | null; companyName: string; currentVersion: number; departureAt: string; departureTerminal: string | null; destinationAirport: AirportCode; legId: string; marketingCarrierCode: CarrierCode; marketingFlightNumber: string; operatingCarrierCode: CarrierCode | null; operatingFlightNumber: string | null; orderId: string; originAirport: AirportCode; sequence: number; status: string }[]; validatingCarrier?: CarrierCode } | null; fulfillment: { agencyTicketing?: { queuedAt: string | null }; issuedDocuments: number; items: ({ externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "TICKET"; passengerReference: string; ticketNumber: string } | { confirmationNumber: string; externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "HOTEL_CONFIRMATION" } | { documentUrl?: string | null; externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "POLICY"; policyNumber: string } | { externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "VOUCHER"; voucherReference: string })[]; requiredDocuments: number; state: "NOT_STARTED" | "PENDING_ISSUANCE" | "PARTIALLY_ISSUED" | "ISSUED" | "FAILED" | "UNKNOWN" }; itineraryItemId: string | null; message: string | null; notifyTravelers?: boolean; orderId: string; orderVersion: number; participantRequirements: ParticipantRequirements; participants: { completedFields: ParticipantField[]; displayName: string | null; email?: string | null; emailMasked: string | null; participantId: string; phone?: string | null; phoneMasked: string | null; role: "DRIVER" | "GUEST" | "INSURED" | "PAYER" | "TRAVELER"; status: "COMPLETE" | "INCOMPLETE"; travelerId?: string | null }[]; payment: { latestAttempt: { amount: Money; createdAt: string; nextAction: { clientSecret?: string; type: "CONFIRM_NICER_PAYMENT" } | null; paymentAttemptId: string; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT"; reason: { code: string; message: string; retryable: boolean } | null; status: "REQUIRES_ACTION" | "AUTHORIZED" | "PROCESSING" | "SUCCEEDED" | "DECLINED" | "UNKNOWN" | "CANCELLED"; usedMethod?: { brand: string | null; funding?: string | null; last4: string | null; wallet?: string | null } | null } | null; methods: { authorizations: { advisorName?: string | null; advisorUserId: string | null; authorizedAt: string | null; kind: "TRIP" | "ADVISOR"; recipientEmail?: string | null; travelerId?: TravelerId | null; travelersTripId: string | null; tripTitle?: string | null }[]; brand: string | null; expiry: string | null; label: string; last4: string | null; paymentMethodId: string; scopes: ("USER" | "TRIP" | "ADVISOR")[]; usable: boolean; usableUntil: string | null }[]; newAttemptAllowed: boolean; presentation: { type: "NONE" } | { type: "STRIPE_PAYMENT_ELEMENT" } | { type: "PROVIDER_CARD_FORM" } | { message: string; type: "WAITING_PROVIDER" }; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT" }; paymentLink?: { expiresAt: string | null; paymentUrl: string | null }; paymentState: "NOT_STARTED" | "AWAITING_METHOD" | "REQUIRES_ACTION" | "PROCESSING" | "AUTHORIZED" | "SUCCEEDED" | "DECLINED" | "CANCELLED" | "PARTIALLY_REFUNDED" | "REFUNDED" | "UNKNOWN"; paymentTerms: PaymentTerms; pollAfterMs: number | null; priceSnapshot: BookingPriceSnapshot; productSnapshot: OrderProductSnapshot; productType: "PLANNING_FEE" | "EXTRA_PAYMENT" | "HOTEL" | "FLIGHT" | "INSURANCE" | "CAR_RENTAL"; providerKey: ProviderKey; providerObservation?: { evidence: { ancillaries: { applicability?: string; categoryCode?: string; categoryName?: string; code?: string; commissionable?: boolean; documentReference?: string; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; name?: string; quantity?: number; reference: string; refundable?: boolean; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; source?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; subcode?: string; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; vendorCode?: string }[]; baggage: { allowance?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; charges?: { amount?: { currency: string; totalMinor: number }; checkInOnly?: boolean; description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; kind: "CHECKED" | "CABIN" | "OTHER"; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; cancelable?: boolean; contacts: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; surname?: string }[]; createdAt?: string | { date: string; time?: string; timeZone?: string }; creator?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; documents: { bundled?: boolean; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; coupons?: { number?: number; reference?: string; segmentReference?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; issuedAt?: string | { date: string; time?: string; timeZone?: string }; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "ELECTRONIC_TICKET" | "NON_ELECTRONIC_TICKET" | "ANCILLARY_DOCUMENT" | "OTHER"; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; number?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; fareRules: { cancelable?: boolean; changeable?: boolean; destination?: string; exchangePenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; origin?: string; passengerType?: string; reference: string; refundPenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; refundable?: boolean; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; supplierCode?: string }[]; fares: { bundledServices?: { amount?: { currency: string; totalMinor: number }; code?: string; description?: string; quantity?: number; type?: string }[]; calculationLine?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; components?: { accountCode?: string; baseAmount?: { currency: string; totalMinor: number }; brandAttributes?: string[]; brandCode?: string; brandName?: string; checkedBaggage?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; currentItinerary?: boolean; fareBasis?: string; programCode?: string; programName?: string; reference?: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; createdAt?: string | { date: string; time?: string; timeZone?: string }; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; negotiated?: boolean; originalMoney?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; pricedTravelerType?: string; purchaseDeadline?: string | { date: string; time?: string; timeZone?: string }; recordTypeCode?: string; recordTypeName?: string; reference: string; requestedTravelerType?: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; tourCode?: string; typeCode?: string; typeName?: string; validPricing?: boolean }[]; guarantees: { approval?: { amount?: { currency: string; totalMinor: number }; expiresAt?: string | { date: string; time?: string; timeZone?: string }; requestedAt?: string | { date: string; time?: string; timeZone?: string }; supplierCode?: string }; card?: { brand: string | null; expiresYearMonth: string | null; holderName?: string | null; last4: string | null }; holder?: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; surname?: string }; kind: "CARD" | "CASH" | "CHECK" | "AGENCY" | "OTHER" | "UNKNOWN"; linkedGuaranteeReferences?: string[]; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; tripTypes?: string[]; typeCode?: string; typeName?: string; useTypes?: string[] }[]; history: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; cardLast4?: string; code?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; confirmation?: string; description?: string; destination?: string; documentReference?: string; end?: string | { date: string; time?: string; timeZone?: string }; endAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; fareApplicationType?: string; guaranteeReferences?: string[]; invoiceReferences?: string[]; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "SEGMENT" | "SERVICE" | "ACCOUNTING" | "CREATED" | "UPDATED" | "TICKETING" | "RETENTION" | "OTHER"; messageOmitted?: boolean; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; occurredAt?: string | { date: string; time?: string; timeZone?: string }; origin?: string; paymentType?: string; quantity?: number; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; start?: string | { date: string; time?: string; timeZone?: string }; startAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxAmount?: { currency: string; totalMinor: number }; typeCode?: string; unconvertedAmount?: string; unconvertedTaxAmount?: string }[]; journeys: { departureAt?: string | { date: string; time?: string; timeZone?: string }; destination?: string; durationMinutes?: number; origin?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; segmentCount?: number }[]; meals: { code?: string; description?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; profiles: { reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; type?: string }[]; retentionEndsOn?: string; retrievedAt?: string | { date: string; time?: string; timeZone?: string }; seats: { characteristics?: string[]; number: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; segments: { aircraftCode?: string; aircraftName?: string; arrival?: { airportCode?: string; gate?: string; scheduledAt?: string | { date: string; time?: string; timeZone?: string }; terminalCode?: string; terminalName?: string; updatedAt?: string | { date: string; time?: string; timeZone?: string } }; bookingClass?: string; cabinCode?: string; cabinName?: string; createdAt?: string | { date: string; time?: string; timeZone?: string }; departure?: { airportCode?: string; gate?: string; scheduledAt?: string | { date: string; time?: string; timeZone?: string }; terminalCode?: string; terminalName?: string; updatedAt?: string | { date: string; time?: string; timeZone?: string } }; distanceMiles?: number; durationMinutes?: number; fareBasis?: string; hiddenStops?: { airportCode?: string; arrivalAt?: string | { date: string; time?: string; timeZone?: string }; departureAt?: string | { date: string; time?: string; timeZone?: string }; durationMinutes?: number }[]; identityDocuments?: { reference: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; kind: "FLIGHT"; marketingCarrierCode?: string; marketingCarrierName?: string; marketingFlightNumber?: string; operatingCarrierCode?: string; operatingCarrierName?: string; operatingFlightNumber?: string; past?: boolean; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; seats?: number; sourceType?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierConfirmation?: string }[]; sourceDigest?: string; specialRequests: { code: string; description?: string; messageOmitted?: boolean; name?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; ticketed?: boolean; totals: { kind: "FLIGHT" | "FLIGHT_CURRENT" | "HOTEL" | "CAR_RENTAL" | "ANCILLARY" | "RESERVATION"; money: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; travelers: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; birthDate?: string; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; gender?: string; givenName?: string; guaranteeReferences?: string[]; identityDocuments?: { birthDate?: string; citizenshipCountryCode?: string; destinationAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; expiresOn?: string; gender?: string; givenName?: string; hostCountryCode?: string; issuedOn?: string; issuingCountryCode?: string; middleName?: string; number?: string; passportType?: string; placeOfIssue?: string; primaryHolder?: boolean; reference?: string; residenceCountryCode?: string; surname?: string; type?: string; visaType?: string }[]; loyaltyPrograms?: LoyaltyProgram[]; middleName?: string; nameReference?: string; passengerType?: string; phones?: { label?: string; number: string }[]; reference: string; sourceReference?: string; surname?: string; unresolvedPaymentMethodIndices?: number[] }[]; updateCount?: number; updatedAt?: string | { date: string; time?: string; timeZone?: string }; updater?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; version: 1 }; normalizationVersion: number; observedAt: string; recordedAt: string }; providerProductId: string; quoteId: string | null; reservation: { holdExpiresAt: string | null; observation: { isCancelable: boolean | null; isTicketed: boolean | null; observedAt: string; statuses: { code: string | null; itemId: string; kind: "FLIGHT" | "HOTEL" | "TICKET"; name: string | null }[] } | null; paymentDeadline: string | null; providerLocator: string | null; refusal?: { code: string; message: string } | null; state: "NOT_STARTED" | "HOLDING" | "HELD" | "CONFIRMED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "UNKNOWN"; supplierConfirmations?: { marketingCarrierCode: CarrierCode; supplierConfirmation: string }[]; ticketingDeadlines?: (string | { date: string; time?: string; timeZone?: string })[] }; reservationState: "NOT_STARTED" | "HOLDING" | "HELD" | "CONFIRMED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "UNKNOWN"; saveCardConsentCopy?: string; specialRequest?: string | null; status: "DRAFT" | "AWAITING_PAYMENT" | "HOLDING" | "HELD" | "PAYMENT_PROCESSING" | "TICKETING" | "BOOKED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "NEEDS_ATTENTION" | "FAILED"; termsDigest: TermsDigest; timeline: { code: string; occurredAt: string; summary: string }[]; travelReferenceId: string | null; travelersTripId: string | null; tripItineraryId?: string; updatedAt: string; viewerRole?: "ADVISOR" | "GUEST" | "PAYER" | "STAFF" | "TRAVELER" } | { previousPrice: BookingPriceSnapshot; quote: BookingQuote; status: "PRICE_CHANGED"; termsChanged: boolean };
+export type OrderCreateResponse = CreateOrderResponse | OrderOfferReview;
 
-export type OrderGetResponse = Order | { advisorUserId: string | null; allowedActions: unknown[]; amount: { currency: string; totalMinor: number } | null; assignment: { mode: "INHERIT" } | { mode: "UNASSIGNED" } | { advisorUserId: string; mode: "ASSIGNED" }; bookingOrigin: "NICER" | "EXTERNAL" | "UNKNOWN"; companyName: string; createdAt: string; entryMethod: "IMPORT" | "MANUAL"; orderId: string; orderVersion: number; product: { detail?: { car?: { distanceAllowance?: string; dropOff?: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; guaranteeType?: string; pickUp?: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; rateCode?: string; refundable?: boolean; rentalDays?: number; supplierCode?: string; vehicleCategory?: string; vehicleModel?: string; vehicleType?: string; vehicleTypeCode?: string; vehicles?: number }; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string }; fare?: { calculationLine?: string; changeable?: boolean; fareBasis?: string; negotiated?: boolean; refundable?: boolean; taxes?: { amount: { currency: string; totalMinor: number }; code: string }[]; tickets?: { issuedOn?: string; issuingOfficeId?: string; number: string; status?: string }[]; tourCode?: string }; hotel?: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; cancellationPolicy?: string; chainCode?: string; chainName?: string; checkInTime?: string; checkOutTime?: string; clientRateCode?: string; corporateRateCode?: string; emergencyPhones?: string[]; faxes?: string[]; guaranteeType?: string; guaranteeTypeCode?: string; guests?: number; nightlyRate?: { currency: string; totalMinor: number }; nights?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; paymentPolicy?: string; phones?: string[]; productCode?: string; propertyId?: string; providerPropertyId?: string; rateCode?: string; rateDescription?: string[]; refundPenalties?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; refundable?: boolean; roomDescription?: string; roomType?: string; roomTypeCode?: string; rooms?: number; sourceTypeCode?: string; sourceTypeName?: string; specialInstructions?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; references?: { agencyIataNumber?: string; agencyProfileId?: string; corporateProfileId?: string; providerSegmentIds?: string[] } }; end: string | null; kind: ProductKind; name: string; start: string | null; supplierConfirmation: string | null; supplierName: string | null }; providerConfigId: string | null; providerKey: ProviderKey; providerLocator: string | null; providerObservation?: { evidence: { ancillaries: { applicability?: string; categoryCode?: string; categoryName?: string; code?: string; commissionable?: boolean; documentReference?: string; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; name?: string; quantity?: number; reference: string; refundable?: boolean; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; source?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; subcode?: string; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; vendorCode?: string }[]; baggage: { allowance?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; charges?: { amount?: { currency: string; totalMinor: number }; checkInOnly?: boolean; description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; kind: "CHECKED" | "CABIN" | "OTHER"; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; cancelable?: boolean; contacts: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; surname?: string }[]; createdAt?: string | { date: string; time?: string; timeZone?: string }; creator?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; documents: { bundled?: boolean; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; coupons?: { number?: number; reference?: string; segmentReference?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; issuedAt?: string | { date: string; time?: string; timeZone?: string }; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "ELECTRONIC_TICKET" | "NON_ELECTRONIC_TICKET" | "ANCILLARY_DOCUMENT" | "OTHER"; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; number?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; fareRules: { cancelable?: boolean; changeable?: boolean; destination?: string; exchangePenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; origin?: string; passengerType?: string; reference: string; refundPenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; refundable?: boolean; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; supplierCode?: string }[]; fares: { bundledServices?: { amount?: { currency: string; totalMinor: number }; code?: string; description?: string; quantity?: number; type?: string }[]; calculationLine?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; components?: { accountCode?: string; baseAmount?: { currency: string; totalMinor: number }; brandAttributes?: string[]; brandCode?: string; brandName?: string; checkedBaggage?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; currentItinerary?: boolean; fareBasis?: string; programCode?: string; programName?: string; reference?: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; createdAt?: string | { date: string; time?: string; timeZone?: string }; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; negotiated?: boolean; originalMoney?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; pricedTravelerType?: string; purchaseDeadline?: string | { date: string; time?: string; timeZone?: string }; recordTypeCode?: string; recordTypeName?: string; reference: string; requestedTravelerType?: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; tourCode?: string; typeCode?: string; typeName?: string; validPricing?: boolean }[]; guarantees: { approval?: { amount?: { currency: string; totalMinor: number }; expiresAt?: string | { date: string; time?: string; timeZone?: string }; requestedAt?: string | { date: string; time?: string; timeZone?: string }; supplierCode?: string }; card?: { brand: string | null; expiresYearMonth: string | null; holderName?: string | null; last4: string | null }; holder?: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; surname?: string }; kind: "CARD" | "CASH" | "CHECK" | "AGENCY" | "OTHER" | "UNKNOWN"; linkedGuaranteeReferences?: string[]; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; tripTypes?: string[]; typeCode?: string; typeName?: string; useTypes?: string[] }[]; history: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; cardLast4?: string; code?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; confirmation?: string; description?: string; destination?: string; documentReference?: string; end?: string | { date: string; time?: string; timeZone?: string }; endAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; fareApplicationType?: string; guaranteeReferences?: string[]; invoiceReferences?: string[]; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "SEGMENT" | "SERVICE" | "ACCOUNTING" | "CREATED" | "UPDATED" | "TICKETING" | "RETENTION" | "OTHER"; messageOmitted?: boolean; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; occurredAt?: string | { date: string; time?: string; timeZone?: string }; origin?: string; paymentType?: string; quantity?: number; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; start?: string | { date: string; time?: string; timeZone?: string }; startAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxAmount?: { currency: string; totalMinor: number }; typeCode?: string; unconvertedAmount?: string; unconvertedTaxAmount?: string }[]; journeys: { departureAt?: string | { date: string; time?: string; timeZone?: string }; destination?: string; durationMinutes?: number; origin?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; segmentCount?: number }[]; meals: { code?: string; description?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; profiles: { reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; type?: string }[]; retentionEndsOn?: string; retrievedAt?: string | { date: string; time?: string; timeZone?: string }; seats: { characteristics?: string[]; number: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; segments: { aircraftCode?: string; aircraftName?: string; arrival?: { airportCode?: string; gate?: string; scheduledAt?: string | { date: string; time?: string; timeZone?: string }; terminalCode?: string; terminalName?: string; updatedAt?: string | { date: string; time?: string; timeZone?: string } }; bookingClass?: string; cabinCode?: string; cabinName?: string; createdAt?: string | { date: string; time?: string; timeZone?: string }; departure?: { airportCode?: string; gate?: string; scheduledAt?: string | { date: string; time?: string; timeZone?: string }; terminalCode?: string; terminalName?: string; updatedAt?: string | { date: string; time?: string; timeZone?: string } }; distanceMiles?: number; durationMinutes?: number; fareBasis?: string; hiddenStops?: { airportCode?: string; arrivalAt?: string | { date: string; time?: string; timeZone?: string }; departureAt?: string | { date: string; time?: string; timeZone?: string }; durationMinutes?: number }[]; identityDocuments?: { reference: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; kind: "FLIGHT"; marketingCarrierCode?: string; marketingCarrierName?: string; marketingFlightNumber?: string; operatingCarrierCode?: string; operatingCarrierName?: string; operatingFlightNumber?: string; past?: boolean; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; seats?: number; sourceType?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierConfirmation?: string }[]; sourceDigest?: string; specialRequests: { code: string; description?: string; messageOmitted?: boolean; name?: string; reference: string; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] }; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; ticketed?: boolean; totals: { kind: "FLIGHT" | "FLIGHT_CURRENT" | "HOTEL" | "CAR_RENTAL" | "ANCILLARY" | "RESERVATION"; money: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; scope: { segmentReferences: string[]; serviceReferences: string[]; travelerReferences: string[]; unresolvedSegmentIndices: number[]; unresolvedTravelerIndices: number[] } }[]; travelers: { address?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; birthDate?: string; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; gender?: string; givenName?: string; guaranteeReferences?: string[]; identityDocuments?: { birthDate?: string; citizenshipCountryCode?: string; destinationAddress?: { city?: string; cityCode?: string; countryCode?: string; lines?: string[]; name?: string; postalCode?: string; stateProvince?: string; street?: string }; expiresOn?: string; gender?: string; givenName?: string; hostCountryCode?: string; issuedOn?: string; issuingCountryCode?: string; middleName?: string; number?: string; passportType?: string; placeOfIssue?: string; primaryHolder?: boolean; reference?: string; residenceCountryCode?: string; surname?: string; type?: string; visaType?: string }[]; loyaltyPrograms?: LoyaltyProgram[]; middleName?: string; nameReference?: string; passengerType?: string; phones?: { label?: string; number: string }[]; reference: string; sourceReference?: string; surname?: string; unresolvedPaymentMethodIndices?: number[] }[]; updateCount?: number; updatedAt?: string | { date: string; time?: string; timeZone?: string }; updater?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; version: 1 }; normalizationVersion: number; observedAt: string; recordedAt: string }; status: "DRAFT" | "AWAITING_PAYMENT" | "HOLDING" | "HELD" | "PAYMENT_PROCESSING" | "TICKETING" | "BOOKED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "NEEDS_ATTENTION" | "FAILED"; travelersTripId: string | null; updatedAt: string };
+export type OrderFulfillment = { externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "TICKET"; passengerReference: string; ticketNumber: string } | { confirmationNumber: string; externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "HOTEL_CONFIRMATION" } | { documentUrl?: string | null; externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "POLICY"; policyNumber: string } | { externalReference: string; fulfillmentId: string; issuedAt: string | null; kind: "VOUCHER"; voucherReference: string };
+
+export type OrderGetResponse = Order | RecordedOrder;
+
+export type OrderLifecycleStatus = "DRAFT" | "AWAITING_PAYMENT" | "HOLDING" | "HELD" | "PAYMENT_PROCESSING" | "TICKETING" | "BOOKED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "NEEDS_ATTENTION" | "FAILED";
 
 export interface OrderListItem {
   bookedByUserId: string | null;
@@ -1764,9 +1894,16 @@ export interface OrderListItem {
   productName: string;
   productType: "PLANNING_FEE" | "EXTRA_PAYMENT" | "HOTEL" | "FLIGHT" | "INSURANCE" | "CAR_RENTAL";
   providerLocator: string | null;
-  status: "DRAFT" | "AWAITING_PAYMENT" | "HOLDING" | "HELD" | "PAYMENT_PROCESSING" | "TICKETING" | "BOOKED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "NEEDS_ATTENTION" | "FAILED";
+  status: OrderLifecycleStatus;
   travelDates: { end: string | null; start: string | null };
   travelersTripId: string | null;
+}
+
+export interface OrderOfferReview {
+  previousPrice: BookingPriceSnapshot;
+  quote: BookingQuote;
+  status: "PRICE_CHANGED";
+  termsChanged: boolean;
 }
 
 export interface OrderPaymentSubmitBody {
@@ -1774,7 +1911,7 @@ export interface OrderPaymentSubmitBody {
   saveFor?: { kind: "NONE" } | { kind: "USER" } | { consentAccepted: true; kind: "TRIP"; travelersTripId: string } | { consentAccepted: true; consentCopy: string; kind: "ADVISOR" };
 }
 
-export type OrderPaymentSubmitResponse = { amount: Money; createdAt: string; nextAction: { clientSecret?: string; type: "CONFIRM_NICER_PAYMENT" } | null; paymentAttemptId: string; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT"; reason: { code: string; message: string; retryable: boolean } | null; status: "REQUIRES_ACTION" | "AUTHORIZED" | "PROCESSING" | "SUCCEEDED" | "DECLINED" | "UNKNOWN" | "CANCELLED"; usedMethod?: { brand: string | null; funding?: string | null; last4: string | null; wallet?: string | null } | null } | { action: { token: string; url: string }; collectionId: string; expiresAt: string; status: "AWAITING_CARD"; type: "PROVIDER_CARD_COLLECTION" };
+export type OrderPaymentSubmitResponse = PaymentAttempt | { action: { token: string; url: string }; collectionId: string; expiresAt: string; status: "AWAITING_CARD"; type: "PROVIDER_CARD_COLLECTION" };
 
 export type OrderProductSnapshot = BookingProductSnapshot | DirectProductSnapshot;
 
@@ -1807,7 +1944,7 @@ export interface ParticipantSlotRequirement {
   role: "DRIVER" | "GUEST" | "INSURED" | "PAYER" | "TRAVELER";
 }
 
-export type PayeeActionRunBody = { cycleDays: number[]; expectedVersion: number; legalName?: string | null; minimumPayoutMinor: number; payeeKind: "ADVISOR" | "COMPANY"; payoutMethod?: "STRIPE_CONNECT" | "CHECK" | "MANUAL" | null; statementsEnabled: boolean; statementsStartOn?: string | null; taxFormStatus: "MISSING" | "W9_ON_FILE" | "W8_ON_FILE"; type: "SAVE_SETTINGS" } | { payeeKind: "ADVISOR" | "COMPANY"; type: "START_STRIPE_ONBOARDING" } | { payeeKind: "ADVISOR" | "COMPANY"; type: "REFRESH_STRIPE_ACCOUNT" };
+export type PayeeActionRunBody = { cycleDays: number[]; expectedVersion: number; legalName?: string | null; minimumPayoutMinor: number; payeeKind: "ADVISOR" | "COMPANY"; payoutMethod?: PayoutMethod | null; statementsEnabled: boolean; statementsStartOn?: string | null; taxFormStatus: "MISSING" | "W9_ON_FILE" | "W8_ON_FILE"; type: "SAVE_SETTINGS" } | { payeeKind: "ADVISOR" | "COMPANY"; type: "START_STRIPE_ONBOARDING" } | { payeeKind: "ADVISOR" | "COMPANY"; type: "REFRESH_STRIPE_ACCOUNT" };
 
 export interface PayeeActionRunResponse {
   onboardingUrl: string | null;
@@ -1822,7 +1959,7 @@ export interface PayeeSettings {
   nextCycleOn: string | null;
   payeeId: string;
   payeeKind: "ADVISOR" | "COMPANY";
-  payoutMethod: "STRIPE_CONNECT" | "CHECK" | "MANUAL" | null;
+  payoutMethod: PayoutMethod | null;
   payoutReady: boolean;
   statementsEnabled: boolean;
   statementsStartOn: string | null;
@@ -1839,9 +1976,40 @@ export interface PayeesListResponse {
   nextCursor: string | null;
 }
 
+export interface PaymentAttempt {
+  amount: Money;
+  createdAt: string;
+  nextAction: { clientSecret?: string; type: "CONFIRM_NICER_PAYMENT" } | null;
+  paymentAttemptId: string;
+  purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT";
+  reason: { code: string; message: string; retryable: boolean } | null;
+  status: "REQUIRES_ACTION" | "AUTHORIZED" | "PROCESSING" | "SUCCEEDED" | "DECLINED" | "UNKNOWN" | "CANCELLED";
+  usedMethod?: { brand: string | null; funding?: string | null; last4: string | null; wallet?: string | null } | null;
+}
+
 export type PaymentMethodActionRunBody = { travelerId?: TravelerId; travelersTripId?: string; type: "LIST" } | { saveFor: { kind: "NONE" } | { kind: "USER" } | { consentAccepted: true; kind: "TRIP"; travelersTripId: string }; type: "START_SETUP"; usage: "PROVIDER_CARD" } | { recipientEmail?: string; travelerId?: TravelerId; travelersTripId?: string; type: "CREATE_TRIP_CARD_LINK" } | { paymentMethodId: string; scope: { kind: "USER" } | { kind: "TRIP"; travelersTripId: string } | { advisorUserId?: string; kind: "ADVISOR" }; type: "REVOKE" };
 
-export type PaymentMethodCardLinkCompleteResponse = { methods: { authorizations: { advisorName?: string | null; advisorUserId: string | null; authorizedAt: string | null; kind: "TRIP" | "ADVISOR"; recipientEmail?: string | null; travelerId?: TravelerId | null; travelersTripId: string | null; tripTitle?: string | null }[]; brand: string | null; expiry: string | null; label: string; last4: string | null; paymentMethodId: string; scopes: ("USER" | "TRIP" | "ADVISOR")[]; usable: boolean; usableUntil: string | null }[]; status: "LISTED" } | { collection: { collectionToken: string; collectionUrl: string; type: "COLLECT_PROVIDER_CARD" }; setupId: string; status: "AWAITING_CARD" } | { nextAction: { clientSecret: string; type: "CONFIRM_NICER_CARD_SETUP" }; setupId: string; status: "REQUIRES_ACTION" } | { expiresAt: string | null; paymentMethodId: string | null; status: "COMPLETED"; travelersTripId: string | null; url: string | null };
+export type PaymentMethodCardLinkCompleteResponse = { methods: PaymentMethodSummary[]; status: "LISTED" } | { collection: { collectionToken: string; collectionUrl: string; type: "COLLECT_PROVIDER_CARD" }; setupId: string; status: "AWAITING_CARD" } | { nextAction: { clientSecret: string; type: "CONFIRM_NICER_CARD_SETUP" }; setupId: string; status: "REQUIRES_ACTION" } | { expiresAt: string | null; paymentMethodId: string | null; status: "COMPLETED"; travelersTripId: string | null; url: string | null };
+
+export interface PaymentMethodSummary {
+  /**
+   * The card's live TRIP and ADVISOR authorizations the caller may see: enough
+   * to pick the right client's card (when it was authorized, the trip it came
+   * from and its title, the recipient named, the CRM traveler it belongs to).
+   * Empty for a card that is only the caller's own.
+   */
+  authorizations: { advisorName?: string | null; advisorUserId: string | null; authorizedAt: string | null; kind: "TRIP" | "ADVISOR"; recipientEmail?: string | null; travelerId?: TravelerId | null; travelersTripId: string | null; tripTitle?: string | null }[];
+  brand: string | null;
+  expiry: string | null;
+  label: string;
+  last4: string | null;
+  paymentMethodId: string;
+  scopes: GrantScopeKind[];
+  usable: boolean;
+  usableUntil: string | null;
+}
+
+export type PaymentState = "NOT_STARTED" | "AWAITING_METHOD" | "REQUIRES_ACTION" | "PROCESSING" | "AUTHORIZED" | "SUCCEEDED" | "DECLINED" | "CANCELLED" | "PARTIALLY_REFUNDED" | "REFUNDED" | "UNKNOWN";
 
 export interface PaymentTerms {
   acceptedCopy: string;
@@ -1875,7 +2043,7 @@ export interface Payout {
   createdAt: string;
   currency: CurrencyCode;
   failureReason: string | null;
-  method: "STRIPE_CONNECT" | "CHECK" | "MANUAL";
+  method: PayoutMethod;
   paidAt: string | null;
   payeeId: string;
   payeeKind: "ADVISOR" | "COMPANY";
@@ -1884,9 +2052,15 @@ export interface Payout {
   processorReference: string | null;
   statementId: string;
   statementNumber: string;
-  status: "PENDING" | "PAID" | "FAILED" | "CANCELLED";
+  status: PayoutStatus;
   updatedAt: string;
 }
+
+export type PayoutMethod = "STRIPE_CONNECT" | "CHECK" | "MANUAL";
+
+export type PayoutStatus = "PENDING" | "PAID" | "FAILED" | "CANCELLED";
+
+export type PeriodComparison = "PREVIOUS_PERIOD" | "SAME_PERIOD_LAST_YEAR" | "NONE";
 
 /**
  * A postal address: street, city, state, postal code and country.
@@ -2052,7 +2226,7 @@ export interface ProductionBySupplierRow {
   currency: CurrencyCode;
   expectedMinor: number;
   grossMinor: number;
-  kind: "PROPERTY" | "CRUISE_LINE" | "TOUR_OPERATOR" | "DMC" | "AIRLINE" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "OTHER" | null;
+  kind: SupplierKind | null;
   receivedMinor: number;
   reportingCommissionableMinor: number | null;
   reportingExpectedMinor: number | null;
@@ -2092,7 +2266,7 @@ export interface QuotePolicy {
 
 export interface ReceivablesAgingRow {
   balanceMinor: number;
-  byAgingBucket: { agingBucket: "NOT_TRAVELED" | "0_30" | "31_60" | "61_90" | "91_180" | "180_PLUS"; balanceMinor: number; count: number }[];
+  byAgingBucket: { agingBucket: AgingBucket; balanceMinor: number; count: number }[];
   count: number;
   currency: CurrencyCode;
   overdueCount: number;
@@ -2105,17 +2279,19 @@ export interface ReceivablesAgingRow {
 
 export interface ReceivablesTotal {
   balanceMinor: number;
-  byAgingBucket: { agingBucket: "NOT_TRAVELED" | "0_30" | "31_60" | "61_90" | "91_180" | "180_PLUS"; balanceMinor: number; count: number }[];
+  byAgingBucket: { agingBucket: AgingBucket; balanceMinor: number; count: number }[];
   count: number;
   currency: CurrencyCode;
   overdueCount: number;
   overdueMinor: number;
 }
 
+export type ReconciliationExceptionKind = "UNMATCHED_LINE" | "PENDING_REVIEW_LINE" | "OVERPAID_ITEM" | "PENDING_CLAIM";
+
 export interface ReconciliationExceptionRow {
   amountMinor: number;
   currency: CurrencyCode;
-  exception: "UNMATCHED_LINE" | "PENDING_REVIEW_LINE" | "OVERPAID_ITEM" | "PENDING_CLAIM";
+  exception: ReconciliationExceptionKind;
   occurredOn: string;
   reference: string;
   remittanceId: string | null;
@@ -2128,7 +2304,28 @@ export interface ReconciliationExceptionTotal {
   amountMinor: number;
   count: number;
   currency: CurrencyCode;
-  exception: "UNMATCHED_LINE" | "PENDING_REVIEW_LINE" | "OVERPAID_ITEM" | "PENDING_CLAIM";
+  exception: ReconciliationExceptionKind;
+}
+
+export interface RecordedOrder {
+  advisorUserId: string | null;
+  allowedActions: unknown[];
+  amount: { currency: string; totalMinor: number } | null;
+  assignment: { mode: "INHERIT" } | { mode: "UNASSIGNED" } | { advisorUserId: string; mode: "ASSIGNED" };
+  bookingOrigin: "NICER" | "EXTERNAL" | "UNKNOWN";
+  companyName: string;
+  createdAt: string;
+  entryMethod: "IMPORT" | "MANUAL";
+  orderId: string;
+  orderVersion: number;
+  product: { detail?: { car?: { distanceAllowance?: string; dropOff?: { address?: ReservationAddress; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; guaranteeType?: string; pickUp?: { address?: ReservationAddress; at?: string; emergencyPhones?: string[]; faxes?: string[]; locationCode?: string; phones?: string[] }; rateCode?: string; refundable?: boolean; rentalDays?: number; supplierCode?: string; vehicleCategory?: string; vehicleModel?: string; vehicleType?: string; vehicleTypeCode?: string; vehicles?: number }; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string }; fare?: { calculationLine?: string; changeable?: boolean; fareBasis?: string; negotiated?: boolean; refundable?: boolean; taxes?: { amount: { currency: string; totalMinor: number }; code: string }[]; tickets?: { issuedOn?: string; issuingOfficeId?: string; number: string; status?: string }[]; tourCode?: string }; hotel?: { address?: ReservationAddress; cancellationPolicy?: string; chainCode?: string; chainName?: string; checkInTime?: string; checkOutTime?: string; clientRateCode?: string; corporateRateCode?: string; emergencyPhones?: string[]; faxes?: string[]; guaranteeType?: string; guaranteeTypeCode?: string; guests?: number; nightlyRate?: { currency: string; totalMinor: number }; nights?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; paymentPolicy?: string; phones?: string[]; productCode?: string; propertyId?: string; providerPropertyId?: string; rateCode?: string; rateDescription?: string[]; refundPenalties?: { amount?: { currency: string; totalMinor: number }; from?: string; nights?: number; percentage?: string; to?: string }[]; refundable?: boolean; roomDescription?: string; roomType?: string; roomTypeCode?: string; rooms?: number; sourceTypeCode?: string; sourceTypeName?: string; specialInstructions?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; references?: { agencyIataNumber?: string; agencyProfileId?: string; corporateProfileId?: string; providerSegmentIds?: string[] } }; end: string | null; kind: ProductKind; name: string; start: string | null; supplierConfirmation: string | null; supplierName: string | null };
+  providerConfigId: string | null;
+  providerKey: ProviderKey;
+  providerLocator: string | null;
+  providerObservation?: { evidence: { ancillaries: { applicability?: string; categoryCode?: string; categoryName?: string; code?: string; commissionable?: boolean; documentReference?: string; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; name?: string; quantity?: number; reference: string; refundable?: boolean; scope: ReservationAssociation; source?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; subcode?: string; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; vendorCode?: string }[]; baggage: { allowance?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; charges?: { amount?: { currency: string; totalMinor: number }; checkInOnly?: boolean; description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; kind: "CHECKED" | "CABIN" | "OTHER"; reference: string; scope: ReservationAssociation }[]; cancelable?: boolean; contacts: { address?: ReservationAddress; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; reference: string; scope: ReservationAssociation; surname?: string }[]; createdAt?: ReservationTimestamp; creator?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; documents: { bundled?: boolean; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; coupons?: { number?: number; reference?: string; segmentReference?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; issuedAt?: ReservationTimestamp; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "ELECTRONIC_TICKET" | "NON_ELECTRONIC_TICKET" | "ANCILLARY_DOCUMENT" | "OTHER"; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; number?: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; fareRules: { cancelable?: boolean; changeable?: boolean; destination?: string; exchangePenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; origin?: string; passengerType?: string; reference: string; refundPenalties?: { amount?: { currency: string; totalMinor: number }; applicability?: string; conditionsApply?: boolean; hasNoShowCost?: boolean; noShowAmount?: { currency: string; totalMinor: number } }[]; refundable?: boolean; scope: ReservationAssociation; supplierCode?: string }[]; fares: { bundledServices?: { amount?: { currency: string; totalMinor: number }; code?: string; description?: string; quantity?: number; type?: string }[]; calculationLine?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; components?: { accountCode?: string; baseAmount?: { currency: string; totalMinor: number }; brandAttributes?: string[]; brandCode?: string; brandName?: string; checkedBaggage?: { maximumPieces?: number; pieces?: { description?: string; maximumSizeCentimeters?: number; maximumSizeInches?: number; maximumWeightKilograms?: number; maximumWeightPounds?: number; pieces?: number }[]; totalWeightKilograms?: number }; currentItinerary?: boolean; fareBasis?: string; programCode?: string; programName?: string; reference?: string; scope: ReservationAssociation }[]; createdAt?: ReservationTimestamp; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; negotiated?: boolean; originalMoney?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; pricedTravelerType?: string; purchaseDeadline?: ReservationTimestamp; recordTypeCode?: string; recordTypeName?: string; reference: string; requestedTravelerType?: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxes?: { amount?: { currency: string; totalMinor: number }; code?: string; unconvertedAmount?: string }[]; tourCode?: string; typeCode?: string; typeName?: string; validPricing?: boolean }[]; guarantees: { approval?: { amount?: { currency: string; totalMinor: number }; expiresAt?: ReservationTimestamp; requestedAt?: ReservationTimestamp; supplierCode?: string }; card?: { brand: string | null; expiresYearMonth: string | null; holderName?: string | null; last4: string | null }; holder?: { address?: ReservationAddress; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; givenName?: string; middleName?: string; phones?: { label?: string; number: string }[]; surname?: string }; kind: "CARD" | "CASH" | "CHECK" | "AGENCY" | "OTHER" | "UNKNOWN"; linkedGuaranteeReferences?: string[]; reference: string; scope: ReservationAssociation; tripTypes?: string[]; typeCode?: string; typeName?: string; useTypes?: string[] }[]; history: { address?: ReservationAddress; cardLast4?: string; code?: string; commission?: { amount?: { currency: string; totalMinor: number }; percentage?: string; text?: string; unconvertedAmount?: string }; confirmation?: string; description?: string; destination?: string; documentReference?: string; end?: ReservationTimestamp; endAddress?: ReservationAddress; fareApplicationType?: string; guaranteeReferences?: string[]; invoiceReferences?: string[]; issuer?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; kind: "SEGMENT" | "SERVICE" | "ACCOUNTING" | "CREATED" | "UPDATED" | "TICKETING" | "RETENTION" | "OTHER"; messageOmitted?: boolean; money?: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; occurredAt?: ReservationTimestamp; origin?: string; paymentType?: string; quantity?: number; reference: string; scope: ReservationAssociation; start?: ReservationTimestamp; startAddress?: ReservationAddress; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierCode?: string; taxAmount?: { currency: string; totalMinor: number }; typeCode?: string; unconvertedAmount?: string; unconvertedTaxAmount?: string }[]; journeys: { departureAt?: ReservationTimestamp; destination?: string; durationMinutes?: number; origin?: string; reference: string; scope: ReservationAssociation; segmentCount?: number }[]; meals: { code?: string; description?: string; reference: string; scope: ReservationAssociation }[]; profiles: { reference: string; scope: ReservationAssociation; type?: string }[]; retentionEndsOn?: string; retrievedAt?: ReservationTimestamp; seats: { characteristics?: string[]; number: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; segments: { aircraftCode?: string; aircraftName?: string; arrival?: { airportCode?: string; gate?: string; scheduledAt?: ReservationTimestamp; terminalCode?: string; terminalName?: string; updatedAt?: ReservationTimestamp }; bookingClass?: string; cabinCode?: string; cabinName?: string; createdAt?: ReservationTimestamp; departure?: { airportCode?: string; gate?: string; scheduledAt?: ReservationTimestamp; terminalCode?: string; terminalName?: string; updatedAt?: ReservationTimestamp }; distanceMiles?: number; durationMinutes?: number; fareBasis?: string; hiddenStops?: { airportCode?: string; arrivalAt?: ReservationTimestamp; departureAt?: ReservationTimestamp; durationMinutes?: number }[]; identityDocuments?: { reference: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; kind: "FLIGHT"; marketingCarrierCode?: string; marketingCarrierName?: string; marketingFlightNumber?: string; operatingCarrierCode?: string; operatingCarrierName?: string; operatingFlightNumber?: string; past?: boolean; reference: string; scope: ReservationAssociation; seats?: number; sourceType?: string; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" }; supplierConfirmation?: string }[]; sourceDigest?: string; specialRequests: { code: string; description?: string; messageOmitted?: boolean; name?: string; reference: string; scope: ReservationAssociation; status?: { code?: string; name?: string; state: "CONFIRMED" | "PENDING" | "CANCELLED" | "ISSUED" | "VOIDED" | "REFUNDED" | "USED" | "EXCHANGED" | "OPEN" | "UNKNOWN" } }[]; ticketed?: boolean; totals: { kind: "FLIGHT" | "FLIGHT_CURRENT" | "HOTEL" | "CAR_RENTAL" | "ANCILLARY" | "RESERVATION"; money: { currency: string; feesMinor?: number; subtotalMinor?: number; taxesMinor?: number; totalMinor?: number }; scope: ReservationAssociation }[]; travelers: { address?: ReservationAddress; birthDate?: string; displayName?: string; emails?: string[]; emergencyPhones?: { label?: string; number: string }[]; faxes?: string[]; gender?: string; givenName?: string; guaranteeReferences?: string[]; identityDocuments?: { birthDate?: string; citizenshipCountryCode?: string; destinationAddress?: ReservationAddress; expiresOn?: string; gender?: string; givenName?: string; hostCountryCode?: string; issuedOn?: string; issuingCountryCode?: string; middleName?: string; number?: string; passportType?: string; placeOfIssue?: string; primaryHolder?: boolean; reference?: string; residenceCountryCode?: string; surname?: string; type?: string; visaType?: string }[]; loyaltyPrograms?: LoyaltyProgram[]; middleName?: string; nameReference?: string; passengerType?: string; phones?: { label?: string; number: string }[]; reference: string; sourceReference?: string; surname?: string; unresolvedPaymentMethodIndices?: number[] }[]; updateCount?: number; updatedAt?: ReservationTimestamp; updater?: { agencyIataNumber?: string; homeOfficeId?: string; officeId?: string; supplierCode?: string; userCode?: string }; version: 1 }; normalizationVersion: number; observedAt: string; recordedAt: string };
+  status: OrderLifecycleStatus;
+  travelersTripId: string | null;
+  updatedAt: string;
 }
 
 export type RemittanceAction = { allocations: AllocationRequest[]; note?: string; remittanceLineId: string; type: "ALLOCATE" } | { allocationId: string; amountMinor?: number; reason: string; type: "REVERSE_ALLOCATION" } | { duplicateOfRemittanceId: string; reason: string; type: "MARK_DUPLICATE" } | { reason: string; type: "UNMARK_DUPLICATE" } | { reason: string; type: "VOID" } | { claimId: string; note?: string; type: "APPROVE_CLAIM" } | { claimId: string; reason: string; type: "REJECT_CLAIM" };
@@ -2158,7 +2355,7 @@ export interface RemittanceAllocation {
 export interface RemittanceBatch {
   allowedActions: ("APPLY_MAPPING" | "SAVE_PRESET" | "EDIT_LINE" | "EXCLUDE_LINE" | "INCLUDE_LINE" | "SET_MATCH" | "RESET_MATCHES" | "RERUN_MATCHING" | "RECONCILE" | "UNDO_RECONCILE" | "DISCARD")[];
   batchId: string;
-  channel: "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER";
+  channel: CommissionChannel;
   committedAt: string | null;
   committedByUserId: string | null;
   companyName: string;
@@ -2176,12 +2373,12 @@ export interface RemittanceBatch {
   sizeBytes: number;
   source: "FILE_IMPORT";
   stats: RemittanceBatchStats;
-  status: "AWAITING_UPLOAD" | "UPLOADED" | "PARSING" | "READY" | "COMMITTING" | "COMMITTED" | "UNDONE" | "DISCARDED" | "FAILED";
+  status: CommissionFileStatus;
   undoneAt: string | null;
   updatedAt: string;
 }
 
-export type RemittanceBatchAction = { mapping: RemittanceImportMapping; type: "APPLY_MAPPING" } | { name: string; type: "SAVE_PRESET" } | { changes: RemittanceLineEdit; remittanceLineId: string; type: "EDIT_LINE" } | { reason: "DUPLICATE" | "NOT_COMMISSION" | "OTHER_COMPANY" | "OTHER"; remittanceLineId: string; type: "EXCLUDE_LINE" } | { remittanceLineId: string; type: "INCLUDE_LINE" } | { allocations: AllocationRequest[]; remittanceLineId: string; type: "SET_MATCH" } | { remittanceLineId?: string; type: "RESET_MATCHES" } | { type: "RERUN_MATCHING" } | { type: "RECONCILE" } | { reason: string; type: "UNDO_RECONCILE" } | { reason?: string; type: "DISCARD" };
+export type RemittanceBatchAction = { mapping: RemittanceImportMapping; type: "APPLY_MAPPING" } | { name: string; type: "SAVE_PRESET" } | { changes: RemittanceLineEdit; remittanceLineId: string; type: "EDIT_LINE" } | { reason: LineExclusionReason; remittanceLineId: string; type: "EXCLUDE_LINE" } | { remittanceLineId: string; type: "INCLUDE_LINE" } | { allocations: AllocationRequest[]; remittanceLineId: string; type: "SET_MATCH" } | { remittanceLineId?: string; type: "RESET_MATCHES" } | { type: "RERUN_MATCHING" } | { type: "RECONCILE" } | { reason: string; type: "UNDO_RECONCILE" } | { reason?: string; type: "DISCARD" };
 
 export interface RemittanceBatchActionRunResponse {
   batch: RemittanceBatch;
@@ -2189,7 +2386,7 @@ export interface RemittanceBatchActionRunResponse {
 }
 
 export interface RemittanceBatchCreateBody {
-  channel: "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER";
+  channel: CommissionChannel;
   fileName: string;
   format: "CSV" | "TSV" | "TXT" | "XLSX";
   presetId?: string | null;
@@ -2212,7 +2409,7 @@ export interface RemittanceBatchGetResponse {
 export interface RemittanceBatchStats {
   excluded: number;
   invalid: number;
-  invalidRows: { errors: { code: "REQUIRED" | "INVALID_AMOUNT" | "INVALID_DATE" | "INVALID_RATE" | "INVALID_VALUE"; field: "amount" | "bookingGross" | "checkIn" | "checkOut" | "clientName" | "confirmationNumber" | "currency" | "fee" | "fxRate" | "identifierNumber" | "originalAmount" | "originalCurrency" | "payableOn" | "payerName" | "paymentReference" | "rate" | "receivedOn" | "supplierName" }[]; rowNumber: number }[];
+  invalidRows: { errors: { code: "REQUIRED" | "INVALID_AMOUNT" | "INVALID_DATE" | "INVALID_RATE" | "INVALID_VALUE"; field: RemittanceImportField }[]; rowNumber: number }[];
   lines: number;
   matched: number;
   pendingReview: number;
@@ -2246,13 +2443,13 @@ export interface RemittanceClaim {
 }
 
 export interface RemittanceCreateBody {
-  channel: "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER";
+  channel: CommissionChannel;
   currency: CurrencyCode;
   feeMinor?: number;
   lines: { allocations?: AllocationRequest[]; amountMinor: number; checkIn?: string; checkOut?: string; clientName?: string; confirmationNumber?: string; grossMinor?: number; identifierNumber?: string; rateBps?: number; supplierName?: string }[];
   note?: string;
   payableOn?: string;
-  payerKind: "SUPPLIER" | "HOST" | "CLIENT" | "OTHER";
+  payerKind: RemittancePayerKind;
   payerName?: string;
   receivedOn: string;
   reference?: string;
@@ -2264,7 +2461,7 @@ export interface RemittanceDetail {
   allocatedMinor: number;
   allowedActions: ("ALLOCATE" | "REVERSE_ALLOCATION" | "MARK_DUPLICATE" | "UNMARK_DUPLICATE" | "VOID" | "APPROVE_CLAIM" | "REJECT_CLAIM")[];
   batchId: string | null;
-  channel: "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER";
+  channel: CommissionChannel;
   claims: RemittanceClaim[];
   companyName: string;
   createdAt: string;
@@ -2279,19 +2476,21 @@ export interface RemittanceDetail {
   notes: CommissionNote[];
   number: string;
   payableOn: string;
-  payerKind: "SUPPLIER" | "HOST" | "CLIENT" | "OTHER";
+  payerKind: RemittancePayerKind;
   payerName: string | null;
   postedAt: string | null;
   receivedOn: string;
   reference: string | null;
   remittanceId: string;
   source: "MANUAL" | "FILE_IMPORT";
-  state: "DRAFT" | "POSTED" | "DUPLICATE" | "VOID";
+  state: RemittanceState;
   supplierId: string | null;
   tags: CommissionTag[];
   unallocatedMinor: number;
   voidReason: string | null;
 }
+
+export type RemittanceImportField = "amount" | "bookingGross" | "checkIn" | "checkOut" | "clientName" | "confirmationNumber" | "currency" | "fee" | "fxRate" | "identifierNumber" | "originalAmount" | "originalCurrency" | "payableOn" | "payerName" | "paymentReference" | "rate" | "receivedOn" | "supplierName";
 
 export interface RemittanceImportMapping {
   columns: { [key: string]: string };
@@ -2311,11 +2510,11 @@ export interface RemittanceLine {
   cells: { [key: string]: string };
   currency: CurrencyCode;
   duplicateOfLineId: string | null;
-  exclusionReason: "DUPLICATE" | "NOT_COMMISSION" | "OTHER_COMPANY" | "OTHER" | null;
+  exclusionReason: LineExclusionReason | null;
   feeMinor: number;
   fxRate: FxRate | null;
   lineNumber: number;
-  matchState: "UNMATCHED" | "PROPOSED" | "PENDING_REVIEW" | "MATCHED" | "EXCLUDED" | "ZERO";
+  matchState: RemittanceLineMatchState;
   originalAmountMinor: number | null;
   originalCurrency: CurrencyCode | null;
   proposals: MatchProposal[];
@@ -2341,6 +2540,8 @@ export interface RemittanceLineEdit {
   supplierName?: string | null;
 }
 
+export type RemittanceLineMatchState = "UNMATCHED" | "PROPOSED" | "PENDING_REVIEW" | "MATCHED" | "EXCLUDED" | "ZERO";
+
 export interface RemittanceLineReceived {
   checkIn: string | null;
   checkOut: string | null;
@@ -2352,6 +2553,10 @@ export interface RemittanceLineReceived {
   supplierName: string | null;
 }
 
+export type RemittancePayerKind = "SUPPLIER" | "HOST" | "CLIENT" | "OTHER";
+
+export type RemittanceState = "DRAFT" | "POSTED" | "DUPLICATE" | "VOID";
+
 export interface RemittanceSuggestionsGetResponse {
   line: RemittanceLine;
   suggestions: MatchProposal[];
@@ -2360,7 +2565,7 @@ export interface RemittanceSuggestionsGetResponse {
 export interface RemittanceSummary {
   allocatedMinor: number;
   batchId: string | null;
-  channel: "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER";
+  channel: CommissionChannel;
   companyName: string;
   createdAt: string;
   currency: CurrencyCode;
@@ -2369,14 +2574,14 @@ export interface RemittanceSummary {
   lineCount: number;
   number: string;
   payableOn: string;
-  payerKind: "SUPPLIER" | "HOST" | "CLIENT" | "OTHER";
+  payerKind: RemittancePayerKind;
   payerName: string | null;
   postedAt: string | null;
   receivedOn: string;
   reference: string | null;
   remittanceId: string;
   source: "MANUAL" | "FILE_IMPORT";
-  state: "DRAFT" | "POSTED" | "DUPLICATE" | "VOID";
+  state: RemittanceState;
   supplierId: string | null;
   unallocatedMinor: number;
 }
@@ -2385,6 +2590,29 @@ export interface RemittancesListResponse {
   items: RemittanceSummary[];
   nextCursor: string | null;
 }
+
+export interface ReservationAddress {
+  city?: string;
+  cityCode?: string;
+  countryCode?: string;
+  lines?: string[];
+  name?: string;
+  postalCode?: string;
+  stateProvince?: string;
+  street?: string;
+}
+
+export interface ReservationAssociation {
+  segmentReferences: string[];
+  serviceReferences: string[];
+  travelerReferences: string[];
+  unresolvedSegmentIndices: number[];
+  unresolvedTravelerIndices: number[];
+}
+
+export type ReservationState = "NOT_STARTED" | "HOLDING" | "HELD" | "CONFIRMED" | "CANCELLATION_PROCESSING" | "CANCELLED" | "EXPIRED" | "UNKNOWN";
+
+export type ReservationTimestamp = string | { date: string; time?: string; timeZone?: string };
 
 export interface Room {
   adults?: number;
@@ -2455,7 +2683,7 @@ export interface ShareFavoritesResponse {
   shareId: string;
 }
 
-export type StatementActionRunBody = { description: string; kind: "CREDIT" | "DEBIT"; quantity: number; type: "ADD_ADJUSTMENT"; unitAmountMinor: number } | { adjustmentId: string; type: "REMOVE_ADJUSTMENT" } | { bodyMarkdown: string; type: "ADD_NOTE" } | { type: "CLOSE" } | { type: "APPROVE" } | { type: "REOPEN" } | { reason: string; type: "VOID" } | { type: "RECOMPUTE" } | { method?: "CHECK" | "MANUAL"; paidOn: string; reference?: string; type: "MARK_PAID" } | { contentType: "application/pdf" | "image/jpeg" | "image/png" | "message/rfc822" | "text/csv" | "text/plain" | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document"; fileName: string; label?: string; sha256: string; sizeBytes: number; type: "ADD_ATTACHMENT" };
+export type StatementActionRunBody = { description: string; kind: "CREDIT" | "DEBIT"; quantity: number; type: "ADD_ADJUSTMENT"; unitAmountMinor: number } | { adjustmentId: string; type: "REMOVE_ADJUSTMENT" } | { bodyMarkdown: string; type: "ADD_NOTE" } | { type: "CLOSE" } | { type: "APPROVE" } | { type: "REOPEN" } | { reason: string; type: "VOID" } | { type: "RECOMPUTE" } | { method?: "CHECK" | "MANUAL"; paidOn: string; reference?: string; type: "MARK_PAID" } | { contentType: AttachmentContentType; fileName: string; label?: string; sha256: string; sizeBytes: number; type: "ADD_ATTACHMENT" };
 
 export interface StatementActionRunResponse {
   statement: StatementDetail;
@@ -2500,7 +2728,7 @@ export interface StatementDetail {
   periodEnd: string;
   periodStart: string;
   statementId: string;
-  status: "OPEN" | "PENDING_APPROVAL" | "APPROVED" | "PAID" | "VOID";
+  status: StatementStatus;
   totalMinor: number;
   updatedAt: string;
   version: number;
@@ -2522,6 +2750,8 @@ export interface StatementLine {
   travelEnd: string | null;
 }
 
+export type StatementStatus = "OPEN" | "PENDING_APPROVAL" | "APPROVED" | "PAID" | "VOID";
+
 export interface StatementSummary {
   adjustmentsMinor: number;
   approvedAt: string | null;
@@ -2540,7 +2770,7 @@ export interface StatementSummary {
   periodEnd: string;
   periodStart: string;
   statementId: string;
-  status: "OPEN" | "PENDING_APPROVAL" | "APPROVED" | "PAID" | "VOID";
+  status: StatementStatus;
   totalMinor: number;
   updatedAt: string;
   version: number;
@@ -2565,7 +2795,7 @@ export interface Suite {
   travelers?: string[];
 }
 
-export type SupplierActionRunBody = { expectedUpdatedAt: string; profile: SupplierProfile; type: "UPDATE" } | { email?: string | null; name?: string | null; notes?: string | null; phone?: string | null; role: "COMMISSIONS" | "ACCOUNTING" | "RESERVATIONS" | "SALES" | "OTHER"; shared?: boolean; type: "ADD_CONTACT" } | { supplierContactId: string; type: "REMOVE_CONTACT" } | { programs: { programId: string; validFrom?: string | null; validTo?: string | null }[]; type: "SET_PROGRAMS" } | { intoSupplierId: string; type: "MERGE" };
+export type SupplierActionRunBody = { expectedUpdatedAt: string; profile: SupplierProfile; type: "UPDATE" } | { email?: string | null; name?: string | null; notes?: string | null; phone?: string | null; role: SupplierContactRole; shared?: boolean; type: "ADD_CONTACT" } | { supplierContactId: string; type: "REMOVE_CONTACT" } | { programs: { programId: string; validFrom?: string | null; validTo?: string | null }[]; type: "SET_PROGRAMS" } | { intoSupplierId: string; type: "MERGE" };
 
 export interface SupplierAddress {
   city: string | null;
@@ -2581,18 +2811,20 @@ export interface SupplierContact {
   name: string | null;
   notes: string | null;
   phone: string | null;
-  role: "COMMISSIONS" | "ACCOUNTING" | "RESERVATIONS" | "SALES" | "OTHER";
+  role: SupplierContactRole;
   shared: boolean;
   supplierContactId: string;
 }
 
+export type SupplierContactRole = "COMMISSIONS" | "ACCOUNTING" | "RESERVATIONS" | "SALES" | "OTHER";
+
 export interface SupplierCreateBody {
   address?: SupplierAddress | null;
-  commissionChannel?: "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER" | null;
+  commissionChannel?: CommissionChannel | null;
   defaultCommissionBps?: number | null;
   defaultPaymentTermDays?: number | null;
   googlePlaceId?: string | null;
-  kind: "PROPERTY" | "CRUISE_LINE" | "TOUR_OPERATOR" | "DMC" | "AIRLINE" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "OTHER";
+  kind: SupplierKind;
   latitude?: number | null;
   longitude?: number | null;
   name: string;
@@ -2604,9 +2836,9 @@ export interface SupplierCreateBody {
 export interface SupplierDetail {
   address: SupplierAddress | null;
   contacts: SupplierContact[];
-  defaults: { commissionBps: number | null; commissionChannel: "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER" | null; paymentTermDays: number | null };
+  defaults: { commissionBps: number | null; commissionChannel: CommissionChannel | null; paymentTermDays: number | null };
   identities: { externalId: string; source: string }[];
-  kind: "PROPERTY" | "CRUISE_LINE" | "TOUR_OPERATOR" | "DMC" | "AIRLINE" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "OTHER";
+  kind: SupplierKind;
   latitude: number | null;
   longitude: number | null;
   mergedIntoSupplierId: string | null;
@@ -2632,13 +2864,15 @@ export interface SupplierDirectoryRow {
   currency: CurrencyCode;
   expectedMinor: number | null;
   grossMinor: number | null;
-  kind: "PROPERTY" | "CRUISE_LINE" | "TOUR_OPERATOR" | "DMC" | "AIRLINE" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "OTHER";
+  kind: SupplierKind;
   name: string;
   programs: { name: string; programId: string; validFrom: string | null; validTo: string | null }[];
   receivedMinor: number | null;
   supplierId: string;
   verified: boolean;
 }
+
+export type SupplierKind = "PROPERTY" | "CRUISE_LINE" | "TOUR_OPERATOR" | "DMC" | "AIRLINE" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "OTHER";
 
 export interface SupplierProduction {
   balanceMinor: number;
@@ -2651,10 +2885,10 @@ export interface SupplierProduction {
 
 export interface SupplierProfile {
   address?: SupplierAddress | null;
-  commissionChannel?: "ARC" | "BSP" | "CHECK" | "ACH" | "WIRE" | "CARD" | "STRIPE" | "CASH" | "HOST_STATEMENT" | "OTHER" | null;
+  commissionChannel?: CommissionChannel | null;
   defaultCommissionBps?: number | null;
   defaultPaymentTermDays?: number | null;
-  kind: "PROPERTY" | "CRUISE_LINE" | "TOUR_OPERATOR" | "DMC" | "AIRLINE" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "OTHER";
+  kind: SupplierKind;
   latitude?: number | null;
   longitude?: number | null;
   name: string;
@@ -2675,7 +2909,7 @@ export interface SupplierSummary {
   city: string | null;
   commissionBps: number | null;
   countryCode: string | null;
-  kind: "PROPERTY" | "CRUISE_LINE" | "TOUR_OPERATOR" | "DMC" | "AIRLINE" | "CAR_RENTAL" | "RAIL" | "INSURANCE" | "TRANSFER" | "OTHER";
+  kind: SupplierKind;
   name: string;
   paymentTermDays: number | null;
   sabreGlobalId?: string | null;
