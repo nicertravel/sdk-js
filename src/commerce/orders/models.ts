@@ -179,7 +179,7 @@ export interface CreateOrderResponse {
   orderId: string;
   orderVersion: number;
   participantRequirements: ParticipantRequirements;
-  participants: { completedFields: ParticipantField[]; displayName: string | null; email?: string | null; emailMasked: string | null; participantId: string; phone?: string | null; phoneMasked: string | null; role: "DRIVER" | "GUEST" | "INSURED" | "PAYER" | "TRAVELER"; status: "COMPLETE" | "INCOMPLETE"; travelerId?: string | null }[];
+  participants: { completedFields: ParticipantField[]; displayName: string | null; email?: string | null; emailMasked: string | null; hotelMembership?: HotelMembershipSummary | null; participantId: string; phone?: string | null; phoneMasked: string | null; role: "DRIVER" | "GUEST" | "INSURED" | "PAYER" | "TRAVELER"; status: "COMPLETE" | "INCOMPLETE"; travelerId?: string | null }[];
   payment: { latestAttempt: PaymentAttempt | null; methods: PaymentMethodSummary[]; newAttemptAllowed: boolean; presentation: { type: "NONE" } | { type: "STRIPE_PAYMENT_ELEMENT" } | { type: "PROVIDER_CARD_FORM" } | { message: string; type: "WAITING_PROVIDER" }; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT" };
   paymentLink?: { expiresAt: string | null; paymentUrl: string | null };
   paymentState: PaymentState;
@@ -215,6 +215,12 @@ export interface DirectProductSnapshot {
   kind: "EXTRA_PAYMENT" | "PLANNING_FEE";
   name: string;
   productId: string;
+}
+
+export interface HotelMembershipSummary {
+  chainCode: string;
+  maskedNumber: string;
+  programName: string | null;
 }
 
 export interface OfferOrderSource {
@@ -278,7 +284,7 @@ export interface Order {
   orderId: string;
   orderVersion: number;
   participantRequirements: ParticipantRequirements;
-  participants: { completedFields: ParticipantField[]; displayName: string | null; email?: string | null; emailMasked: string | null; participantId: string; phone?: string | null; phoneMasked: string | null; role: "DRIVER" | "GUEST" | "INSURED" | "PAYER" | "TRAVELER"; status: "COMPLETE" | "INCOMPLETE"; travelerId?: string | null }[];
+  participants: { completedFields: ParticipantField[]; displayName: string | null; email?: string | null; emailMasked: string | null; hotelMembership?: HotelMembershipSummary | null; participantId: string; phone?: string | null; phoneMasked: string | null; role: "DRIVER" | "GUEST" | "INSURED" | "PAYER" | "TRAVELER"; status: "COMPLETE" | "INCOMPLETE"; travelerId?: string | null }[];
   payment: { latestAttempt: PaymentAttempt | null; methods: PaymentMethodSummary[]; newAttemptAllowed: boolean; presentation: { type: "NONE" } | { type: "STRIPE_PAYMENT_ELEMENT" } | { type: "PROVIDER_CARD_FORM" } | { message: string; type: "WAITING_PROVIDER" }; purpose: "NICER_CHARGE" | "PROVIDER_GUARANTEE" | "PROVIDER_PAYMENT" };
   paymentState: PaymentState;
   paymentTerms: PaymentTerms;

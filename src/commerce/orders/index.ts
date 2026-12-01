@@ -24,6 +24,7 @@ export type {
   CommerceOrdersListResponse,
   CreateOrderResponse,
   DirectProductSnapshot,
+  HotelMembershipSummary,
   OfferOrderSource,
   Order,
   OrderListItem,
