@@ -40,7 +40,23 @@ jobs:
           node-version: 26
           registry-url: https://registry.npmjs.org
       - run: bun install --no-save
+      - name: Check for a previously published commit
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
+          if [[ "$GITHUB_SHA" != "$current" ]]; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 https://registry.npmjs.org/@nicertravel%2fsdk > "$RUNNER_TEMP/sdk-registry.json"
+          if jq -e --arg sha "$GITHUB_SHA" --arg branch "$GITHUB_REF_NAME"             '[.versions[] | select((.gitHead == $sha or .nicer.sourceCommit == $sha) and ((.version | contains("-beta.")) == ($branch == "dev")))] | length > 0' "$RUNNER_TEMP/sdk-registry.json"; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Choose the version
+        if: steps.existing.outputs.skip != 'true'
         id: version
         env:
           BRANCH: ${{ github.ref_name }}
@@ -56,12 +72,15 @@ jobs:
             published='[]'
           fi
           version="$(printf '%s' "$published" | bun scripts/release.ts next "$channel")"
-          npm pkg set version="$version"
+          npm pkg set version="$version" "nicer.sourceCommit=$GITHUB_SHA"
           echo "Publishing @nicertravel/sdk@$version with the npm tag $tag, generated from the OpenAPI release $(jq -r .nicer.openapi.release package.json) (SHA-256 $(jq -r .nicer.openapi.sha256 package.json))"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-      - run: bun run check-types
-      - run: bun run build
+      - if: steps.existing.outputs.skip != 'true'
+        run: bun run check-types
+      - if: steps.existing.outputs.skip != 'true'
+        run: bun run build
       - name: Publish
+        if: steps.existing.outputs.skip != 'true'
         env:
           TAG: ${{ steps.version.outputs.tag }}
         run: npm publish --tag "$TAG" --ignore-scripts

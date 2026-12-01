@@ -16,6 +16,15 @@ name: Generate
 # client_payload.environment 'dev' or 'prod'), by hand, and every 6 hours for dev only, in case a
 # signal is lost. The schedule never reads the production document.
 on:
+  push:
+    branches: [dev]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'tsconfig.json'
+      - '.github/workflows/generate.yml'
+      - '.github/workflows/publish.yml'
   repository_dispatch:
     types: [backend-deployed]
   workflow_dispatch:
@@ -31,7 +40,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: generate-${{ github.event_name == 'schedule' && 'dev' || github.event.client_payload.environment || inputs.environment }}
+  group: generate-${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'dev' || github.event.client_payload.environment || inputs.environment }}
   cancel-in-progress: false
 
 jobs:
@@ -47,7 +56,7 @@ jobs:
       - name: Choose the environment
         id: target
         env:
-          ENVIRONMENT: ${{ github.event_name == 'schedule' && 'dev' || github.event.client_payload.environment || inputs.environment }}
+          ENVIRONMENT: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'dev' || github.event.client_payload.environment || inputs.environment }}
         run: |
           case "$ENVIRONMENT" in
             dev) branch=dev; url=https://api.dev.nicer.travel/openapi.json ;;
@@ -84,7 +93,7 @@ jobs:
           release="$(jq -r .info.version openapi.json)"
           sha256="$(bun run --silent hash)"
           recorded="$(jq -r '.nicer.openapi.sha256 // empty' package.json)"
-          if [ "$sha256" = "$recorded" ]; then
+          if [ "$sha256" = "$recorded" ] && [ "$GITHUB_EVENT_NAME" != push ]; then
             echo "The document's content is unchanged: release $release hashes to $sha256, as $BRANCH records. Nothing to generate."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -116,6 +125,7 @@ jobs:
           sha256="$(jq -r .nicer.openapi.sha256 package.json)"
           forge="$(jq -r '.devDependencies["@cloudflare/forge"]' package.json)"
           git add -A package.json src
+          if git diff --cached --quiet; then exit 0; fi
           git -c core.hooksPath=/dev/null \
             -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
