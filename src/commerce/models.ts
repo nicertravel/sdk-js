@@ -198,7 +198,7 @@ export interface PaymentMethodSummary {
    * from and its title, the recipient named, the CRM traveler it belongs to).
    * Empty for a card that is only the caller's own.
    */
-  authorizations: { advisorName?: string | null; advisorUserId: string | null; authorizedAt: string | null; kind: "TRIP" | "ADVISOR"; recipientEmail?: string | null; travelerId?: TravelerId | null; travelersTripId: string | null; tripTitle?: string | null }[];
+  authorizations: { advisorName?: string | null; advisorUserId: string | null; authorizedAt: string | null; kind: "TRIP" | "ADVISOR"; note?: string; recipientEmail?: string | null; travelerId?: TravelerId | null; travelersTripId: string | null; tripTitle?: string | null }[];
   brand: string | null;
   expiry: string | null;
   label: string;
