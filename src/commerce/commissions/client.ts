@@ -12,6 +12,10 @@ import {
   type Client as ActionsClient,
   bind as bindActions,
 } from "./actions/client.js";
+import {
+  type Client as AdvisorsClient,
+  bind as bindAdvisors,
+} from "./advisors/client.js";
 import type {
   CommerceCommissionsListResponse,
   CommissionItemDetail,
@@ -53,6 +57,7 @@ export interface Client {
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   readonly actions: ActionsClient;
+  readonly advisors: AdvisorsClient;
   readonly summary: SummaryClient;
 }
 
@@ -62,12 +67,16 @@ export function createClient(options: ClientOptions): Client {
 
 export function bind(transport: Transport): Client {
   let actionsClient: ActionsClient | undefined;
+  let advisorsClient: AdvisorsClient | undefined;
   let summaryClient: SummaryClient | undefined;
   return {
     get: (request, options) => transport.send(GetOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
     get actions() {
       return (actionsClient ??= bindActions(transport));
+    },
+    get advisors() {
+      return (advisorsClient ??= bindAdvisors(transport));
     },
     get summary() {
       return (summaryClient ??= bindSummary(transport));
