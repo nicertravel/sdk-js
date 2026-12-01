@@ -1,17 +1,13 @@
 name: Publish
 
-# Publishes @nicertravel/sdk to npm with npm Trusted Publishing (OIDC: no npm token, no GitHub environment):
-# the head of dev as a beta with the npm tag beta, the head of main as a stable version with the npm tag
-# latest. scripts/release.ts computes the version from the versions npm already has; it is set for the
-# publish only and never committed.
-#
-# Off until the repository variable NPM_PUBLISH is 'true'. Before setting it, add this repository and
-# this workflow file, publish.yml, as the package's trusted publisher on npmjs.com.
-#
-# Generate starts it on a branch after it commits a change there. A person can also run it by hand on
-# main or dev, for example after a failed publish or a new Forge pin.
+# DEV publishes by commit. Stable requires the operator's exact version on main.
 on:
   workflow_dispatch:
+    inputs:
+      stable_version:
+        description: Exact stable version approved for this main commit
+        type: string
+        required: false
 
 permissions: {}
 
@@ -21,7 +17,7 @@ concurrency:
 
 jobs:
   publish:
-    if: vars.NPM_PUBLISH == 'true' && (github.ref_name == 'main' || github.ref_name == 'dev')
+    if: vars.NPM_PUBLISH == 'true' && (github.ref == 'refs/heads/dev' || (github.ref == 'refs/heads/main' && inputs.stable_version != '' && vars.PROD_RELEASE_ENABLED == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -60,18 +56,27 @@ jobs:
         id: version
         env:
           BRANCH: ${{ github.ref_name }}
+          STABLE_VERSION: ${{ inputs.stable_version }}
         run: |
           if [ -z "$(jq -r '.nicer.openapi.sha256 // empty' package.json)" ]; then
             echo "::error::$BRANCH records no OpenAPI document in package.json's nicer.openapi: run Generate for it first."
             exit 1
           fi
-          if [ "$BRANCH" = main ]; then channel=stable tag=latest; else channel=beta tag=beta; fi
-          # A failed lookup counts as no version: npm never publishes over an existing version, so at
-          # worst the publish fails.
-          if ! published="$(npm view @nicertravel/sdk versions --json --prefer-online 2>/dev/null)"; then
-            published='[]'
+          set -euo pipefail
+          if [[ "$BRANCH" == main ]]; then
+            tag=latest
+            version="$STABLE_VERSION"
+            [[ "$version" =~ ^[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+            previous=$(jq -r '."dist-tags".latest' "$RUNNER_TEMP/sdk-registry.json")
+            [[ "$version" != "$previous" && "$(printf '%s\n' "$previous" "$version" | sort -V | tail -1)" == "$version" ]]
+            origin=https://api.nicer.travel
+          else
+            tag=beta
+            version=$(jq '.versions | keys' "$RUNNER_TEMP/sdk-registry.json" | bun scripts/release.ts next beta)
+            origin=https://api.dev.nicer.travel
           fi
-          version="$(printf '%s' "$published" | bun scripts/release.ts next "$channel")"
+          OPENAPI_URL="$origin/openapi.json" bun run openapi
+          [[ "$(bun run --silent hash)" == "$(jq -er .nicer.openapi.sha256 package.json)" ]]
           npm pkg set version="$version" "nicer.sourceCommit=$GITHUB_SHA"
           echo "Publishing @nicertravel/sdk@$version with the npm tag $tag, generated from the OpenAPI release $(jq -r .nicer.openapi.release package.json) (SHA-256 $(jq -r .nicer.openapi.sha256 package.json))"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -83,4 +88,9 @@ jobs:
         if: steps.existing.outputs.skip != 'true'
         env:
           TAG: ${{ steps.version.outputs.tag }}
-        run: npm publish --tag "$TAG" --ignore-scripts
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
+          [[ "$GITHUB_SHA" == "$current" ]] || exit 0
+          npm publish --tag "$TAG" --ignore-scripts
