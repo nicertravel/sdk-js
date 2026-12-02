@@ -24,8 +24,10 @@ export interface Client {
    * Runs a payment-method action: listing the stored methods the caller may
    * use, starting a card setup, creating the link a client opens to authorize a
    * card to the advisor who makes it, or revoking a saved card or an
-   * authorization. Requires an `Idempotency-Key`. Requires a verified user
-   * session.
+   * authorization. A verified user session and an Idempotency-Key are required.
+   * Repeating the same CREATE_TRIP_CARD_LINK request while the link is active
+   * returns its original URL and expiresAt. LIST omits private advisor notes
+   * unless the eligible advisor explicitly requests them.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }
