@@ -133,12 +133,25 @@ export function bind(transport: Transport): Client {
   };
 }
 
-export type CreateRequest = CommerceOrdersCreateBody;
+export type CreateRequest = {
+  /**
+   * Include masked hotel memberships and, on imported orders, supplier
+   * commission amounts that have no usable currency. The default response omits
+   * these fields. The caller's access rules apply to both views.
+   */
+  orderView?: "extended";
+} & CommerceOrdersCreateBody;
 
 export type CreateResponse = CommerceOrdersCreateResponse;
 
 export interface GetRequest {
   orderId: string;
+  /**
+   * Include masked hotel memberships and, on imported orders, supplier
+   * commission amounts that have no usable currency. The default response omits
+   * these fields. The caller's access rules apply to both views.
+   */
+  orderView?: "extended";
 }
 
 export type GetResponse = CommerceOrdersGetResponse;
@@ -174,6 +187,7 @@ export type ListResponse = CommerceOrdersListResponse;
 const CreateOperation: Operation = {
   method: "POST",
   route: "/commerce/orders",
+  query: { orderView: "orderView" },
   body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },
@@ -182,6 +196,7 @@ const CreateOperation: Operation = {
 const GetOperation: Operation = {
   method: "GET",
   route: "/commerce/orders/{orderId}",
+  query: { orderView: "orderView" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };
