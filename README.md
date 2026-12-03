@@ -68,6 +68,8 @@ Each branch is generated from its own environment's document and publishes its o
 | `main` | `https://api.nicer.travel/openapi.json` | `1.4.0` | `latest` |
 | `dev` | `https://api.dev.nicer.travel/openapi.json` | `1.5.0-beta.3` | `beta` |
 
+After a successful production API deployment, Generate compares the contract with npm `latest`. It starts Publish on `main` when the digests differ.
+
 - **A stable version** is the highest stable one on npm with the minor raised; the first is `1.0.0`.
 - **A beta** is the next minor of the highest stable version, numbered one more than the betas already published for it; the first is `1.0.0-beta.1`.
 - **The workflows only ever raise the minor.** A major version, for a breaking change, is started by a person.

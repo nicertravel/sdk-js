@@ -10,7 +10,7 @@ name: Generate
 # info.version) differs from the one the branch's package.json records in nicer.openapi. With the same
 # hash it stops and commits nothing. Otherwise it regenerates src/ with the pinned Forge, records the
 # document's release and hash, type-checks, builds, commits to the branch, and then starts Publish for
-# that branch when the repository variable NPM_PUBLISH is 'true'.
+# that branch when publishing is enabled.
 #
 # Started by the backend after a deploy finishes (repository_dispatch 'backend-deployed' with
 # client_payload.environment 'dev' or 'prod'), by hand, and every 6 hours for dev only, in case a
@@ -49,6 +49,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: write
     outputs:
       branch: ${{ steps.target.outputs.branch }}
       changed: ${{ steps.openapi.outputs.changed }}
@@ -88,10 +89,18 @@ jobs:
       - name: Compare the content hash
         id: openapi
         env:
+          ANNOUNCED: ${{ github.event.client_payload.contract }}
+          PROD_SIGNAL: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.environment == 'prod' }}
           BRANCH: ${{ steps.target.outputs.branch }}
         run: |
           release="$(jq -r .info.version openapi.json)"
           sha256="$(bun run --silent hash)"
+          echo "contract=$sha256" >> "$GITHUB_OUTPUT"
+          if [[ "$PROD_SIGNAL" == true && "$ANNOUNCED" != "$sha256" ]]; then
+            echo "::notice::Skipping a production notification that does not match the live contract."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           recorded="$(jq -r '.nicer.openapi.sha256 // empty' package.json)"
           contract=$(jq -r '.nicer.openapi.crmContract // empty' package.json)
           if [[ "$sha256" == "$recorded" && "$contract" == resource && "$GITHUB_EVENT_NAME" != push ]]; then
@@ -116,6 +125,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TARGET: ${{ steps.target.outputs.branch }}
         run: python3 scripts/commit-generated.py
+
+      - name: Reconcile the stable npm release
+        if: github.event_name == 'repository_dispatch' && github.event.action == 'backend-deployed' && github.event.sender.login == 'nicer-ai[bot]' && github.event.client_payload.environment == 'prod' && github.event.client_payload.contract == steps.openapi.outputs.contract
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONTRACT: ${{ steps.openapi.outputs.contract }}
+        run: |
+          set -euo pipefail
+          [[ "$CONTRACT" =~ ^[a-f0-9]{64}$ ]]
+          published=$(curl -fsS --retry 3 https://registry.npmjs.org/@nicertravel%2fsdk/latest)
+          if jq -e --arg digest "$CONTRACT" '(.version | test("^[0-9]+[.][0-9]+[.][0-9]+$")) and .nicer.openapi.sha256 == $digest' <<< "$published" > /dev/null; then
+            echo "npm latest already provides the deployed production contract."
+            exit 0
+          fi
+          gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main -f "production_contract=$CONTRACT"
 
   # Publish runs as a workflow of its own, never called from this one, so npm's Trusted Publishing
   # always sees publish.yml as the workflow that publishes.

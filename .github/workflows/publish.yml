@@ -1,9 +1,13 @@
 name: Publish
 
-# DEV publishes by commit. Stable requires the operator's exact version on main.
+# Production uses the deployed digest. An operator can also select an exact version.
 on:
   workflow_dispatch:
     inputs:
+      production_contract:
+        description: SHA-256 of the deployed production contract for an automatic stable release
+        required: false
+        type: string
       stable_version:
         description: Exact stable version approved for this main commit
         type: string
@@ -17,7 +21,7 @@ concurrency:
 
 jobs:
   publish:
-    if: vars.NPM_PUBLISH == 'true' && (github.ref == 'refs/heads/dev' || (github.ref == 'refs/heads/main' && inputs.stable_version != '' && vars.PROD_RELEASE_ENABLED == 'true'))
+    if: vars.NPM_PUBLISH == 'true' && (github.ref == 'refs/heads/dev' || (github.ref == 'refs/heads/main' && (inputs.stable_version != '' || inputs.production_contract != '') && vars.PROD_RELEASE_ENABLED == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -64,6 +68,7 @@ jobs:
         env:
           BRANCH: ${{ github.ref_name }}
           STABLE_VERSION: ${{ inputs.stable_version }}
+          PRODUCTION_CONTRACT: ${{ inputs.production_contract }}
         run: |
           if [ -z "$(jq -r '.nicer.openapi.sha256 // empty' package.json)" ]; then
             echo "::error::$BRANCH records no OpenAPI document in package.json's nicer.openapi: run Generate for it first."
@@ -73,6 +78,10 @@ jobs:
           if [[ "$BRANCH" == main ]]; then
             tag=latest
             version="$STABLE_VERSION"
+            if [[ -n "$PRODUCTION_CONTRACT" ]]; then
+              [[ "$PRODUCTION_CONTRACT" == "$(jq -er .nicer.openapi.sha256 package.json)" ]]
+              version=$(jq '.versions | keys' "$RUNNER_TEMP/sdk-registry.json" | bun scripts/release.ts next stable)
+            fi
             [[ "$version" =~ ^[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
             previous=$(jq -r '."dist-tags".latest' "$RUNNER_TEMP/sdk-registry.json")
             [[ "$version" != "$previous" && "$(printf '%s\n' "$previous" "$version" | sort -V | tail -1)" == "$version" ]]
