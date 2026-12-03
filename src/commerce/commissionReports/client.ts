@@ -80,6 +80,7 @@ export interface GetRequest {
   currency?: CurrencyCode;
   cursor?: string;
   exception?: string;
+  excludeAdvisorUserIds?: string;
   from?: string;
   hasBookings?: "true" | "false";
   identifierId?: string;
@@ -98,7 +99,7 @@ export type GetResponse = CommissionReport;
 const GetOperation: Operation = {
   method: "GET",
   route: "/commerce/commission-reports/{reportKind}",
-  query: { advisorUserId: "advisorUserId", basis: "basis", category: "category", city: "city", compare: "compare", countryCode: "countryCode", currency: "currency", cursor: "cursor", exception: "exception", from: "from", hasBookings: "hasBookings", identifierId: "identifierId", kind: "kind", limit: "limit", programId: "programId", q: "q", supplierId: "supplierId", supplierKind: "supplierKind", to: "to", verified: "verified" },
+  query: { advisorUserId: "advisorUserId", basis: "basis", category: "category", city: "city", compare: "compare", countryCode: "countryCode", currency: "currency", cursor: "cursor", exception: "exception", excludeAdvisorUserIds: "excludeAdvisorUserIds", from: "from", hasBookings: "hasBookings", identifierId: "identifierId", kind: "kind", limit: "limit", programId: "programId", q: "q", supplierId: "supplierId", supplierKind: "supplierKind", to: "to", verified: "verified" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

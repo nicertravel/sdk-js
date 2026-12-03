@@ -41,6 +41,7 @@ export interface CommissionFilter {
   agingBucket?: string;
   category?: string;
   dateField?: "TRAVEL_END" | "TRAVEL_START" | "BOOKED" | "DUE";
+  excludeAdvisorUserIds?: string;
   from?: string;
   identifierId?: string;
   kind?: string;
