@@ -20,6 +20,8 @@ jobs:
     if: vars.NPM_PUBLISH == 'true' && (github.ref == 'refs/heads/dev' || (github.ref == 'refs/heads/main' && inputs.stable_version != '' && vars.PROD_RELEASE_ENABLED == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      published_version: ${{ steps.upload.outputs.version || steps.existing.outputs.version }}
     permissions:
       contents: read
       id-token: write # npm Trusted Publishing
@@ -48,8 +50,13 @@ jobs:
             exit 0
           fi
           curl --fail --silent --show-error --retry 3 https://registry.npmjs.org/@nicertravel%2fsdk > "$RUNNER_TEMP/sdk-registry.json"
-          if jq -e --arg sha "$GITHUB_SHA" --arg branch "$GITHUB_REF_NAME"             '[.versions[] | select((.gitHead == $sha or .nicer.sourceCommit == $sha) and ((.version | contains("-beta.")) == ($branch == "dev")))] | length > 0' "$RUNNER_TEMP/sdk-registry.json"; then
+          existing=$(jq -r --arg sha "$GITHUB_SHA" --arg branch "$GITHUB_REF_NAME" '
+            [.versions[] | select((.gitHead == $sha or .nicer.sourceCommit == $sha) and
+              ((.version | contains("-beta.")) == ($branch == "dev"))) | .version] | first // empty
+          ' "$RUNNER_TEMP/sdk-registry.json")
+          if [[ -n "$existing" ]]; then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
+            echo "version=$existing" >> "$GITHUB_OUTPUT"
           fi
       - name: Choose the version
         if: steps.existing.outputs.skip != 'true'
@@ -75,6 +82,7 @@ jobs:
             version=$(jq '.versions | keys' "$RUNNER_TEMP/sdk-registry.json" | bun scripts/release.ts next beta)
             origin=https://api.dev.nicer.travel
           fi
+          jq -e '.nicer.openapi.crmContract == "resource"' package.json > /dev/null
           OPENAPI_URL="$origin/openapi.json" bun run openapi
           [[ "$(bun run --silent hash)" == "$(jq -er .nicer.openapi.sha256 package.json)" ]]
           npm pkg set version="$version" "nicer.sourceCommit=$GITHUB_SHA"
@@ -85,6 +93,7 @@ jobs:
       - if: steps.existing.outputs.skip != 'true'
         run: bun run build
       - name: Publish
+        id: upload
         if: steps.existing.outputs.skip != 'true'
         env:
           TAG: ${{ steps.version.outputs.tag }}
@@ -94,3 +103,29 @@ jobs:
           current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
           [[ "$GITHUB_SHA" == "$current" ]] || exit 0
           npm publish --tag "$TAG" --ignore-scripts
+          echo "version=$(jq -er .version package.json)" >> "$GITHUB_OUTPUT"
+
+  notify-frontend:
+    name: Notify the DEV frontend
+    needs: publish
+    if: github.ref == 'refs/heads/dev' && needs.publish.outputs.published_version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        id: bot
+        with:
+          client-id: ${{ vars.NICER_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.NICER_BOT_PRIVATE_KEY }}
+          owner: nicertravel
+          repositories: frontend
+          permission-contents: write
+      - name: Request adoption of the published beta
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          VERSION: ${{ needs.publish.outputs.published_version }}
+        run: |
+          set -euo pipefail
+          jq -n --arg version "$VERSION" '{event_type:"sdk-release",client_payload:{version:$version}}' |
+            gh api --method POST repos/nicertravel/frontend/dispatches --input -

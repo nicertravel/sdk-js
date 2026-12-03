@@ -93,7 +93,8 @@ jobs:
           release="$(jq -r .info.version openapi.json)"
           sha256="$(bun run --silent hash)"
           recorded="$(jq -r '.nicer.openapi.sha256 // empty' package.json)"
-          if [ "$sha256" = "$recorded" ] && [ "$GITHUB_EVENT_NAME" != push ]; then
+          contract=$(jq -r '.nicer.openapi.crmContract // empty' package.json)
+          if [[ "$sha256" == "$recorded" && "$contract" == resource && "$GITHUB_EVENT_NAME" != push ]]; then
             echo "The document's content is unchanged: release $release hashes to $sha256, as $BRANCH records. Nothing to generate."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

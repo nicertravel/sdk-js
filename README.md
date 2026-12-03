@@ -14,7 +14,7 @@ Pin an exact version, so a build is reproducible and a new client is a reviewed 
 ## Use
 
 ```ts
-import { ApiError, createClient } from "@nicertravel/sdk";
+import { createClient } from "@nicertravel/sdk";
 
 const nicer = createClient({
   baseUrl: "https://api.nicer.travel",
@@ -22,17 +22,14 @@ const nicer = createClient({
   headers: { "x-nicer-company": company },
 });
 
-const traveler = await nicer.travelers.get({
-  travelerId,
-  expand: "profile,trips",
-});
-const page = await nicer.notes.list({ travelerId, limit: 50 });
 ```
 
-A resource can be imported alone, so an app bundles only what it calls:
+After installing the resource-contract SDK, read a traveler with `nicer.crm.travelers.get({ travelerId })` and import its note models from `@nicertravel/sdk/crm/notes`.
+
+`@nicertravel/sdk/options` exports the values of each string enum the document names, as a readonly tuple in the document's order, for a select, a filter or a check: `SalesStage` gives `salesStageOptions`, whose elements are `SalesStage` values. These export names are a proposal and may change before 1.0.0.
 
 ```ts
-import type { Note, NoteList } from "@nicertravel/sdk/notes";
+import { salesStageOptions } from "@nicertravel/sdk/options";
 ```
 
 ## What it is and is not
@@ -45,15 +42,17 @@ import type { Note, NoteList } from "@nicertravel/sdk/notes";
 - **Dates are the ISO text the API sends** (`"2027-03-14"`, `"2027-03-14T15:00:00Z"`), typed `string`. Forge would turn them into `Temporal` values, which not every browser has, so the document it reads has no date formats (`scripts/prepare.ts`).
 - **It needs `fetch`.** To type-check against it, TypeScript needs the `dom` library, for the `fetch` types.
 
+The generated resource SDK pins CRM and API discovery calls to `X-Nicer-CRM-Contract: resource` at Nicer’s API origins. A header supplied in the client or per-call options takes precedence. Publication waits until the production API serves the resource contract.
+
 ## How it is made
 
-`src/` is Forge's output and is never edited by hand: a change to the client is a change to the API's contract, deployed, then generated here.
+`src/` is Forge's output, with `src/options/` written from the same document by `scripts/prepare.ts`, and is never edited by hand: a change to the client is a change to the API's contract, deployed, then generated here.
 
 The [Generate](.github/workflows/generate.yml) workflow:
 
 1. fetches an environment's live document (`bun run openapi`);
 2. compares its content hash, the SHA-256 of the document without `info.version`, with the one `package.json` records in `nicer.openapi`, and stops when they are equal;
-3. otherwise removes `src/`, prepares the document and runs `forge generate --target ts` (`bun run generate`), records the document's release and hash, type-checks, builds and commits to the environment's branch;
+3. otherwise removes `src/`, prepares the document and its option lists and runs `forge generate --target ts` (`bun run generate`), records the document's release and hash, type-checks, builds and commits to the environment's branch;
 4. starts [Publish](.github/workflows/publish.yml) for that branch, once publishing is on.
 
 The backend starts it when a deploy finishes. It also runs every 6 hours for DEV, in case a signal is lost, and can be run by hand.

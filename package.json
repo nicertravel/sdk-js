@@ -29,9 +29,9 @@
     "access": "public"
   },
   "scripts": {
-    "openapi": "curl -fsS --proto =https --max-redirs 0 --max-filesize 33554432 -o openapi.json \"$OPENAPI_URL\"",
+    "openapi": "bun scripts/openapi.ts",
     "hash": "bun scripts/release.ts hash",
-    "generate": "bun scripts/prepare.ts && rm -rf src && forge generate openapi.sdk.json --target ts --out src && bun scripts/release.ts record",
+    "generate": "rm -rf src && bun scripts/prepare.ts && forge generate openapi.sdk.json --target ts --out src && bun scripts/pin-crm.ts && bun scripts/release.ts record",
     "check-types": "tsc -p tsconfig.json --noEmit",
     "build": "rm -rf dist && tsc -p tsconfig.json"
   },
