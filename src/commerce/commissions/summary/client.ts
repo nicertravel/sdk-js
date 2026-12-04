@@ -53,6 +53,7 @@ export interface ListRequest {
   agingBucket?: string;
   category?: string;
   dateField?: "TRAVEL_END" | "TRAVEL_START" | "BOOKED" | "DUE";
+  excludeAdvisorUserIds?: string;
   from?: string;
   identifierId?: string;
   kind?: string;
@@ -71,7 +72,7 @@ export type ListResponse = CommissionSummary;
 const ListOperation: Operation = {
   method: "GET",
   route: "/commerce/commissions/summary",
-  query: { advisorUserId: "advisorUserId", agingBucket: "agingBucket", category: "category", dateField: "dateField", from: "from", identifierId: "identifierId", kind: "kind", needsReview: "needsReview", q: "q", source: "source", status: "status", supplierId: "supplierId", tag: "tag", to: "to", view: "view" },
+  query: { advisorUserId: "advisorUserId", agingBucket: "agingBucket", category: "category", dateField: "dateField", excludeAdvisorUserIds: "excludeAdvisorUserIds", from: "from", identifierId: "identifierId", kind: "kind", needsReview: "needsReview", q: "q", source: "source", status: "status", supplierId: "supplierId", tag: "tag", to: "to", view: "view" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };
