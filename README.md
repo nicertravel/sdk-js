@@ -5,8 +5,7 @@ The Nicer API for TypeScript and JavaScript: a method for every operation of Nic
 ## Install
 
 ```sh
-npm install @nicertravel/sdk         # stable, generated from production's document
-npm install @nicertravel/sdk@beta    # beta, generated from DEV's document
+npm install @nicertravel/sdk
 ```
 
 Pin an exact version, so a build is reproducible and a new client is a reviewed change.
@@ -48,35 +47,17 @@ The generated resource SDK pins CRM and API discovery calls to `X-Nicer-CRM-Cont
 
 `src/` is Forge's output, with `src/options/` written from the same document by `scripts/prepare.ts`, and is never edited by hand: a change to the client is a change to the API's contract, deployed, then generated here.
 
-The [Generate](.github/workflows/generate.yml) workflow:
+After a push deploys the API to production, the backend verifies the live OpenAPI and sends its SHA-256 digest to [Generate](https://github.com/nicertravel/sdk-js/blob/main/.github/workflows/generate.yml). The workflow compares it with the document served by production, then regenerates and commits the SDK to `main` if the contract changed. It starts [Publish](.github/workflows/publish.yml) if npm `latest` still needs that contract.
 
-1. fetches an environment's live document (`bun run openapi`);
-2. compares its content hash, the SHA-256 of the document without `info.version`, with the one `package.json` records in `nicer.openapi`, and stops when they are equal;
-3. otherwise removes `src/`, prepares the document and its option lists and runs `forge generate --target ts` (`bun run generate`), records the document's release and hash, type-checks, builds and commits to the environment's branch;
-4. starts [Publish](.github/workflows/publish.yml) for that branch, once publishing is on.
-
-The backend starts it when a deploy finishes. It also runs every 6 hours for DEV, in case a signal is lost, and can be run by hand.
-
-`@cloudflare/forge` is pinned exactly. Before Forge 1.0 a minor version may change the generated code, so raising it is a pull request of its own, where the diff of `src/` is the review.
+`@cloudflare/forge` is pinned exactly. Review the generated changes in `src/` when upgrading it.
 
 ## Releases
 
-Each branch is generated from its own environment's document and publishes its own channel:
+Production releases use npm Trusted Publishing. With `NPM_PUBLISH` and `PROD_RELEASE_ENABLED` enabled, a verified release selects the next stable minor version and publishes it as `latest`.
 
-| Branch | Generated from | Version | npm tag |
-| --- | --- | --- | --- |
-| `main` | `https://api.nicer.travel/openapi.json` | `1.4.0` | `latest` |
-| `dev` | `https://api.dev.nicer.travel/openapi.json` | `1.5.0-beta.3` | `beta` |
+## Generate a development SDK locally
 
-After a successful production API deployment, Generate compares the contract with npm `latest`. It starts Publish on `main` when the digests differ.
-
-- **A stable version** is the highest stable one on npm with the minor raised; the first is `1.0.0`.
-- **A beta** is the next minor of the highest stable version, numbered one more than the betas already published for it; the first is `1.0.0-beta.1`.
-- **The workflows only ever raise the minor.** A major version, for a breaking change, is started by a person.
-
-Versions are computed by `scripts/release.ts` from what npm already has, when a release is published, and are not committed. Publishing uses npm Trusted Publishing, with no token, and is off until the repository variable `NPM_PUBLISH` is `true`.
-
-## Working on it
+Use the development API to produce a local SDK package on demand.
 
 ```sh
 bun install
@@ -84,4 +65,5 @@ OPENAPI_URL=https://api.dev.nicer.travel/openapi.json bun run openapi
 bun run generate
 bun run check-types
 bun run build
+npm pack --ignore-scripts
 ```
