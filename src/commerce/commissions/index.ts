@@ -15,5 +15,6 @@ export type {
 export type {
   CommerceCommissionsListResponse,
   CommissionItemDetail,
+  CommissionItemInvoice,
   CommissionItemRevision,
 } from "./models.js";

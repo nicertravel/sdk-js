@@ -46,6 +46,7 @@ export interface CommissionItemDetail {
   externalBookingId: string | null;
   grossMinor: number;
   identifier: CommissionIdentifierRef | null;
+  invoices: CommissionItemInvoice[];
   isCommissionable: boolean;
   isFlagged: boolean;
   isOverdue: boolean;
@@ -74,6 +75,23 @@ export interface CommissionItemDetail {
   updatedAt: string;
   writeOffReason: string | null;
   writtenOffAt: string | null;
+}
+
+export interface CommissionItemInvoice {
+  amountBasis: "BALANCE" | "ESTIMATE" | "GROSS";
+  amountMinor: number;
+  createdAt: string;
+  createdByUserId: string | null;
+  currency: CurrencyCode;
+  invoiceId: string;
+  itemCount: number;
+  kind: "SUPPLIER" | "CLIENT";
+  latestVersion: number;
+  number: string;
+  pdfReady: boolean;
+  supplierName: string | null;
+  totalMinor: number;
+  version: number;
 }
 
 export interface CommissionItemRevision {
