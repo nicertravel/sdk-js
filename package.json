@@ -44,7 +44,7 @@
     "openapi": {
       "release": "1.0.0",
       "crmContract": "resource",
-      "sha256": "358a27febe8556f05a1f85d96de189c4ad7a96231fcccb5393901da8373e3b80"
+      "sha256": "49a2dc22236e69fd81fcfc46d296ae8b52d32d144d5ba6e32dd2f6b14ba00196"
     }
   }
 }
