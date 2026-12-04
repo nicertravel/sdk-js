@@ -1,81 +1,28 @@
 name: Generate
 
-# Regenerates src/ from one environment's live OpenAPI document and commits it to that environment's
-# branch when the document's content changed:
-#
-#   dev    https://api.dev.nicer.travel/openapi.json   branch dev    published as beta versions
-#   prod   https://api.nicer.travel/openapi.json       branch main   published as stable versions
-#
-# "Changed" means the content hash (scripts/release.ts: SHA-256 of the canonical JSON without
-# info.version) differs from the one the branch's package.json records in nicer.openapi. With the same
-# hash it stops and commits nothing. Otherwise it regenerates src/ with the pinned Forge, records the
-# document's release and hash, type-checks, builds, commits to the branch, and then starts Publish for
-# that branch when publishing is enabled.
-#
-# Started by the backend after a deploy finishes (repository_dispatch 'backend-deployed' with
-# client_payload.environment 'dev' or 'prod'), by hand, and every 6 hours for dev only, in case a
-# signal is lost. The schedule never reads the production document.
+# The backend sends this event after verifying the OpenAPI deployed by a push to production.
 on:
-  push:
-    branches: [dev]
-    paths:
-      - 'src/**'
-      - 'scripts/**'
-      - 'package.json'
-      - 'tsconfig.json'
-      - '.github/workflows/generate.yml'
-      - '.github/workflows/publish.yml'
   repository_dispatch:
     types: [backend-deployed]
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: The environment whose document to generate from.
-        type: choice
-        options: [dev, prod]
-        default: dev
-  schedule:
-    - cron: "17 */6 * * *"
 
 permissions: {}
 
 concurrency:
-  group: generate-${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'dev' || github.event.client_payload.environment || inputs.environment }}
+  group: generate-production
   cancel-in-progress: false
 
 jobs:
   generate:
+    if: github.event.sender.login == 'nicer-ai[bot]' && github.event.client_payload.environment == 'prod'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
       actions: write
-    outputs:
-      branch: ${{ steps.target.outputs.branch }}
-      changed: ${{ steps.openapi.outputs.changed }}
     steps:
-      - name: Choose the environment
-        id: target
-        env:
-          ENVIRONMENT: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'dev' || github.event.client_payload.environment || inputs.environment }}
-        run: |
-          case "$ENVIRONMENT" in
-            dev) branch=dev; url=https://api.dev.nicer.travel/openapi.json ;;
-            prod) branch=main; url=https://api.nicer.travel/openapi.json ;;
-            *)
-              echo "::error::The environment must be 'dev' or 'prod', not '$ENVIRONMENT'."
-              exit 1
-              ;;
-          esac
-          echo "Generating $branch from $url"
-          {
-            echo "environment=$ENVIRONMENT"
-            echo "branch=$branch"
-            echo "url=$url"
-          } >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: ${{ steps.target.outputs.branch }}
+          ref: main
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -84,30 +31,23 @@ jobs:
       - run: bun install --no-save
       - name: Fetch the document
         env:
-          OPENAPI_URL: ${{ steps.target.outputs.url }}
+          OPENAPI_URL: https://api.nicer.travel/openapi.json
         run: bun run openapi
       - name: Compare the content hash
         id: openapi
         env:
           ANNOUNCED: ${{ github.event.client_payload.contract }}
-          PROD_SIGNAL: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.environment == 'prod' }}
-          BRANCH: ${{ steps.target.outputs.branch }}
         run: |
-          release="$(jq -r .info.version openapi.json)"
+          [[ "$ANNOUNCED" =~ ^[a-f0-9]{64}$ ]]
           sha256="$(bun run --silent hash)"
-          echo "contract=$sha256" >> "$GITHUB_OUTPUT"
-          if [[ "$PROD_SIGNAL" == true && "$ANNOUNCED" != "$sha256" ]]; then
-            echo "::notice::Skipping a production notification that does not match the live contract."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+          if [[ "$ANNOUNCED" != "$sha256" ]]; then
+            echo "::notice::Skipping a notification for a contract that production no longer serves."
             exit 0
           fi
+          echo "contract=$sha256" >> "$GITHUB_OUTPUT"
           recorded="$(jq -r '.nicer.openapi.sha256 // empty' package.json)"
-          contract=$(jq -r '.nicer.openapi.crmContract // empty' package.json)
-          if [[ "$sha256" == "$recorded" && "$contract" == resource && "$GITHUB_EVENT_NAME" != push ]]; then
-            echo "The document's content is unchanged: release $release hashes to $sha256, as $BRANCH records. Nothing to generate."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "The document's content changed: release $release hashes to $sha256; $BRANCH records ${recorded:-no hash}."
+          contract="$(jq -r '.nicer.openapi.crmContract // empty' package.json)"
+          if [[ "$sha256" != "$recorded" || "$contract" != resource ]]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Generate
@@ -123,11 +63,11 @@ jobs:
         if: steps.openapi.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TARGET: ${{ steps.target.outputs.branch }}
+          TARGET: main
         run: python3 scripts/commit-generated.py
 
       - name: Reconcile the stable npm release
-        if: github.event_name == 'repository_dispatch' && github.event.action == 'backend-deployed' && github.event.sender.login == 'nicer-ai[bot]' && github.event.client_payload.environment == 'prod' && github.event.client_payload.contract == steps.openapi.outputs.contract
+        if: steps.openapi.outputs.contract != ''
         env:
           GH_TOKEN: ${{ github.token }}
           CONTRACT: ${{ steps.openapi.outputs.contract }}
@@ -140,19 +80,3 @@ jobs:
             exit 0
           fi
           gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main -f "production_contract=$CONTRACT"
-
-  # Publish runs as a workflow of its own, never called from this one, so npm's Trusted Publishing
-  # always sees publish.yml as the workflow that publishes.
-  publish:
-    needs: generate
-    if: needs.generate.outputs.branch == 'dev' && vars.NPM_PUBLISH == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      - name: Start Publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ needs.generate.outputs.branch }}
-        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
