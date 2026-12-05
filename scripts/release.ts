@@ -23,7 +23,6 @@
  *                                          JSON on standard input (`npm view @nicertravel/sdk versions --json`)
  */
 import path from "node:path";
-import { crmContract } from "./crm-contract";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -44,13 +43,12 @@ const canonical = (value: Json): string =>
       : JSON.stringify(value);
 
 /** The release (`info.version`) of `openapi.json`, and the hash of its content. */
-const openapi = async (): Promise<{ release: string; sha256: string; crmContract: "resource" | "legacy" }> => {
+const openapi = async (): Promise<{ release: string; sha256: string }> => {
   const document = await Bun.file(path.join(ROOT, "openapi.json")).json();
   const release: string = document.info.version;
   delete document.info.version;
   return {
     release,
-    crmContract: crmContract(document.paths),
     sha256: new Bun.CryptoHasher("sha256")
       .update(canonical(document))
       .digest("hex"),

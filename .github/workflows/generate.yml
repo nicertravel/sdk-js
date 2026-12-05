@@ -46,8 +46,7 @@ jobs:
           fi
           echo "contract=$sha256" >> "$GITHUB_OUTPUT"
           recorded="$(jq -r '.nicer.openapi.sha256 // empty' package.json)"
-          contract="$(jq -r '.nicer.openapi.crmContract // empty' package.json)"
-          if [[ "$sha256" != "$recorded" || "$contract" != resource ]]; then
+          if [[ "$sha256" != "$recorded" ]]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Generate
