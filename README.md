@@ -67,3 +67,5 @@ bun run check-types
 bun run build
 npm pack --ignore-scripts
 ```
+
+The automatic DEV lane accepts a verified digest from backend delivery, regenerates on `dev`, and dispatches Publish with that digest. Publish compares it with the checked-out SDK and live DEV document. Update the generator and Publish workflow on SDK `dev` before enabling the backend signal on its default branch. Browser calls use their browser identity. Server-side SDK clients using an official Nicer API origin send `nicer-sdk/1`, where `1` identifies the telemetry format.

@@ -264,6 +264,10 @@ export class Transport {
   async #send(operation: Operation, request: Fields, options: RequestOptions | undefined): Promise<unknown> {
     const url = this.#url(operation, request, options);
     const headers = new Headers({ accept: 'application/json' });
+    const runtime = globalThis as { process?: { versions?: { node?: string } } };
+    if (runtime.process?.versions?.node && (url.origin === "https://api.nicer.travel" || url.origin === "https://api.dev.nicer.travel")) {
+      headers.set("user-agent", "nicer-sdk/1");
+    }
     const resourceCrm = true;
     if (resourceCrm && (url.origin === "https://api.nicer.travel" || url.origin === "https://api.dev.nicer.travel")
       && (url.pathname.startsWith("/crm/") || url.pathname === "/openapi.json" || url.pathname === "/openapi.yml")) {

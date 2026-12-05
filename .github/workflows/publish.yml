@@ -8,6 +8,10 @@ on:
         description: SHA-256 of the deployed production contract for an automatic stable release
         required: false
         type: string
+      development_contract:
+        description: SHA-256 of the deployed DEV contract for an automatic beta release
+        required: false
+        type: string
       stable_version:
         description: Exact stable version approved for this main commit
         type: string
@@ -69,6 +73,7 @@ jobs:
           BRANCH: ${{ github.ref_name }}
           STABLE_VERSION: ${{ inputs.stable_version }}
           PRODUCTION_CONTRACT: ${{ inputs.production_contract }}
+          DEVELOPMENT_CONTRACT: ${{ inputs.development_contract }}
         run: |
           if [ -z "$(jq -r '.nicer.openapi.sha256 // empty' package.json)" ]; then
             echo "::error::$BRANCH records no OpenAPI document in package.json's nicer.openapi: run Generate for it first."
@@ -87,6 +92,9 @@ jobs:
             [[ "$version" != "$previous" && "$(printf '%s\n' "$previous" "$version" | sort -V | tail -1)" == "$version" ]]
             origin=https://api.nicer.travel
           else
+            if [[ -n "$DEVELOPMENT_CONTRACT" ]]; then
+              [[ "$DEVELOPMENT_CONTRACT" == "$(jq -er .nicer.openapi.sha256 package.json)" ]]
+            fi
             tag=beta
             version=$(jq '.versions | keys' "$RUNNER_TEMP/sdk-registry.json" | bun scripts/release.ts next beta)
             origin=https://api.dev.nicer.travel
