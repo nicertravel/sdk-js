@@ -91,7 +91,6 @@ jobs:
             version=$(jq '.versions | keys' "$RUNNER_TEMP/sdk-registry.json" | bun scripts/release.ts next beta)
             origin=https://api.dev.nicer.travel
           fi
-          jq -e '.nicer.openapi.crmContract == "resource"' package.json > /dev/null
           OPENAPI_URL="$origin/openapi.json" bun run openapi
           [[ "$(bun run --silent hash)" == "$(jq -er .nicer.openapi.sha256 package.json)" ]]
           npm pkg set version="$version" "nicer.sourceCommit=$GITHUB_SHA"

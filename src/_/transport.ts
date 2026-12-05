@@ -264,11 +264,6 @@ export class Transport {
   async #send(operation: Operation, request: Fields, options: RequestOptions | undefined): Promise<unknown> {
     const url = this.#url(operation, request, options);
     const headers = new Headers({ accept: 'application/json' });
-    const resourceCrm = true;
-    if (resourceCrm && (url.origin === "https://api.nicer.travel" || url.origin === "https://api.dev.nicer.travel")
-      && (url.pathname.startsWith("/crm/") || url.pathname === "/openapi.json" || url.pathname === "/openapi.yml")) {
-      headers.set("x-nicer-crm-contract", "resource");
-    }
     headers.set('authorization', `Bearer ${this.#options.token}`);
     const init: RequestInit = { method: operation.method, headers };
     const body = this.#body(operation, request);

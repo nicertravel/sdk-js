@@ -18,12 +18,13 @@ import { createClient } from "@nicertravel/sdk";
 const nicer = createClient({
   baseUrl: "https://api.nicer.travel",
   token,
-  headers: { "x-nicer-company": company },
+  headers: { "Nicer-Agency": agency },
 });
 
+const traveler = await nicer.travelers.get({ travelerId });
 ```
 
-After installing the resource-contract SDK, read a traveler with `nicer.crm.travelers.get({ travelerId })` and import its note models from `@nicertravel/sdk/crm/notes`.
+Each operation's id is its method: `travelers.get` is `nicer.travelers.get(…)`, `trips.segments.create` is `nicer.trips.segments.create(…)`. Models are imported from the resource's subpath, such as `@nicertravel/sdk/notes`.
 
 `@nicertravel/sdk/options` exports the values of each string enum the document names, as a readonly tuple in the document's order, for a select, a filter or a check: `SalesStage` gives `salesStageOptions`, whose elements are `SalesStage` values. These export names are a proposal and may change before 1.0.0.
 
@@ -36,12 +37,10 @@ import { salesStageOptions } from "@nicertravel/sdk/options";
 - **One method per published operation**, under its resource. An operation without a public name is a method of the client itself, named after its `operationId`.
 - **Types and wire conversion, not validation.** An answer whose shape differs from the contract is returned as it is.
 - **No environment inside.** `baseUrl` is required; an app passes the API origin it already resolves. `token` is sent as `Authorization: Bearer <token>`.
-- **A response outside 2XX throws `ApiError`**, with its `status`, the `response` and the decoded body in `details`. A call sends one request and is never retried.
-- **Headers are not in the request types.** The company (`x-nicer-company`) and the idempotency key go in `headers`, on the client or on a call.
+- **A response outside 2XX throws `ApiError`**, with its `status`, the `response` and the decoded body in `details`: `{ error: { type, code, message, param, requestId, retryable } }`. A call sends one request and is never retried.
+- **Headers are not in the request types.** The agency (`Nicer-Agency`) and the idempotency key (`Idempotency-Key`) go in `headers`, on the client or on a call. Without `Nicer-Agency` the API uses the person's only agency.
 - **Dates are the ISO text the API sends** (`"2027-03-14"`, `"2027-03-14T15:00:00Z"`), typed `string`. Forge would turn them into `Temporal` values, which not every browser has, so the document it reads has no date formats (`scripts/prepare.ts`).
 - **It needs `fetch`.** To type-check against it, TypeScript needs the `dom` library, for the `fetch` types.
-
-The generated resource SDK pins CRM and API discovery calls to `X-Nicer-CRM-Contract: resource` at Nicer’s API origins. A header supplied in the client or per-call options takes precedence. Publication waits until the production API serves the resource contract.
 
 ## How it is made
 
@@ -67,3 +66,5 @@ bun run check-types
 bun run build
 npm pack --ignore-scripts
 ```
+
+To publish it as `beta` for the DEV front-ends, commit the generated `src/` and `package.json` to `dev` and run [Publish](.github/workflows/publish.yml) on `dev`: it checks that DEV still serves the recorded document, publishes the next `-beta.N` under the npm tag `beta`, and asks the frontend repository to adopt it.
