@@ -511,11 +511,32 @@ export interface TripDetail {
   advisorId?: string | null;
   agencyId?: string | null;
   archived?: boolean | null;
-  destinations?: { endDateTime?: string | null; headerImageUrl?: string | null; name?: string | null; startDateTime?: string | null }[];
+  /**
+   * The trip's conversation, for GET /conversations/{conversationId}.
+   */
+  conversationId?: string | null;
+  /**
+   * When the trip was created, an ISO 8601 timestamp.
+   */
+  createdAt?: string | null;
+  destinations?: { city?: string | null; country?: string | null; countryCode?: string | null; endDateTime?: string | null; headerImageUrl?: string | null; latitude?: number | null; longitude?: number | null; name?: string | null; startDateTime?: string | null }[];
   endDate?: string | null;
   id?: string;
   itineraryId?: string | null;
+  /**
+   * The user IDs of everyone on the trip: its travelers with an account and its
+   * advisor.
+   */
+  memberUserIds?: string[];
   object?: "trip";
+  /**
+   * How many adults and children the trip was planned for.
+   */
+  partySize?: { adults: number | null; children: number | null } | null;
+  /**
+   * The user ID of the trip's primary traveler.
+   */
+  primaryTravelerUserId?: string | null;
   /**
    * The revision to send when updating this trip.
    */
@@ -535,11 +556,32 @@ export interface TripResource {
   advisorId: string | null;
   agencyId: string | null;
   archived: boolean | null;
-  destinations: { endDateTime: string | null; headerImageUrl: string | null; name: string | null; startDateTime: string | null }[];
+  /**
+   * The trip's conversation, for GET /conversations/{conversationId}.
+   */
+  conversationId: string | null;
+  /**
+   * When the trip was created, an ISO 8601 timestamp.
+   */
+  createdAt: string | null;
+  destinations: { city: string | null; country: string | null; countryCode: string | null; endDateTime: string | null; headerImageUrl: string | null; latitude: number | null; longitude: number | null; name: string | null; startDateTime: string | null }[];
   endDate: string | null;
   id: string;
   itineraryId: string | null;
+  /**
+   * The user IDs of everyone on the trip: its travelers with an account and its
+   * advisor.
+   */
+  memberUserIds: string[];
   object: "trip";
+  /**
+   * How many adults and children the trip was planned for.
+   */
+  partySize: { adults: number | null; children: number | null } | null;
+  /**
+   * The user ID of the trip's primary traveler.
+   */
+  primaryTravelerUserId: string | null;
   /**
    * The revision to send when updating this trip.
    */

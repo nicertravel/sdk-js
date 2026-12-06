@@ -107,13 +107,14 @@ export interface Client {
   /**
    * List orders
    *
-   * Lists the agency's orders, newest first, as summaries. The agency is the
-   * one the credential acts for (`Nicer-Agency` when the person belongs to
+   * Lists the agency's orders as summaries, newest first unless
+   * `sort=createdAt` asks for the oldest first, up to 100 a page. The agency is
+   * the one the credential acts for (`Nicer-Agency` when the person belongs to
    * several). The default view lists the orders the caller takes part in; the
    * agency view lists everyone's and answers 403
    * COMMERCE_COMPANY_VIEW_FORBIDDEN to a caller who is not an agency
    * administrator. Filters combine. A page token from other filters, another
-   * view or another agency answers 400 COMMERCE_CURSOR_INVALID.
+   * sort, another view or another agency answers 400 COMMERCE_CURSOR_INVALID.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
@@ -235,7 +236,15 @@ export interface ListRequest {
    * administrators.
    */
   view?: "mine" | "agency";
+  /**
+   * Orders per page, 1 to 100; 20 when omitted.
+   */
   limit?: number;
+  /**
+   * -createdAt: newest first, the default. createdAt: oldest first. Continue a
+   * list with the sort it started with.
+   */
+  sort?: "-createdAt" | "createdAt";
   /**
    * nextPage from the previous page, with the same filters.
    */
@@ -356,7 +365,7 @@ const GetOperation: Operation = {
 const ListOperation: Operation = {
   method: "GET",
   route: "/orders",
-  query: { view: "view", limit: "limit", page: "page", q: "q", status: "status", productType: "productType", advisorId: "advisorId", travelersTripId: "travelersTripId", hotelReference: "hotelReference", providerLocator: "providerLocator", originAirport: "originAirport", payerUserId: "payerUserId", payerEmail: "payerEmail", payerPhone: "payerPhone", participantUserId: "participantUserId", participantEmail: "participantEmail", participantPhone: "participantPhone", createdFrom: "createdFrom", createdTo: "createdTo", includeTemporary: "includeTemporary" },
+  query: { view: "view", limit: "limit", sort: "sort", page: "page", q: "q", status: "status", productType: "productType", advisorId: "advisorId", travelersTripId: "travelersTripId", hotelReference: "hotelReference", providerLocator: "providerLocator", originAirport: "originAirport", payerUserId: "payerUserId", payerEmail: "payerEmail", payerPhone: "payerPhone", participantUserId: "participantUserId", participantEmail: "participantEmail", participantPhone: "participantPhone", createdFrom: "createdFrom", createdTo: "createdTo", includeTemporary: "includeTemporary" },
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

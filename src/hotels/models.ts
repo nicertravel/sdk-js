@@ -8,6 +8,7 @@ import type {
   HotelBookingRequirements,
   Money,
   ProviderKey,
+  SearchTotal,
 } from "../models.js";
 
 export interface Hotel {
@@ -61,6 +62,12 @@ export interface HotelDetail {
    * Every rate of the stay. Buy one with quotes.create.
    */
   offers: HotelStayOfferResource[];
+  /**
+   * Present only when the provider did not return rates for the stay: the
+   * hotel's content still comes, offers is empty or incomplete, and retryable
+   * says whether asking again may bring them.
+   */
+  offersUnavailable?: OffersUnavailable;
   singleRoomOnly: boolean;
   starRating: number | null;
 }
@@ -126,6 +133,10 @@ export interface HotelSearchResult {
    * COMPLETE: every provider answered. PARTIAL: some are still searching.
    */
   status: "COMPLETE" | "PARTIAL";
+  /**
+   * How many results the search found, every page counted.
+   */
+  total: SearchTotal;
 }
 
 export interface HotelStayBody {
@@ -172,6 +183,17 @@ export interface HotelStayOfferResource {
   provider?: ProviderKey;
   refundable: boolean;
   rooms: { amenities: string[]; availabilityRemaining: number | null; bedTypes: string[]; bookingRequirements?: HotelBookingRequirements; category?: string | null; description: string | null; images: { url: string }[]; name: string; occupancy: { childAgeRestrictions: string | null; maximumAdults: number | null; maximumChildren: number | null; maximumGuests: number | null }; price: { averageNightlyMinor: number | null; breakdown: { baseMinor: number | null; discountMinor: number; nicerAdjustmentMinor: number; supplierFeesMinor: number | null; taxesMinor: number | null }; currency: CurrencyCode; nightly: { breakdown: { baseMinor: number | null; discountMinor: number; nicerAdjustmentMinor: number; supplierFeesMinor: number | null; taxesMinor: number | null }; date: string; totalMinor: number }[]; totalMinor: number } | null; ratePlanClientId?: string | null; ratePlanCode: string | null; ratePlanName: string | null; restrictions: string | null; roomNumber: number; roomReference: string | null }[];
+}
+
+/**
+ * Present only when the provider did not return rates for the stay: the hotel's
+ * content still comes, offers is empty or incomplete, and retryable says
+ * whether asking again may bring them.
+ */
+export interface OffersUnavailable {
+  code: string;
+  message: string;
+  retryable: boolean;
 }
 
 export interface StayRoom {

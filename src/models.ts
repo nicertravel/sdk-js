@@ -1365,6 +1365,20 @@ export type ReservationState = "NOT_STARTED" | "HOLDING" | "HELD" | "CONFIRMED" 
  */
 export type SalesStage = "BOOKED" | "COMPLETED" | "INQUIRY" | "LOST" | "PLANNING" | "PROPOSAL" | "TRAVELING";
 
+/**
+ * How many results the search found, every page counted.
+ */
+export interface SearchTotal {
+  /**
+   * False while providers are still searching: more results may come.
+   */
+  exact: boolean;
+  /**
+   * Results of the search across every page, as found so far.
+   */
+  value: number;
+}
+
 export type SiteFont = "Inter" | "DM Sans" | "Manrope" | "Poppins" | "Montserrat" | "Lato" | "Nunito" | "Work Sans" | "Playfair Display" | "Merriweather" | "Lora" | "Cormorant Garamond";
 
 export interface SplitPlan {

@@ -4,9 +4,18 @@
 import type { CompanyBranding } from "../models.js";
 
 export interface AgencyResource {
+  /**
+   * When the agency was created; null on a row without it.
+   */
+  createdAt: string | null;
   displayName: string;
   handle: string;
   id: string;
+  /**
+   * The URL of the agency's logo, from its branding (branding.logoUrl of GET
+   * /agency); null when it has none.
+   */
+  logoUrl: string | null;
   object: "agency";
   role: "ADMIN" | "ADVISOR" | "SUPERADMIN" | "TRAVELER";
   status: "active" | "suspended";

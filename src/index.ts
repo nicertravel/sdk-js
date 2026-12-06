@@ -135,6 +135,7 @@ export type {
   RemittanceLineReceived,
   ReservationState,
   SalesStage,
+  SearchTotal,
   SiteFont,
   SplitPlan,
   SplitPlanAssignment,

@@ -20,5 +20,6 @@ export type {
   HotelSearchResult,
   HotelStayBody,
   HotelStayOfferResource,
+  OffersUnavailable,
   StayRoom,
 } from "./models.js";

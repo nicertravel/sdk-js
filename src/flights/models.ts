@@ -8,6 +8,7 @@ import type {
   CurrencyCode,
   FlightOfferResource,
   Money,
+  SearchTotal,
 } from "../models.js";
 
 export interface FlightDiscoveryGroup {
@@ -114,6 +115,10 @@ export interface FlightSearchResult {
    * COMPLETE: every provider answered. PARTIAL: some are still searching.
    */
   status: "COMPLETE" | "PARTIAL";
+  /**
+   * How many results the search found, every page counted.
+   */
+  total: SearchTotal;
 }
 
 /**

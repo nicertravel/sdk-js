@@ -28,10 +28,11 @@ export interface Client {
   /**
    * List my agencies
    *
-   * Lists active agency memberships and their roles for the signed-in person.
-   * Nicer staff may select from every agency. Follow nextPage through the full
-   * list. Errors: 400 ERROR_INVALID_QUERY for a limit outside 1 to 100, a
-   * parameter outside the contract or a page from another list.
+   * Lists active agency memberships and their roles for the signed-in person,
+   * each agency with when it was created and its logo. Nicer staff may select
+   * from every agency. Follow nextPage through the full list. Errors: 400
+   * ERROR_INVALID_QUERY for a limit outside 1 to 100, a parameter outside the
+   * contract or a page from another list.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }

@@ -103,8 +103,10 @@ export interface Client {
    *
    * Lists trip summaries from the caller's membership index. Agency admins may
    * select the agency view to page trips of the active agency directly from its
-   * index. Filter by title, archive state or status. Continue with the same
-   * agency, view, sort and filters. Errors: 400 ERROR_INVALID_QUERY for an
+   * index. Each trip carries its creation time, primary traveler, member user
+   * IDs, party size, conversation ID and each destination's city, country and
+   * coordinates. Filter by title, archive state or status. Continue with the
+   * same agency, view, sort and filters. Errors: 400 ERROR_INVALID_QUERY for an
    * unknown parameter or value, a limit outside 1 to 100, or a page from
    * another list or filters; 400 ERROR_COMPANY_REQUIRED for the agency view
    * with no agency selected; 403 ERROR_DO_NOT_HAVE_PERMISSION for the agency

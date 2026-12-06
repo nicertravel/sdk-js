@@ -28,9 +28,13 @@ export interface Client {
    * Reads one hotel for a stay: its content and every offer of the stay, priced
    * by the provider now. The stay is sent again each time; the hotel's id never
    * expires. Buy an offer with quotes.create before its expiresAt. Without a
-   * caller the agency comes from the Nicer-Agency header. Errors: 400
-   * ERROR_BODY_VALIDATION for a stay that is not valid, 404 for an id no hotel
-   * has, 504 HOTEL_DETAILS_TIMEOUT when the provider did not answer in time.
+   * caller the agency comes from the Nicer-Agency header. When the provider's
+   * rates fail but its content does not, the hotel still comes, with no offers
+   * and offersUnavailable saying why. Errors: 400 ERROR_BODY_VALIDATION for a
+   * stay that is not valid, 404 for an id no hotel has, 502
+   * PROVIDER_UNAVAILABLE (retryable) when the provider fails and there is
+   * nothing to show, 504 HOTEL_DETAILS_TIMEOUT when the provider did not answer
+   * in time.
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
