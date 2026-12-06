@@ -162,6 +162,9 @@ export const placeSourceOptions = ["SMITH", "NICER", "REFERENCE", "GOOGLE", "PRE
 /** The values of `PlaceProgramName`, in the document's order. */
 export const placeProgramNameOptions = ["preferred"] as const;
 
+/** The values of `PlaceProgramTier`, in the document's order. */
+export const placeProgramTierOptions = ["SELECT", "CURATED"] as const;
+
 /** The values of `PromotionStatus`, in the document's order. */
 export const promotionStatusOptions = ["published", "draft", "deactivated"] as const;
 
@@ -221,6 +224,9 @@ export const attachmentContentTypeOptions = ["application/pdf", "image/jpeg", "i
 
 /** The values of `FlightSort`, in the document's order. */
 export const flightSortOptions = ["best", "price", "-price", "duration", "departure", "-departure", "arrival", "-arrival", "stops"] as const;
+
+/** The values of `PlaceProgramFilter`, in the document's order. */
+export const placeProgramFilterOptions = ["ACCESSIBILITY", "ADULTS_ONLY", "ALL_INCLUSIVE", "ECO_FRIENDLY", "FACILITIES_ACCESSIBLE", "INDOOR_POOL", "LGBTQ_FRIENDLY", "OUTDOOR_POOL", "PET_FRIENDLY", "PRE_POST_CRUISE", "SOLO_TRAVEL", "SPA", "SWIMMING_POOL", "ADVENTURE", "BEACH", "CAMPS_AND_SAFARIS", "CITY", "CULINARY_GASTRONOMY", "ECOTOURISM", "FAMILY", "GOLF", "LOCAL_AND_INDIGENOUS", "NATURE_AND_WILDLIFE", "PRIVATE", "REMOTE", "SKI", "WELLNESS"] as const;
 
 /** The values of `PeriodComparison`, in the document's order. */
 export const periodComparisonOptions = ["PREVIOUS_PERIOD", "SAME_PERIOD_LAST_YEAR", "NONE"] as const;

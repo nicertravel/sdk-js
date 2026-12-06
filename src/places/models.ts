@@ -3,9 +3,19 @@
 
 export interface Place {
   address?: string;
+  /**
+   * Only with expand=data.details: the amenities the list's source knows, empty
+   * when none.
+   */
+  amenities?: string[];
   city?: string;
   country?: string;
   countryCode?: string;
+  /**
+   * Only with expand=data.details, when the list's source has one. GET
+   * /places/{placeId} has the full record.
+   */
+  description?: string;
   fullAddress?: string;
   hotelReference?: string;
   iataCode?: string;
@@ -14,7 +24,11 @@ export interface Place {
   longitude?: number;
   name: string;
   object: "place";
-  photos: PlacePhoto[];
+  /**
+   * Only with expand=data.photos: up to three photos, empty when the source has
+   * none.
+   */
+  photos?: PlacePhoto[];
   placeId?: string;
   /**
    * Only when expanded: the hotel programs this place belongs to, empty when
@@ -78,13 +92,15 @@ export interface PlaceProgram {
   hotelDetails?: PlaceProgramHotelDetails;
   program: PlaceProgramName;
   specialAmenities?: PlaceProgramAttribute[];
-  tier: "SELECT" | "CURATED";
+  tier: PlaceProgramTier;
 }
 
 export interface PlaceProgramAttribute {
   type: string;
   value: string | number | boolean | null;
 }
+
+export type PlaceProgramFilter = "ACCESSIBILITY" | "ADULTS_ONLY" | "ALL_INCLUSIVE" | "ECO_FRIENDLY" | "FACILITIES_ACCESSIBLE" | "INDOOR_POOL" | "LGBTQ_FRIENDLY" | "OUTDOOR_POOL" | "PET_FRIENDLY" | "PRE_POST_CRUISE" | "SOLO_TRAVEL" | "SPA" | "SWIMMING_POOL" | "ADVENTURE" | "BEACH" | "CAMPS_AND_SAFARIS" | "CITY" | "CULINARY_GASTRONOMY" | "ECOTOURISM" | "FAMILY" | "GOLF" | "LOCAL_AND_INDIGENOUS" | "NATURE_AND_WILDLIFE" | "PRIVATE" | "REMOTE" | "SKI" | "WELLNESS";
 
 export interface PlaceProgramHotelDetails {
   allowedPaymentMethods?: string[];
@@ -100,6 +116,8 @@ export interface PlaceProgramHotelDetails {
 }
 
 export type PlaceProgramName = "preferred";
+
+export type PlaceProgramTier = "SELECT" | "CURATED";
 
 export type PlaceSource = "SMITH" | "NICER" | "REFERENCE" | "GOOGLE" | "PREFERRED" | "ACTIVITIES";
 

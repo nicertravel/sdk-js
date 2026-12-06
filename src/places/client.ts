@@ -10,7 +10,9 @@ import {
 import type {
   PlaceDetails,
   PlaceList,
+  PlaceProgramFilter,
   PlaceProgramName,
+  PlaceProgramTier,
   PlaceType,
 } from "./models.js";
 
@@ -46,16 +48,19 @@ export interface Client {
    * destinations near the city the text names. A text search answers one page
    * (hasMore false); `Accept: text/event-stream` streams ranked snapshots as
    * sources finish. With program=preferred it lists the hotels of the preferred
-   * hotel program instead, by name when q is set, a page at a time (set page to
-   * the answer's nextPage). The program list and expand=data.programs need a
-   * signed-in person's own session. Anonymous calls share one budget across the
-   * place, carrier and flight status routes, 600 per hour per IP; a valid
-   * bearer token lifts it. Errors: 400 ERROR_INVALID_QUERY for a missing or
-   * short q without program, an unknown type, a limit out of range or a page
-   * token from another list; 401 ERROR_AUTHENTICATION_REQUIRED and 403
-   * ERROR_DO_NOT_HAVE_PERMISSION for program data without a person's session;
-   * 406 NOT_ACCEPTABLE for an event stream of a program list; 429 for a spent
-   * budget; 503 PLACE_SOURCES_UNAVAILABLE when every source failed.
+   * hotel program instead, by name, narrowed by q, tier and filter, a page at a
+   * time (set page to the answer's nextPage); the list has no total. Items are
+   * light: expand adds photos, details and programs. The program list and
+   * expand=data.programs need a signed-in person's own session. Anonymous calls
+   * share one budget across the place, carrier and flight status routes, 600
+   * per hour per IP; a valid bearer token lifts it. Errors: 400
+   * ERROR_INVALID_QUERY for a missing or short q without program, an unknown
+   * type, tier, filter or expand, tier or filter without program, a limit out
+   * of range or a page token from another list; 401
+   * ERROR_AUTHENTICATION_REQUIRED and 403 ERROR_DO_NOT_HAVE_PERMISSION for
+   * program data without a person's session; 406 NOT_ACCEPTABLE for an event
+   * stream of a program list; 429 for a spent budget; 503
+   * PLACE_SOURCES_UNAVAILABLE when every source failed.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }
@@ -104,6 +109,16 @@ export interface ListRequest {
    */
   program?: PlaceProgramName;
   /**
+   * Program lists only: hotels of any of these tiers. Repeat tier or separate
+   * the values with commas. Every tier when omitted.
+   */
+  tier?: PlaceProgramTier[];
+  /**
+   * Program lists only: hotels whose availableFilters hold every one of these
+   * values. Repeat filter or separate the values with commas.
+   */
+  filter?: PlaceProgramFilter[];
+  /**
    * Maximum items in the page.
    */
   limit?: number;
@@ -112,14 +127,12 @@ export interface ListRequest {
    */
   page?: string;
   /**
-   * Photos per item in the list. The place resource carries the full album.
+   * What each item adds; a field that is absent was not asked for. data.photos:
+   * up to three photos. data.details: description and amenities, where the
+   * list's source has them. data.programs: the hotel programs of each place,
+   * which needs a signed-in person. GET /places/{placeId} has the full record.
    */
-  photos?: number;
-  /**
-   * data.programs adds the hotel programs of each place. Needs a signed-in
-   * person.
-   */
-  expand?: "data.programs"[];
+  expand?: ("data.photos" | "data.details" | "data.programs")[];
 }
 
 export type ListResponse = PlaceList;
@@ -135,7 +148,7 @@ const GetOperation: Operation = {
 const ListOperation: Operation = {
   method: "GET",
   route: "/places",
-  query: { q: "q", type: "type", category: "category", program: "program", limit: "limit", page: "page", photos: "photos", expand: "expand" },
+  query: { q: "q", type: "type", category: "category", program: "program", tier: "tier", filter: "filter", limit: "limit", page: "page", expand: "expand" },
   response: null,
   errors: { "400": true, "401": true, "403": true, "429": true },
 };
