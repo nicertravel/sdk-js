@@ -19,8 +19,10 @@ export type {
   PlacePhoto,
   PlaceProgram,
   PlaceProgramAttribute,
+  PlaceProgramFilter,
   PlaceProgramHotelDetails,
   PlaceProgramName,
+  PlaceProgramTier,
   PlaceSource,
   PlaceType,
 } from "./models.js";
