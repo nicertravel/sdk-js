@@ -40,6 +40,11 @@ export interface CommissionItemDetail {
   createdByUserId: string | null;
   currency: CurrencyCode;
   daysPastDue: number;
+  /**
+   * The number shown to users. Imported Sion bookings show their original
+   * reference.
+   */
+  displayNumber?: string;
   dueOn: string;
   expectationVersion: number;
   expectedMinor: number;
