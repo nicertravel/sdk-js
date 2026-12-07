@@ -29,7 +29,7 @@ export interface StatementAdjustment {
 export interface StatementDetail {
   adjustments: StatementAdjustment[];
   adjustmentsMinor: number;
-  allowedActions: ("ADD_ADJUSTMENT" | "REMOVE_ADJUSTMENT" | "ADD_NOTE" | "CLOSE" | "APPROVE" | "REOPEN" | "VOID" | "RECOMPUTE" | "MARK_PAID" | "ADD_ATTACHMENT")[];
+  allowedActions: ("ADD_ADJUSTMENT" | "REMOVE_ADJUSTMENT" | "ADD_NOTE" | "SET_NOTE_VISIBILITY" | "CLOSE" | "APPROVE" | "REOPEN" | "VOID" | "RECOMPUTE" | "MARK_PAID" | "ADD_ATTACHMENT")[];
   approvedAt: string | null;
   approvedByUserId: string | null;
   attachments: CommissionAttachment[];
@@ -57,6 +57,7 @@ export interface StatementDetail {
   updatedAt: string;
   version: number;
   voidReason: string | null;
+  withdrawnNotes?: { authorUserId: string; createdAt: string; noteId: string }[];
 }
 
 export interface StatementLine {

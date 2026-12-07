@@ -35,8 +35,9 @@ export interface Client {
    * reference; it becomes PAID with its payout and journal (409
    * COMMISSION_STATEMENT_ALREADY_PAID once a payout run holds it).
    * ADD_ATTACHMENT (any status but VOID) answers a presigned upload for a
-   * document such as the payment's receipt. ADD_NOTE (Markdown, as on an item)
-   * at any time. An approved statement accepts no other change (409
+   * document such as the payment's receipt. ADD_NOTE (Markdown) and
+   * SET_NOTE_VISIBILITY (withdraw or restore an existing note) are available at
+   * any status. An approved statement accepts no other change (409
    * COMMISSION_STATEMENT_FINAL). The payee may add notes; agency admins and
    * finance staff run the rest. Returns the statement and, for ADD_ATTACHMENT,
    * its upload link.
