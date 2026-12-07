@@ -266,6 +266,7 @@ export interface RemittanceAllocation {
   method: "AUTO" | "SUGGESTED" | "MANUAL" | "CLAIM";
   reason: string | null;
   receivedOn: string;
+  recordedSionPayment?: { reference: string; statement: { advisorMinor: number; currency: CurrencyCode; statementId: string; statementNumber: string } | null };
   remittanceLineId: string;
   reversedMinor: number;
   reversesAllocationId: string | null;
