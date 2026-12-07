@@ -29,7 +29,7 @@ export interface StatementAdjustment {
 export interface StatementDetail {
   adjustments: StatementAdjustment[];
   adjustmentsMinor: number;
-  allowedActions: ("ADD_ADJUSTMENT" | "REMOVE_ADJUSTMENT" | "ADD_NOTE" | "SET_NOTE_VISIBILITY" | "CLOSE" | "APPROVE" | "REOPEN" | "VOID" | "RECOMPUTE" | "MARK_PAID" | "ADD_ATTACHMENT")[];
+  allowedActions: ("ADD_ADJUSTMENT" | "REMOVE_ADJUSTMENT" | "ADD_NOTE" | "SET_NOTE_VISIBILITY" | "RECORD_PAYOUT_STATUS" | "CLOSE" | "APPROVE" | "REOPEN" | "VOID" | "RECOMPUTE" | "MARK_PAID" | "ADD_ATTACHMENT")[];
   approvedAt: string | null;
   approvedByUserId: string | null;
   attachments: CommissionAttachment[];
@@ -51,6 +51,8 @@ export interface StatementDetail {
   pdfUrl: string | null;
   periodEnd: string;
   periodStart: string;
+  recordedPayoutStatus?: "PENDING" | "SENT" | null;
+  requiresReconciliation?: boolean;
   statementId: string;
   status: StatementStatus;
   totalMinor: number;
@@ -92,6 +94,7 @@ export interface StatementSummary {
   payeeKind: "ADVISOR" | "COMPANY";
   periodEnd: string;
   periodStart: string;
+  recordedPayoutStatus?: "PENDING" | "SENT" | null;
   statementId: string;
   status: StatementStatus;
   totalMinor: number;

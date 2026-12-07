@@ -37,10 +37,12 @@ export interface Client {
    * ADD_ATTACHMENT (any status but VOID) answers a presigned upload for a
    * document such as the payment's receipt. ADD_NOTE (Markdown) and
    * SET_NOTE_VISIBILITY (withdraw or restore an existing note) are available at
-   * any status. An approved statement accepts no other change (409
-   * COMMISSION_STATEMENT_FINAL). The payee may add notes; agency admins and
-   * finance staff run the rest. Returns the statement and, for ADD_ATTACHMENT,
-   * its upload link.
+   * any status. RECORD_PAYOUT_STATUS records a historical outgoing payout as
+   * PENDING or SENT for reference. It creates no payout or journal. Historical
+   * statements with earnings awaiting reconciliation return 409
+   * COMMISSION_STATEMENT_NEEDS_RECONCILIATION for accounting actions. The payee
+   * may add notes; agency admins and finance staff run the rest. Returns the
+   * statement and, for ADD_ATTACHMENT, its upload link.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
 }

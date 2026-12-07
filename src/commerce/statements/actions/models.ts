@@ -4,7 +4,7 @@
 import type { AttachmentContentType, UploadLink } from "../../models.js";
 import type { StatementDetail } from "../models.js";
 
-export type CommerceStatementsActionsCreateBody = { description: string; kind: "CREDIT" | "DEBIT"; quantity: number; type: "ADD_ADJUSTMENT"; unitAmountMinor: number } | { adjustmentId: string; type: "REMOVE_ADJUSTMENT" } | { bodyMarkdown: string; type: "ADD_NOTE" } | { noteId: string; type: "SET_NOTE_VISIBILITY"; visible: boolean } | { type: "CLOSE" } | { type: "APPROVE" } | { type: "REOPEN" } | { reason: string; type: "VOID" } | { type: "RECOMPUTE" } | { method?: "CHECK" | "MANUAL"; paidOn: string; reference?: string; type: "MARK_PAID" } | { contentType: AttachmentContentType; fileName: string; label?: string; sha256: string; sizeBytes: number; type: "ADD_ATTACHMENT" };
+export type CommerceStatementsActionsCreateBody = { description: string; kind: "CREDIT" | "DEBIT"; quantity: number; type: "ADD_ADJUSTMENT"; unitAmountMinor: number } | { adjustmentId: string; type: "REMOVE_ADJUSTMENT" } | { bodyMarkdown: string; type: "ADD_NOTE" } | { noteId: string; type: "SET_NOTE_VISIBILITY"; visible: boolean } | { status: "PENDING" | "SENT"; type: "RECORD_PAYOUT_STATUS" } | { type: "CLOSE" } | { type: "APPROVE" } | { type: "REOPEN" } | { reason: string; type: "VOID" } | { type: "RECOMPUTE" } | { method?: "CHECK" | "MANUAL"; paidOn: string; reference?: string; type: "MARK_PAID" } | { contentType: AttachmentContentType; fileName: string; label?: string; sha256: string; sizeBytes: number; type: "ADD_ATTACHMENT" };
 
 export interface CommerceStatementsActionsCreateResponse {
   statement: StatementDetail;
