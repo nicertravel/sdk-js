@@ -13,6 +13,8 @@ import {
   bind as bindActions,
 } from "./actions/client.js";
 import type {
+  CommerceStatementsHistoryBody,
+  CommerceStatementsHistoryResponse,
   CommerceStatementsListResponse,
   StatementDetail,
 } from "./models.js";
@@ -36,6 +38,14 @@ export interface Client {
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
   /**
+   * Restore a historical advisor statement
+   *
+   * Restore one outgoing Sion advisor statement against exact existing imported
+   * receipts. Records a historical status and the advisor's source lines
+   * without moving money. Agency administrators only.
+   */
+  history(request: HistoryRequest, options?: RequestOptions): Promise<HistoryResponse>;
+  /**
    * List statements
    *
    * The company's payee statements, newest cycle first (25 by default, at most
@@ -55,6 +65,7 @@ export function bind(transport: Transport): Client {
   let actionsClient: ActionsClient | undefined;
   return {
     get: (request, options) => transport.send(GetOperation, request, options),
+    history: (request, options) => transport.send(HistoryOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
     get actions() {
       return (actionsClient ??= bindActions(transport));
@@ -69,6 +80,10 @@ export interface GetRequest {
 }
 
 export type GetResponse = StatementDetail;
+
+export type HistoryRequest = CommerceStatementsHistoryBody;
+
+export type HistoryResponse = CommerceStatementsHistoryResponse;
 
 export interface ListRequest {
   currency?: CurrencyCode;
@@ -87,6 +102,14 @@ const GetOperation: Operation = {
   method: "GET",
   route: "/commerce/statements/{statementId}",
   query: { cursor: "cursor", limit: "limit" },
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const HistoryOperation: Operation = {
+  method: "POST",
+  route: "/commerce/statements/history",
+  body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };

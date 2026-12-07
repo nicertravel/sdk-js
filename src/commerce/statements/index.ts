@@ -9,10 +9,14 @@ export type {
   ClientOptions,
   GetRequest,
   GetResponse,
+  HistoryRequest,
+  HistoryResponse,
   ListRequest,
   ListResponse,
 } from "./client.js";
 export type {
+  CommerceStatementsHistoryBody,
+  CommerceStatementsHistoryResponse,
   CommerceStatementsListResponse,
   StatementAdjustment,
   StatementDetail,

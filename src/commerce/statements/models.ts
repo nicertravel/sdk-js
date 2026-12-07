@@ -9,6 +9,20 @@ import type {
   StatementStatus,
 } from "../models.js";
 
+export interface CommerceStatementsHistoryBody {
+  currency: CurrencyCode;
+  cycleOn: string;
+  lines: { advisorMinor: number; bookingReference: string; grossMinor: number; paymentReference: string; receivedOn: string }[];
+  periodStart: string;
+  recordedPayoutStatus: "PENDING" | "SENT";
+  reference: string;
+  totalMinor: number;
+}
+
+export interface CommerceStatementsHistoryResponse {
+  statementId: string;
+}
+
 export interface CommerceStatementsListResponse {
   items: StatementSummary[];
   nextCursor: string | null;
