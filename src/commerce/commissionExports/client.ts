@@ -38,7 +38,10 @@ export interface Client {
    * each file of an archive), XLSX 1,048,575, PDF 10,000 and an archive 4 GiB
    * (the export fails COMMISSION_EXPORT_TOO_LARGE past them). A company may
    * have 3 exports queued or running, an archive counting as one (429
-   * COMMISSION_RATE_LIMITED). The request and its filter are audited.
+   * COMMISSION_RATE_LIMITED). Statement exports use the status displayed in the
+   * Portal, including historical payments recorded as paid. The Paid date and
+   * payout reference of a historical statement require a linked payout. The
+   * request and its filter are audited.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
