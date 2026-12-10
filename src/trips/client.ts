@@ -71,17 +71,19 @@ export interface Client {
    * Opens a trip: the container every itinerary, proposal, message and order
    * hangs off. Send at least a title, the travel dates and one destination. The
    * trip is created together with its itinerary and its conversation, so a
-   * single call is enough to start planning. Dates accept any parseable date
-   * string and are stored as `YYYY-MM-DD`; the start date cannot be in the past
-   * and the end date must come after it. Any signed-in person may call it.
-   * Errors: 400 ERROR_BODY_VALIDATION for a body that is not a valid trip,
-   * dates in the past or out of order, or a staff caller without companyName
-   * and advisorId; 400 ERROR_COMPANY_REQUIRED for an advisor or admin with no
-   * agency selected; 403 ERROR_ADVISOR_NOT_IN_COMPANY for an advisorId that is
-   * not an active advisor or admin of the agency; 403
-   * ERROR_DO_NOT_HAVE_PERMISSION for a primaryTravelerUserId without an
-   * account, an agency other than the one selected, or a traveler choosing an
-   * advisor who does not serve them.
+   * single call is enough to start planning. A destination named without
+   * latitude and longitude (a city, a country, an airport's city) gets the
+   * coordinates of the place Google Places finds for its name, when it finds
+   * one. Dates accept any parseable date string and are stored as `YYYY-MM-DD`;
+   * the start date cannot be in the past and the end date must come after it.
+   * Any signed-in person may call it. Errors: 400 ERROR_BODY_VALIDATION for a
+   * body that is not a valid trip, dates in the past or out of order, or a
+   * staff caller without companyName and advisorId; 400 ERROR_COMPANY_REQUIRED
+   * for an advisor or admin with no agency selected; 403
+   * ERROR_ADVISOR_NOT_IN_COMPANY for an advisorId that is not an active advisor
+   * or admin of the agency; 403 ERROR_DO_NOT_HAVE_PERMISSION for a
+   * primaryTravelerUserId without an account, an agency other than the one
+   * selected, or a traveler choosing an advisor who does not serve them.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
   /**
@@ -147,14 +149,15 @@ export interface Client {
    * Update a trip
    *
    * Updates the named trip. Use its canonical id and the revision from the trip
-   * resource. Omitted fields keep their values. The date range must cover the
-   * existing itinerary segments. Errors: 400 ERROR_BODY_VALIDATION for a body
-   * that is not a valid change, without a revision, or with dates out of order
-   * or that leave a segment outside the trip; 403 ERROR_UNAUTHORIZED for a
-   * caller who may not edit the trip; 404 ERROR_ITEM_NOT_FOUND for a trip that
-   * does not exist or belongs to another agency than the one selected; 409
-   * TRIP_REVISION_CONFLICT for a revision that is not the current one, or a
-   * deleted trip.
+   * resource. Omitted fields keep their values. A destination without latitude
+   * and longitude gets the coordinates of the place Google Places finds for its
+   * name, when it finds one. The date range must cover the existing itinerary
+   * segments. Errors: 400 ERROR_BODY_VALIDATION for a body that is not a valid
+   * change, without a revision, or with dates out of order or that leave a
+   * segment outside the trip; 403 ERROR_UNAUTHORIZED for a caller who may not
+   * edit the trip; 404 ERROR_ITEM_NOT_FOUND for a trip that does not exist or
+   * belongs to another agency than the one selected; 409 TRIP_REVISION_CONFLICT
+   * for a revision that is not the current one, or a deleted trip.
    */
   update(request: UpdateRequest, options?: RequestOptions): Promise<UpdateResponse>;
   readonly imports: ImportsClient;

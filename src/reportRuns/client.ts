@@ -35,9 +35,11 @@ export interface Client {
    * finance staff anything of the company (payees never with a legal name). CSV
    * holds 2,000,000 rows (so does each file of an archive), XLSX 1,048,575, PDF
    * 10,000 and an archive 4 GiB (the run fails COMMISSION_EXPORT_TOO_LARGE past
-   * them). The request and its filter are audited. Errors: 400
-   * ERROR_BODY_VALIDATION for a body outside the contract, columns of another
-   * subject or a filter the subject's list refuses; 403
+   * them). Statement exports use the status the Portal shows, historical
+   * payments recorded as paid included; a historical statement's Paid date and
+   * payout reference need a linked payout. The request and its filter are
+   * audited. Errors: 400 ERROR_BODY_VALIDATION for a body outside the contract,
+   * columns of another subject or a filter the subject's list refuses; 403
    * ERROR_DO_NOT_HAVE_PERMISSION for a caller below the role it needs; 404
    * ERROR_NOT_FOUND for an unknown preset; 429 COMMISSION_RATE_LIMITED past 3
    * runs queued or running; 409 COMMERCE_IDEMPOTENCY_CONFLICT for an

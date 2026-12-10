@@ -29,6 +29,10 @@ export interface CommissionInvoiceLine {
   clientName: string;
   commissionItemId: string;
   confirmationNumber: string | null;
+  /**
+   * The booking number shown to users.
+   */
+  displayNumber?: string;
   itemCompanyName: string;
   number: string;
   travelEnd: string;

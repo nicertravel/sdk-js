@@ -314,6 +314,11 @@ export interface CommissionItemSummary {
   confirmationNumber: string | null;
   currency: CurrencyCode;
   daysPastDue: number;
+  /**
+   * The number shown to users. Imported Sion bookings show their original
+   * reference.
+   */
+  displayNumber?: string;
   dueOn: string;
   expectedMinor: number;
   externalBookingId: string | null;
@@ -955,6 +960,10 @@ export interface MatchProposal {
   confirmationNumber: string | null;
   currency: CurrencyCode;
   features: MatchFeatures;
+  /**
+   * The booking number shown to users.
+   */
+  itemDisplayNumber?: string;
   itemNumber: string;
   method: "AUTO" | "SUGGESTED" | "MANUAL" | "CLAIM" | null;
   object: "match_proposal";
@@ -1280,12 +1289,17 @@ export interface RemittanceAllocation {
   entryType: "ALLOCATION" | "REVERSAL";
   fxRate: FxRate;
   itemCompanyName: string;
+  /**
+   * The booking number shown to users.
+   */
+  itemDisplayNumber?: string;
   itemNumber: string;
   lineAmountMinor: number;
   matchScore: number | null;
   method: "AUTO" | "SUGGESTED" | "MANUAL" | "CLAIM";
   reason: string | null;
   receivedOn: string;
+  recordedSionPayment?: { reference: string; statement: { advisorMinor: number; currency: CurrencyCode; statementId: string; statementNumber: string } | null };
   remittanceLineId: string;
   reversedMinor: number;
   reversesAllocationId: string | null;
@@ -1303,6 +1317,10 @@ export interface RemittanceClaim {
   decisionReason: string | null;
   id: string;
   itemCompanyName: string;
+  /**
+   * The booking number shown to users.
+   */
+  itemDisplayNumber?: string;
   itemNumber: string;
   note: string | null;
   object: "claim";
