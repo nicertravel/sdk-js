@@ -41,21 +41,80 @@ export interface MemberSummary {
    */
   agencyId: string;
   /**
+   * The URL of the person's photo.
+   */
+  avatar?: string | null;
+  /**
+   * Whether the portal shows the member the agency's flight booking link;
+   * absent when never set.
+   */
+  bookingAccessEnabled?: boolean;
+  /**
+   * The documents the member uploaded for this agency.
+   */
+  documents?: string[];
+  /**
+   * The person's email address.
+   */
+  email?: string | null;
+  /**
+   * The person's family name.
+   */
+  familyName?: string | null;
+  /**
+   * The person's given name.
+   */
+  givenName?: string | null;
+  /**
+   * Whether an advisor may use the agency's portal; absent when never set,
+   * which lets an advisor in.
+   */
+  hasAdvisorPortalAccess?: boolean;
+  /**
    * The member's user id.
    */
   id: string;
+  /**
+   * Whether this membership is a test account.
+   */
+  isTestUser?: boolean;
+  /**
+   * When the member joined the agency.
+   */
+  joinedAt?: string;
   /**
    * The member's full name, from their account. The list and GET
    * /members/{userId} answer it; a write answers the membership alone, without
    * it.
    */
   name: string;
+  /**
+   * Whether the member is left out when the agency assigns new leads
+   * automatically.
+   */
+  noLeads?: boolean;
   object: "member";
+  /**
+   * Whether the member finished onboarding in this agency.
+   */
+  onboardingCompleted?: boolean;
+  /**
+   * The person's phone number.
+   */
+  phoneNumber?: string | null;
+  /**
+   * How the member registered.
+   */
+  registrationSource?: string;
   /**
    * The member's role in the agency. Absent only on GET /members/{userId} for a
    * person with no staff membership there.
    */
   role: "ADMIN" | "ADVISOR";
+  /**
+   * Where the membership stands: a removed one is kept.
+   */
+  status?: "ACTIVE" | "INVITED" | "REMOVED";
 }
 
 export interface MembersDeleteResponse {
