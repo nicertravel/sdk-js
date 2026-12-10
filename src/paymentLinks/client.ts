@@ -8,7 +8,7 @@ import {
   Transport,
 } from "../_/index.js";
 import type { PaymentLink } from "../models.js";
-import type { CreatePaymentLinkRequest } from "./models.js";
+import type { CreatePaymentLinkRequest, RevokedPaymentLink } from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -39,8 +39,10 @@ export interface Client {
    *
    * Stops a payment link from opening its order's checkout, at once. Requires a
    * signed-in person with access to the order; a link of an order the caller
-   * may not manage answers 404 COMMERCE_PAYMENT_LINK_NOT_FOUND. Revoking a link
-   * that is no longer active changes nothing. Answers the link.
+   * may not manage answers 404 COMMERCE_PAYMENT_LINK_NOT_FOUND. A trip item
+   * payment link is revoked the same way by an advisor or administrator who may
+   * edit its trip; an order it already opened keeps its own payment link.
+   * Revoking a link that is no longer active changes nothing. Answers the link.
    */
   revoke(request: RevokeRequest, options?: RequestOptions): Promise<RevokeResponse>;
 }
@@ -64,7 +66,7 @@ export interface RevokeRequest {
   paymentLinkId: string;
 }
 
-export type RevokeResponse = PaymentLink;
+export type RevokeResponse = RevokedPaymentLink;
 
 const CreateOperation: Operation = {
   method: "POST",

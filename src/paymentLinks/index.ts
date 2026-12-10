@@ -12,4 +12,8 @@ export type {
   RevokeRequest,
   RevokeResponse,
 } from "./client.js";
-export type { CreatePaymentLinkRequest } from "./models.js";
+export type {
+  CreatePaymentLinkRequest,
+  RevokedPaymentLink,
+  TripItemPaymentLink,
+} from "./models.js";
