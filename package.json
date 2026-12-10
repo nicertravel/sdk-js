@@ -31,7 +31,7 @@
   "scripts": {
     "openapi": "bun scripts/openapi.ts",
     "hash": "bun scripts/release.ts hash",
-    "generate": "rm -rf src && bun scripts/prepare.ts && forge generate openapi.sdk.json --target ts --out src && bun scripts/pin-crm.ts && bun scripts/release.ts record",
+    "generate": "rm -rf src && bun scripts/prepare.ts && forge generate openapi.sdk.json --target ts --out src && bun scripts/release.ts record",
     "check-types": "tsc -p tsconfig.json --noEmit",
     "build": "rm -rf dist && tsc -p tsconfig.json"
   },
@@ -43,8 +43,7 @@
   "nicer": {
     "openapi": {
       "release": "1.0.0",
-      "crmContract": "resource",
-      "sha256": "751fb9199f8e198cb9abe730c9c30b2cdc7956f97b8e7e4ca8e5479b415d2579"
+      "sha256": "150c5bfbc6feca678f096f4678ed31462ad1f13bfa6c8e1afb06335227b781a1"
     }
   }
 }
