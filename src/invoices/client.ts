@@ -26,11 +26,14 @@ export interface Client {
    * company's to receive, in one currency, and a supplier invoice names one
    * supplier. replacesInvoiceId issues the next version of an invoice. The PDF
    * is rendered right after; the invoice answers its link once ready. Agency
-   * admins and finance staff. Errors: 400 ERROR_BODY_VALIDATION for a body
-   * outside the contract; 403 ERROR_DO_NOT_HAVE_PERMISSION for a caller below
-   * the role it needs; 404 ERROR_NOT_FOUND for an invoice to replace that is
-   * not the company's; 422 COMMISSION_INVOICE_ITEMS for items of another
-   * company, currency or supplier; 409 COMMERCE_IDEMPOTENCY_CONFLICT for an
+   * admins, and advisors for their own bookings (every item is the advisor's,
+   * and a replaced invoice too); finance staff. Errors: 400
+   * ERROR_BODY_VALIDATION for a body outside the contract; 403
+   * ERROR_DO_NOT_HAVE_PERMISSION for a caller below the role it needs or an
+   * advisor naming another advisor's item; 404 ERROR_NOT_FOUND for an invoice
+   * to replace that is not the company's (or, for an advisor, lists another
+   * advisor's item); 422 COMMISSION_INVOICE_ITEMS for items of another company,
+   * currency or supplier; 409 COMMERCE_IDEMPOTENCY_CONFLICT for an
    * Idempotency-Key reused with another body.
    */
   create(request: CreateRequest, options?: RequestOptions): Promise<CreateResponse>;
@@ -38,10 +41,12 @@ export interface Client {
    * Get a commission invoice
    *
    * One commission invoice with its lines and a link to its PDF signed for
-   * minutes (null until rendered). Agency admins and finance staff; every staff
-   * read is audited. Errors: 403 ERROR_DO_NOT_HAVE_PERMISSION for a caller
-   * below the role it needs; 404 ERROR_NOT_FOUND for an invoice the caller may
-   * not see (another company's answers the same).
+   * minutes (null until rendered). Agency admins, and advisors for their own
+   * bookings (an invoice whose every item is theirs); finance staff, whose
+   * every read is audited. Errors: 403 ERROR_DO_NOT_HAVE_PERMISSION for a
+   * caller below the role it needs; 404 ERROR_NOT_FOUND for an invoice the
+   * caller may not see (another company's, or another advisor's, answers the
+   * same).
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
 }

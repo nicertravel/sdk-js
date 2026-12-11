@@ -26,12 +26,14 @@ export interface Client {
    * field only as changed, never its value) and why. subjectKind and subjectId
    * together answer one record's Activity tab; actorUserId, action, from and to
    * narrow the staff audit search. Agency admins read their own company;
-   * finance staff read any, and each of their reads is audited. Errors: 400
-   * ERROR_INVALID_QUERY for a parameter outside the contract or a page from
-   * another list or only one of subjectKind and subjectId; 403
-   * ERROR_DO_NOT_HAVE_PERMISSION for a caller below the role it needs; 403
-   * COMMISSION_TRACKING_DISABLED when the agency does not use commission
-   * tracking.
+   * finance staff read any, and each of their reads is audited. Advisors read
+   * only the list of their invoices: action COMMISSION_INVOICE.ISSUE (with from
+   * and to at most) answers the issue of the invoices whose every item is
+   * theirs. Errors: 400 ERROR_INVALID_QUERY for a parameter outside the
+   * contract or a page from another list or only one of subjectKind and
+   * subjectId; 403 ERROR_DO_NOT_HAVE_PERMISSION for a caller below the role it
+   * needs, or an advisor asking anything else; 403 COMMISSION_TRACKING_DISABLED
+   * when the agency does not use commission tracking.
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
 }
