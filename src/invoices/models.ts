@@ -18,6 +18,7 @@ export interface CommissionInvoiceDetail {
   number: string;
   object: "invoice";
   pdfUrl: string | null;
+  sends: CommissionInvoiceSend[];
   supplierId: string | null;
   supplierName: string | null;
   totalMinor: number;
@@ -39,9 +40,22 @@ export interface CommissionInvoiceLine {
   travelStart: string;
 }
 
+export interface CommissionInvoiceSend {
+  cc: string[];
+  sentAt: string;
+  sentByUserId: string;
+  to: string[];
+}
+
 export interface InvoicesCreateBody {
   amountBasis: "BALANCE" | "ESTIMATE" | "GROSS";
   commissionItemIds: string[];
   kind: "SUPPLIER" | "CLIENT";
   replacesInvoiceId?: string | null;
+}
+
+export interface InvoicesSendBody {
+  cc?: string[];
+  message?: string | null;
+  to: string[];
 }

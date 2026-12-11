@@ -7,7 +7,11 @@ import {
   type RequestOptions,
   Transport,
 } from "../_/index.js";
-import type { CommissionInvoiceDetail, InvoicesCreateBody } from "./models.js";
+import type {
+  CommissionInvoiceDetail,
+  InvoicesCreateBody,
+  InvoicesSendBody,
+} from "./models.js";
 
 export interface ClientOptions extends BaseClientOptions {
   /**
@@ -49,6 +53,26 @@ export interface Client {
    * same).
    */
   get(request: GetRequest, options?: RequestOptions): Promise<GetResponse>;
+  /**
+   * Send a commission invoice to the supplier
+   *
+   * Emails the invoice's PDF to the supplier: one email from Nicer's address,
+   * Reply-To the caller's email, with the PDF attached and the optional message
+   * above it, to every address of to and a copy to cc. Each send is recorded
+   * and answered in the invoice's sends; one version of an invoice is sent at
+   * most 5 times. The email goes out right after the answer. Whoever may read
+   * the invoice may send it: agency admins, advisors for their own bookings (an
+   * invoice whose every item is theirs), finance staff. Errors: 400
+   * ERROR_BODY_VALIDATION for a body outside the contract; 403
+   * ERROR_DO_NOT_HAVE_PERMISSION for a caller below the role it needs; 404
+   * ERROR_NOT_FOUND for an invoice the caller may not see; 409
+   * COMMISSION_INVOICE_PDF_PENDING while the PDF is being prepared; 409
+   * COMMISSION_RECORD_CHANGED when another send was recorded meanwhile; 429
+   * COMMISSION_INVOICE_SEND_LIMIT once this version was sent 5 times; 409
+   * COMMERCE_IDEMPOTENCY_CONFLICT for an Idempotency-Key reused with another
+   * body.
+   */
+  send(request: SendRequest, options?: RequestOptions): Promise<SendResponse>;
 }
 
 export function createClient(options: ClientOptions): Client {
@@ -59,6 +83,7 @@ export function bind(transport: Transport): Client {
   return {
     create: (request, options) => transport.send(CreateOperation, request, options),
     get: (request, options) => transport.send(GetOperation, request, options),
+    send: (request, options) => transport.send(SendOperation, request, options),
   };
 }
 
@@ -72,6 +97,12 @@ export interface GetRequest {
 
 export type GetResponse = CommissionInvoiceDetail;
 
+export type SendRequest = {
+  invoiceId: string;
+} & InvoicesSendBody;
+
+export type SendResponse = CommissionInvoiceDetail;
+
 const CreateOperation: Operation = {
   method: "POST",
   route: "/invoices",
@@ -83,6 +114,14 @@ const CreateOperation: Operation = {
 const GetOperation: Operation = {
   method: "GET",
   route: "/invoices/{invoiceId}",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const SendOperation: Operation = {
+  method: "POST",
+  route: "/invoices/{invoiceId}/send",
+  body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };
