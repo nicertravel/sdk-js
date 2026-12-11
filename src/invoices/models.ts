@@ -41,9 +41,11 @@ export interface CommissionInvoiceLine {
 }
 
 export interface CommissionInvoiceSend {
+  bcc: string[];
   cc: string[];
   sentAt: string;
   sentByUserId: string;
+  subject: string | null;
   to: string[];
 }
 
@@ -55,7 +57,9 @@ export interface InvoicesCreateBody {
 }
 
 export interface InvoicesSendBody {
+  bcc?: string[];
   cc?: string[];
   message?: string | null;
+  subject?: string | null;
   to: string[];
 }
