@@ -50,7 +50,8 @@ export interface ConnectedApp {
   /**
    * Which MCP server the connection opens. ADVISOR is mcp.<env>/mcp, acting as
    * the person in the agencies they belong to and never with staff rights.
-   * INTERNAL is mcp.<env>/internal, for Nicer staff only, in every agency.
+   * INTERNAL is octopus.<env>/mcp, Nicer's staff MCP server, for Nicer staff
+   * only, in every agency.
    */
   surface: McpSurface;
 }
@@ -80,6 +81,7 @@ export interface ConnectedAppsDeleteResponse {
 /**
  * Which MCP server the connection opens. ADVISOR is mcp.<env>/mcp, acting as
  * the person in the agencies they belong to and never with staff rights.
- * INTERNAL is mcp.<env>/internal, for Nicer staff only, in every agency.
+ * INTERNAL is octopus.<env>/mcp, Nicer's staff MCP server, for Nicer staff
+ * only, in every agency.
  */
 export type McpSurface = "ADVISOR" | "INTERNAL";
