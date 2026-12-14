@@ -129,6 +129,10 @@ import {
   bind as bindOrders,
 } from "./orders/client.js";
 import {
+  type Client as PartnersClient,
+  bind as bindPartners,
+} from "./partners/client.js";
+import {
   type Client as PayeesClient,
   bind as bindPayees,
 } from "./payees/client.js";
@@ -266,6 +270,7 @@ export interface Client {
   readonly notes: NotesClient;
   readonly offers: OffersClient;
   readonly orders: OrdersClient;
+  readonly partners: PartnersClient;
   readonly payees: PayeesClient;
   readonly paymentLinks: PaymentLinksClient;
   readonly paymentMethods: PaymentMethodsClient;
@@ -330,6 +335,7 @@ export function bind(transport: Transport): Client {
   let notesClient: NotesClient | undefined;
   let offersClient: OffersClient | undefined;
   let ordersClient: OrdersClient | undefined;
+  let partnersClient: PartnersClient | undefined;
   let payeesClient: PayeesClient | undefined;
   let paymentLinksClient: PaymentLinksClient | undefined;
   let paymentMethodsClient: PaymentMethodsClient | undefined;
@@ -453,6 +459,9 @@ export function bind(transport: Transport): Client {
     },
     get orders() {
       return (ordersClient ??= bindOrders(transport));
+    },
+    get partners() {
+      return (partnersClient ??= bindPartners(transport));
     },
     get payees() {
       return (payeesClient ??= bindPayees(transport));

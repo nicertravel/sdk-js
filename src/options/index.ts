@@ -153,6 +153,21 @@ export const participantFieldOptions = ["ADDRESS", "BIRTH_DATE", "CONTACT_EMAIL"
 /** The values of `GrantScopeKind`, in the document's order. */
 export const grantScopeKindOptions = ["USER", "TRIP", "ADVISOR"] as const;
 
+/** The values of `PartnerService`, in the document's order. */
+export const partnerServiceOptions = ["PRIVATE_DRIVERS", "FULL_DAY_TOURS", "HALF_DAY_TOURS", "HOTEL_BOOKINGS", "DOMESTIC_AIR", "INTERNATIONAL_AIR", "PRIVATE_AIR", "SHORE_EXCURSIONS", "FERRY_TICKETS", "GOLF_TEE_TIMES", "TRAIN", "VILLA_RENTALS", "TICKETS_AND_RESTAURANTS", "WEDDING_PLANNING"] as const;
+
+/** The values of `PartnerStatus`, in the document's order. */
+export const partnerStatusOptions = ["DRAFT", "PUBLISHED"] as const;
+
+/** The values of `PartnerSuggestionField`, in the document's order. */
+export const partnerSuggestionFieldOptions = ["ABOUT", "WEBSITE", "REGIONS", "CONTACTS", "PRICES", "SERVICES", "HOW_TO_BOOK", "COMMISSION", "FILES", "OTHER"] as const;
+
+/** The values of `PartnerType`, in the document's order. */
+export const partnerTypeOptions = ["DMC", "CRUISE_LINE", "HOTEL_PROGRAM", "VILLAS", "TOURISM_BOARD", "TOURS", "TRANSPORTATION", "OTHER"] as const;
+
+/** The values of `WorldRegion`, in the document's order. */
+export const worldRegionOptions = ["AFRICA", "ASIA", "EUROPE", "LATIN_AMERICA", "MIDDLE_EAST", "NORTH_AMERICA", "OCEANIA", "WORLDWIDE"] as const;
+
 /** The values of `PlaceType`, in the document's order. */
 export const placeTypeOptions = ["hotel", "city", "airport", "place", "destination"] as const;
 
