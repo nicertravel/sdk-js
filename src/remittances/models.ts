@@ -2,7 +2,7 @@
 /* eslint-disable */
 
 import type {
-  AllocationRequest,
+  AllocationSplit,
   CommissionChannel,
   CommissionNote,
   CommissionTag,
@@ -78,7 +78,7 @@ export interface RemittancesCreateBody {
   channel: CommissionChannel;
   currency: CurrencyCode;
   feeMinor?: number;
-  lines: { allocations?: AllocationRequest[]; amountMinor: number; checkIn?: string; checkOut?: string; clientName?: string; confirmationNumber?: string; grossMinor?: number; identifierNumber?: string; rateBps?: number; supplierName?: string }[];
+  lines: { allocations?: { advisorShareBps?: number; amountMinor: number; commissionItemId: string }[]; amountMinor: number; checkIn?: string; checkOut?: string; clientName?: string; confirmationNumber?: string; grossMinor?: number; identifierNumber?: string; rateBps?: number; supplierName?: string }[];
   note?: string;
   payableOn?: string;
   payerKind: RemittancePayerKind;
@@ -94,6 +94,10 @@ export interface RemittancesListResponse {
   hasMore: boolean;
   nextPage: string | null;
   object: "list";
+}
+
+export interface RemittancesPreviewResponse {
+  allocations: { canOverride: boolean; commissionItemId: string; currency: CurrencyCode; planShareBps: number | null; split: AllocationSplit }[];
 }
 
 export interface RemittancesUpdateBody {

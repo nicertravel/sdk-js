@@ -114,7 +114,9 @@ export interface CommissionSummary {
 export type PeriodComparison = "PREVIOUS_PERIOD" | "SAME_PERIOD_LAST_YEAR" | "NONE";
 
 export interface ProductionByAdvisorRow {
+  advisorMinor?: number;
   advisorUserId: string | null;
+  agencyMinor?: number;
   closedCount: number;
   commissionableMinor: number;
   count: number;
@@ -122,6 +124,8 @@ export interface ProductionByAdvisorRow {
   expectedMinor: number;
   grossMinor: number;
   receivedMinor: number;
+  reportingAdvisorMinor?: number | null;
+  reportingAgencyMinor?: number | null;
   reportingCommissionableMinor: number | null;
   reportingExpectedMinor: number | null;
   reportingGrossMinor: number | null;
@@ -129,6 +133,8 @@ export interface ProductionByAdvisorRow {
 }
 
 export interface ProductionByClientRow {
+  advisorMinor?: number;
+  agencyMinor?: number;
   clientName: string;
   clientUserId: string | null;
   closedCount: number;
@@ -138,6 +144,8 @@ export interface ProductionByClientRow {
   expectedMinor: number;
   grossMinor: number;
   receivedMinor: number;
+  reportingAdvisorMinor?: number | null;
+  reportingAgencyMinor?: number | null;
   reportingCommissionableMinor: number | null;
   reportingExpectedMinor: number | null;
   reportingGrossMinor: number | null;
@@ -145,6 +153,8 @@ export interface ProductionByClientRow {
 }
 
 export interface ProductionByDestinationRow {
+  advisorMinor?: number;
+  agencyMinor?: number;
   closedCount: number;
   commissionableMinor: number;
   count: number;
@@ -153,6 +163,8 @@ export interface ProductionByDestinationRow {
   expectedMinor: number;
   grossMinor: number;
   receivedMinor: number;
+  reportingAdvisorMinor?: number | null;
+  reportingAgencyMinor?: number | null;
   reportingCommissionableMinor: number | null;
   reportingExpectedMinor: number | null;
   reportingGrossMinor: number | null;
@@ -160,6 +172,8 @@ export interface ProductionByDestinationRow {
 }
 
 export interface ProductionBySupplierRow {
+  advisorMinor?: number;
+  agencyMinor?: number;
   city: string | null;
   closedCount: number;
   commissionableMinor: number;
@@ -170,6 +184,8 @@ export interface ProductionBySupplierRow {
   grossMinor: number;
   kind: SupplierKind | null;
   receivedMinor: number;
+  reportingAdvisorMinor?: number | null;
+  reportingAgencyMinor?: number | null;
   reportingCommissionableMinor: number | null;
   reportingExpectedMinor: number | null;
   reportingGrossMinor: number | null;
@@ -180,6 +196,8 @@ export interface ProductionBySupplierRow {
 }
 
 export interface ProductionTotal {
+  advisorMinor?: number;
+  agencyMinor?: number;
   closedCount: number;
   commissionableMinor: number;
   count: number;
@@ -236,6 +254,8 @@ export type ReportsGetResponse = CommissionSummary | CommissionOverview | Commis
 
 export interface SupplierDirectoryRow {
   address: SupplierAddress | null;
+  advisorMinor?: number;
+  agencyMinor?: number;
   closedCount: number;
   commissionableMinor: number | null;
   count: number;

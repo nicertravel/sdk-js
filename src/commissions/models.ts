@@ -16,7 +16,9 @@ import type {
 } from "../models.js";
 
 export interface CommissionItemDetail {
+  advisorMinor?: number;
   advisorUserId: string | null;
+  agencyMinor?: number;
   agingBucket: AgingBucket;
   allowedActions: ("CHANGE_EXPECTED" | "CHANGE_DATES" | "SET_DUE_DATE" | "CANCEL" | "REOPEN" | "SET_COMMISSIONABLE" | "WRITE_OFF" | "CONFIRM_IMPORTED" | "REASSIGN_ADVISOR" | "SET_FLAG" | "ADD_NOTE" | "SET_TAGS" | "ADD_ATTACHMENT" | "REPORT_MISSING")[];
   attachments: CommissionAttachment[];

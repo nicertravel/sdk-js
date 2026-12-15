@@ -13,6 +13,8 @@ export type {
   GetResponse,
   ListRequest,
   ListResponse,
+  PreviewRequest,
+  PreviewResponse,
   UpdateRequest,
   UpdateResponse,
   VoidRequest,
@@ -25,6 +27,7 @@ export type {
   RemittanceSummary,
   RemittancesCreateBody,
   RemittancesListResponse,
+  RemittancesPreviewResponse,
   RemittancesUpdateBody,
   RemittancesVoidBody,
 } from "./models.js";

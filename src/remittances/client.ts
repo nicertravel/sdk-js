@@ -15,6 +15,7 @@ import type {
   RemittanceDetail,
   RemittancesCreateBody,
   RemittancesListResponse,
+  RemittancesPreviewResponse,
   RemittancesUpdateBody,
   RemittancesVoidBody,
 } from "./models.js";
@@ -72,6 +73,14 @@ export interface Client {
    */
   list(request?: ListRequest, options?: RequestOptions): Promise<ListResponse>;
   /**
+   * Preview commission splits
+   *
+   * Preview commission splits in request order without posting money. Agency
+   * admins and finance staff only. The advisor share uses the plan basis and
+   * fee policy, or net of fees without a plan.
+   */
+  preview(request: PreviewRequest, options?: RequestOptions): Promise<PreviewResponse>;
+  /**
    * Mark a remittance a duplicate
    *
    * Marks a remittance a duplicate of another (duplicateOf), which reverses
@@ -112,6 +121,7 @@ export function bind(transport: Transport): Client {
     create: (request, options) => transport.send(CreateOperation, request, options),
     get: (request, options) => transport.send(GetOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
+    preview: (request, options) => transport.send(PreviewOperation, request, options),
     update: (request, options) => transport.send(UpdateOperation, request, options),
     void: (request, options) => transport.send(VoidOperation, request, options),
     get allocations() {
@@ -146,6 +156,10 @@ export interface ListRequest {
 
 export type ListResponse = RemittancesListResponse;
 
+export type PreviewRequest = RemittancesCreateBody;
+
+export type PreviewResponse = RemittancesPreviewResponse;
+
 export type UpdateRequest = {
   remittanceId: string;
 } & RemittancesUpdateBody;
@@ -178,6 +192,14 @@ const ListOperation: Operation = {
   method: "GET",
   route: "/remittances",
   query: { batchId: "batchId", channel: "channel", from: "from", limit: "limit", page: "page", q: "q", state: "state", to: "to", unallocated: "unallocated" },
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
+
+const PreviewOperation: Operation = {
+  method: "POST",
+  route: "/remittances/preview",
+  body: "flat",
   response: null,
   errors: { "400": true, "401": true, "403": true },
 };
