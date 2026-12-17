@@ -7,6 +7,8 @@ export { createClient } from "./client.js";
 export type {
   Client,
   ClientOptions,
+  CorrectRequest,
+  CorrectResponse,
   CreateRequest,
   CreateResponse,
   GetRequest,
@@ -25,7 +27,7 @@ export type {
   RemittancePayerKind,
   RemittanceState,
   RemittanceSummary,
-  RemittancesCreateBody,
+  RemittancesCorrectBody,
   RemittancesListResponse,
   RemittancesPreviewResponse,
   RemittancesUpdateBody,

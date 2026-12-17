@@ -13,7 +13,7 @@ import {
 } from "./allocations/client.js";
 import type {
   RemittanceDetail,
-  RemittancesCreateBody,
+  RemittancesCorrectBody,
   RemittancesListResponse,
   RemittancesPreviewResponse,
   RemittancesUpdateBody,
@@ -28,6 +28,28 @@ export interface ClientOptions extends BaseClientOptions {
 }
 
 export interface Client {
+  /**
+   * Correct a payment
+   *
+   * Corrects a payment recorded by hand: the body is the payment as it should
+   * read, in the shape of `POST /remittances`. One atomic write voids the
+   * remittance (every allocation reversed with its earnings and journals, the
+   * deposit's journal mirrored, its void reason naming the new remittance) and
+   * records the corrected payment under a new id, with its splits. Money a
+   * statement already released is taken back and shows on the advisor's next
+   * statement. Agency admins for the money they received, and finance staff.
+   * Answers the new remittance. Errors: 400 ERROR_BODY_VALIDATION for a body
+   * outside the contract; 403 ERROR_DO_NOT_HAVE_PERMISSION for a caller below
+   * the role it needs; 404 ERROR_NOT_FOUND for a remittance, item or supplier
+   * the company may not use; 409 COMMISSION_REMITTANCE_NOT_POSTED for a
+   * remittance that is not posted; 409 COMMISSION_REMITTANCE_NOT_CORRECTABLE
+   * for money an import or a batch brought; 409
+   * COMMISSION_ALLOCATION_EXCEEDS_LINE past a line; 409
+   * COMMISSION_ALLOCATION_WRONG_RECEIVER for money owed to another company; 409
+   * COMMERCE_IDEMPOTENCY_CONFLICT for an Idempotency-Key reused with another
+   * body.
+   */
+  correct(request: CorrectRequest, options?: RequestOptions): Promise<CorrectResponse>;
   /**
    * Record a remittance
    *
@@ -118,6 +140,7 @@ export function createClient(options: ClientOptions): Client {
 export function bind(transport: Transport): Client {
   let allocationsClient: AllocationsClient | undefined;
   return {
+    correct: (request, options) => transport.send(CorrectOperation, request, options),
     create: (request, options) => transport.send(CreateOperation, request, options),
     get: (request, options) => transport.send(GetOperation, request, options),
     list: (request, options) => transport.send(ListOperation, request, options),
@@ -130,7 +153,13 @@ export function bind(transport: Transport): Client {
   };
 }
 
-export type CreateRequest = RemittancesCreateBody;
+export type CorrectRequest = {
+  remittanceId: string;
+} & RemittancesCorrectBody;
+
+export type CorrectResponse = RemittanceDetail;
+
+export type CreateRequest = RemittancesCorrectBody;
 
 export type CreateResponse = RemittanceDetail;
 
@@ -156,7 +185,7 @@ export interface ListRequest {
 
 export type ListResponse = RemittancesListResponse;
 
-export type PreviewRequest = RemittancesCreateBody;
+export type PreviewRequest = RemittancesCorrectBody;
 
 export type PreviewResponse = RemittancesPreviewResponse;
 
@@ -171,6 +200,14 @@ export type VoidRequest = {
 } & RemittancesVoidBody;
 
 export type VoidResponse = RemittanceDetail;
+
+const CorrectOperation: Operation = {
+  method: "POST",
+  route: "/remittances/{remittanceId}/correct",
+  body: "flat",
+  response: null,
+  errors: { "400": true, "401": true, "403": true },
+};
 
 const CreateOperation: Operation = {
   method: "POST",

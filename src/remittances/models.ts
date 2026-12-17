@@ -74,7 +74,7 @@ export interface RemittanceSummary {
   unallocatedMinor: number;
 }
 
-export interface RemittancesCreateBody {
+export interface RemittancesCorrectBody {
   channel: CommissionChannel;
   currency: CurrencyCode;
   feeMinor?: number;
